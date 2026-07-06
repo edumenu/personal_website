@@ -93,7 +93,7 @@ describe('admin editor outline helpers', () => {
             entryId: 'other',
             title: 'Other Essay',
             editHref: '/admin/content/essay/_edit/other/',
-            sourceError: 'essay.date 缺失'
+            sourceError: 'essay.date missing'
           }
         ],
         'current'
@@ -111,7 +111,7 @@ describe('admin editor outline helpers', () => {
         entryId: 'other',
         title: 'Other Essay',
         editHref: '/admin/content/essay/_edit/other/',
-        sourceError: 'essay.date 缺失',
+        sourceError: 'essay.date missing',
         active: false
       }
     ]);

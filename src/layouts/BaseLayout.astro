@@ -38,7 +38,7 @@ const siteTitle = settings.site.title;
 const brandTitle = settings.shell.brandTitle ?? siteTitle;
 const metaDescription = description ?? settings.site.description;
 const fullTitle = title ? `${title} | ${siteTitle}` : siteTitle;
-const htmlLang = settings.site.defaultLocale || 'zh-CN';
+const htmlLang = settings.site.defaultLocale || 'en';
 const footerStartYear = settings.site.footer.startYear;
 const footerShowCurrentYear = settings.site.footer.showCurrentYear;
 const footerCopyright = settings.site.footer.copyright;
@@ -79,7 +79,7 @@ const adminUiPrefsScriptHref = isDevAdminPage
   <head>
     <script is:inline>
       (() => {
-        // 与 src/scripts/sidebar-theme.ts 保持同一主题偏好契约，避免首屏与运行时状态漂移。
+        // Keeps the same theme preference contract as src/scripts/sidebar-theme.ts to prevent drift between the initial render and runtime state.
         const themeKey = 'theme';
         const modeKey = 'theme-mode';
         let storedMode = null;
@@ -186,7 +186,7 @@ const adminUiPrefsScriptHref = isDevAdminPage
     data-dev-ui={isDev ? 'true' : undefined}
     data-admin-dev={adminDevState}
   >
-    <a class="skip-link" href="#content">跳到内容</a>
+    <a class="skip-link" href="#content">Skip to content</a>
     <div class="shell" data-sidebar-divider={sidebarDividerVariant}>
       <Sidebar
         siteTitle={brandTitle}
@@ -208,8 +208,8 @@ const adminUiPrefsScriptHref = isDevAdminPage
       <button
         type="button"
         class="icon-button float-action scroll-top"
-        aria-label="回到顶部"
-        title="回到顶部"
+        aria-label="Back to top"
+        title="Back to top"
         aria-hidden="true"
         tabindex="-1"
       >

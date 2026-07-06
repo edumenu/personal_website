@@ -113,7 +113,7 @@ describe('admin-console/shared', () => {
   });
 
   it('tokenizes search query and builds normalized haystack text', () => {
-    expect(tokenizeSearchQuery(' Astro   主题  astro ')).toEqual(['astro', '主题']);
+    expect(tokenizeSearchQuery(' Astro   theme  astro ')).toEqual(['astro', 'theme']);
     expect(
       buildSearchHaystack([' Title ', ' Description ', ['TagA', ' TagB '], '', null, 'Body'])
     ).toBe('title description taga tagb body');
@@ -190,7 +190,7 @@ describe('admin-console/shared', () => {
   it('validates admin overview public display settings', () => {
     const settings = structuredClone(getEditableThemeSettingsPayload().settings);
     settings.site.adminOverview.publicVisible = false;
-    settings.site.adminOverview.hiddenMessage = '暂未公开';
+    settings.site.adminOverview.hiddenMessage = 'Not yet public';
     settings.ui.sidebarActions.showAdminEntry = true;
 
     expect(validateAdminThemeSettings(settings)).toEqual([]);

@@ -15,7 +15,7 @@ describe('admin content bits write contract', () => {
     if (current.collection !== 'bits') {
       throw new Error('Expected bits editor payload');
     }
-    const nextBody = ['今天的絮语正文。', '', '- 可以保存 body', ''].join('\n');
+    const nextBody = ["Today's journal entry.", '', '- body can be saved', ''].join('\n');
 
     const dryRunResponse = await POST({
       request: createJsonRequest('http://127.0.0.1:4321/api/admin/content/entry?dryRun=1', {

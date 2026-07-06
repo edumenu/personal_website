@@ -288,7 +288,7 @@ describe('content editor client', () => {
   it('keeps latest bits payload details when a stale save is rejected', async () => {
     const fetchImpl = (async () => new Response(JSON.stringify({
       ok: false,
-      errors: ['检测到内容文件已在外部更新'],
+      errors: ['Content file has been externally updated'],
       payload: {
         collection: 'bits',
         entryId: 'demo',
@@ -334,7 +334,7 @@ describe('content editor client', () => {
       ok: true,
       result: {
         html: '<p>Preview</p>',
-        warnings: ['图片路径可能无法解析'],
+        warnings: ['Image path may not resolve'],
         elapsedMs: 3,
         codeHighlight: 'shiki-rehype'
       }
@@ -353,6 +353,6 @@ describe('content editor client', () => {
 
     expect(outcome.responseOk).toBe(true);
     expect(outcome.payloadOk).toBe(true);
-    expect(outcome.result?.warnings).toEqual(['图片路径可能无法解析']);
+    expect(outcome.result?.warnings).toEqual(['Image path may not resolve']);
   });
 });

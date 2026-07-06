@@ -1,5 +1,5 @@
 /* Admin Data
-   Data Console 私有视觉层：导出面板、拖拽导入区与 terminal 预览。
+   Data Console private visual layer: export panel, drag-and-drop import area, and terminal preview.
 */
 
 .admin-data-console {
@@ -18,7 +18,7 @@
     background-color 180ms ease,
     color 180ms ease,
     box-shadow 180ms ease;
-  /* Terminal / diff preview keeps a fixed dark semantic palette by design. */
+  /* Terminal / diff preview intentionally uses a fixed dark semantic palette. */
   --admin-data-terminal-bg: #0d1117;
   --admin-data-terminal-surface: #161b22;
   --admin-data-terminal-border: #30363d;

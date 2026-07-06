@@ -57,7 +57,7 @@ export const getAdminContentSourceDownloadName = (
 ): string => {
   const sourceFileName = path.basename(sourcePath);
   const parsed = path.parse(sourceFileName);
-  // 目录型条目磁盘上使用 index.md；下载时按条目末段命名，memo 单页保持 memo.md。
+  // Directory-based entries use index.md on disk; downloads are named after the last entry segment, while the memo single-page stays as memo.md.
   return parsed.name.toLowerCase() === 'index'
     ? `${getEntryDownloadStem(collection, entryId)}${parsed.ext.toLowerCase()}`
     : sourceFileName;
@@ -69,7 +69,7 @@ export const createAdminContentSourceDownloadHeaders = (
 ): HeadersInit => ({
   'content-type': contentType,
   'cache-control': 'no-store',
-  // filename 作为 ASCII 兜底；真实文件名保留在 filename*。
+  // filename serves as the ASCII fallback; the real filename is preserved in filename*.
   'content-disposition': `attachment; filename="${toAsciiHeaderFileName(fileName)}"; filename*=UTF-8''${encodeContentDispositionFileName(fileName)}`
 });
 

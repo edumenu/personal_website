@@ -54,8 +54,8 @@ export default defineConfig({
   // Required for RSS generation. Prefer SITE_URL; fallback keeps build passing.
   site: site.url,
   base: deploymentBase,
-  // DEV 使用 server output 允许 Theme Console 的 /api/admin/settings/ 处理读写；
-  // 构建阶段回到 static，让 /admin/ 保持只读提示，并避免把该路径当作生产公开 API。
+  // DEV uses server output so /api/admin/settings/ in the Theme Console can handle reads and writes;
+  // the build phase returns to static so /admin/ stays as a read-only notice and the path is not exposed as a production public API.
   output: isProductionBuild ? 'static' : 'server',
   integrations,
   trailingSlash: 'always',

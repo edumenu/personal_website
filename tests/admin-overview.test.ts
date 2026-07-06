@@ -129,28 +129,28 @@ describe('admin-console/overview', () => {
 
   it('excludes draft bodies from word count while maintainer data can still include drafts', async () => {
     const publicWordCount = [
-      '中文 alpha 123',
+      'hello alpha 123',
       'beta test 42',
-      'かな memo'
+      'sample memo'
     ].reduce((total, body) => total + countAdminOverviewWords(body), 0);
     const draftWordCount = [
-      '草稿 draft 999',
-      '草稿 bit 888',
-      '草稿 memo 777'
+      'draft draft 999',
+      'draft bit 888',
+      'draft memo 777'
     ].reduce((total, body) => total + countAdminOverviewWords(body), 0);
 
     mockCollections({
       essay: [
-        withBody(essay('published-essay'), '中文 alpha 123'),
-        withBody(essay('draft-essay', { draft: true }), '草稿 draft 999')
+        withBody(essay('published-essay'), 'hello alpha 123'),
+        withBody(essay('draft-essay', { draft: true }), 'draft draft 999')
       ],
       bits: [
         withBody(bit('published-bit'), 'beta test 42'),
-        withBody(bit('draft-bit', { draft: true }), '草稿 bit 888')
+        withBody(bit('draft-bit', { draft: true }), 'draft bit 888')
       ],
       memo: [
-        withBody(memo('published-memo'), 'かな memo'),
-        withBody(memo('draft-memo', { draft: true }), '草稿 memo 777')
+        withBody(memo('published-memo'), 'sample memo'),
+        withBody(memo('draft-memo', { draft: true }), 'draft memo 777')
       ]
     });
 

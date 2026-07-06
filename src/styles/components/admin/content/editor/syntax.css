@@ -1,5 +1,5 @@
 /* Admin Content Editor Syntax Panel
-   承载 Markdown 语法实例与快捷键速查；插入行为只通过编辑器命令通道触发。
+   Hosts Markdown syntax examples and keyboard shortcut reference; insertion is triggered only via the editor command channel.
 */
 
 .admin-editor-syntax-panel {

@@ -25,17 +25,17 @@ describe('tags', () => {
 
   it('collects summaries with stable counts and preferred labels', () => {
     const entries = [
-      { id: 'entry-a', data: { tags: ['Astro', '构建'] } },
-      { id: 'entry-b', data: { tags: ['astro', '构建'] } },
-      { id: 'entry-c', data: { tags: ['部署'] } }
+      { id: 'entry-a', data: { tags: ['Astro', 'build'] } },
+      { id: 'entry-b', data: { tags: ['astro', 'build'] } },
+      { id: 'entry-c', data: { tags: ['deploy'] } }
     ];
 
     const summaries = collectTagSummary(entries);
 
     expect(summaries).toHaveLength(3);
     expect(summaries).toContainEqual({ key: 'astro', label: 'astro', count: 2 });
-    expect(summaries).toContainEqual({ key: '构建', label: '构建', count: 2 });
-    expect(summaries).toContainEqual({ key: '部署', label: '部署', count: 1 });
+    expect(summaries).toContainEqual({ key: 'build', label: 'build', count: 2 });
+    expect(summaries).toContainEqual({ key: 'deploy', label: 'deploy', count: 1 });
   });
 
   it('throws when a tag collapses into a non-routable segment', () => {

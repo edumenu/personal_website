@@ -7,7 +7,7 @@ import {
 
 describe('bits card view model', () => {
   it('shares the 180-character full-render rule with bits cards', () => {
-    expect(deriveBitsCardText('短内容 **Markdown**').shouldRenderFull).toBe(true);
+    expect(deriveBitsCardText('Short content **Markdown**').shouldRenderFull).toBe(true);
     expect(deriveBitsCardText('a'.repeat(BITS_CARD_FULL_RENDER_LIMIT + 1))).toMatchObject({
       shouldRenderFull: false,
       excerpt: `${'a'.repeat(BITS_CARD_FULL_RENDER_LIMIT)}…`

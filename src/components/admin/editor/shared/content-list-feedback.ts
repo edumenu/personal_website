@@ -14,7 +14,7 @@ export const storeContentListActionFeedback = (value: ContentListActionFeedback)
   try {
     window.sessionStorage.setItem(CONTENT_LIST_ACTION_FEEDBACK_STORAGE_KEY, value);
   } catch {
-    // 仅用于刷新后的成功提示；写入失败不影响已经完成的保存/删除。
+    // Only used for post-refresh success feedback; write failures do not affect the completed save/delete.
   }
 };
 

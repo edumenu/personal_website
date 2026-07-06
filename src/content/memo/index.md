@@ -1,80 +1,80 @@
 ---
-title: "生活小记"
-subtitle: "不曾虚度的光"
+title: "Life Notes"
+subtitle: "Time well spent"
 date: 2026-01-10
 draft: false
 ---
 
-时间流经我们，如同风穿过回廊。
-<br />总有一些瞬间，携带着特别的气息或光亮，短暂停留后便消散。
-<br />有些感受，无法被镜头承载，有些记忆难以被影像收藏。
-<br />也许，为瞬间的感受留下一份文字备份，正是抵抗遗忘最温柔却最有效的方式。
+Time flows through us like wind through a corridor.
+<br />Some moments carry a particular quality of light or feeling — they linger briefly, then dissolve.
+<br />Some impressions resist the camera; some memories refuse to be pinned down in images.
+<br />Perhaps leaving a written record of those fleeting moments is the gentlest, most effective way to push back against forgetting.
 
-## 2025年记
+## 2025
 
-### 新屋
+### New Place
 
-搬家当晚把小灯放在地上，屋里还堆着箱子。我们用纸箱当桌子，吃了顿外卖。第二天起床才觉得正式住进来。
+The night we moved in, I set a small lamp on the floor among the boxes. We used a cardboard box as a table and ordered takeout. The next morning I woke up feeling like we'd truly moved in.
 
-### 小城远行
+### Seaside Town
 
-临时决定去海边小城，清晨到站，先在站前吃了热豆浆。沿堤走一圈，海风把帽子吹得东倒西歪。回来时把车票夹进钱包。
+We decided on a whim to go to a small coastal town. Arrived early morning, had hot soy milk at a stall near the station. Walked the seawall once; the wind nearly took my hat. On the way back I slipped my ticket into my wallet.
 
-### 夜归
+### Coming Home Late
 
-晚上回到常走的路口，店名换了两次。雨刚停，路面反光。站了一会儿才走。
+Walking home that night along a familiar stretch, the shop signs had changed twice over. The rain had just stopped and the pavement was shining. I stood there a moment before moving on.
 
-### 旧书店
+### Old Bookshop
 
-下雨时躲进旧书店，门口的小铃一直响。挑了本二手散文，在店里看了几页。老板用旧报纸包书。
+Ducked into an old bookshop to get out of the rain. The little bell above the door kept ringing. Picked out a secondhand essay collection and read a few pages inside. The owner wrapped it in old newspaper.
 
-### 烛光饭
+### Candlelight Dinner
 
-一次停电，点蜡烛吃饭。菜很简单，屋里却安静得能听见雨声。后来把备用蜡烛补齐。
+The power went out once. We ate by candlelight — simple food, but the house was quiet enough to hear the rain. Afterward I replenished the spare candles.
 
-### 相框合影
+### Two Photos, One Frame
 
-整理相册时挑两张旧照片放在同一相框里。放在窗边，早上光线刚好。路过就会多看一眼。
+Sorting through old albums, I picked two photos and put them in the same frame. Set it on the windowsill where the morning light hits just right. I find myself pausing to look at it every time I walk by.
 
-### 久别相聚
+### Old Friends Reunite
 
-多年未见的朋友来访，一起散步到河边。聊到很晚，还是很多话没说完。临走前约好下次别隔太久。
+A friend I hadn't seen in years came to visit. We walked to the river together and talked until late, still leaving much unsaid. Said goodbye with a promise not to wait so long next time.
 
-### 夜跑路
+### Night Runs
 
-转凉后开始夜跑，固定一条长街。路灯一盏盏过去，脚步声很清楚。回家后睡得踏实。
+When it cooled down I started running at night, always the same long street. The streetlamps went past one by one and my footsteps sounded clear. I sleep soundly afterward.
 
-> 这一年没有大事，但留下不少可以回想的瞬间。
+> Nothing dramatic happened this year, but plenty of moments worth returning to.
 
-## 2024年记
+## 2024
 
-### 河边晚
+### By the River at Dusk
 
-傍晚去河边坐一会儿，远处有人放音乐。风不大，水面有细碎的光。坐到天黑才回。
+Went and sat by the river for a while in the evening. Someone was playing music in the distance. Barely any wind; the water had fine, shifting light on it. Stayed until dark.
 <figure class="figure">
-  <img src="/images/memo/demo-memo-01.webp" alt="图注示例图片 1" />
-  <figcaption class="figure-caption">图注示例：这是图片的说明文字。</figcaption>
+  <img src="/images/memo/demo-memo-01.webp" alt="Figure example image 1" />
+  <figcaption class="figure-caption">Caption example: descriptive text for the image.</figcaption>
 </figure>
 
-### 手写信
+### Handwritten Letter
 
-给远方朋友写了封信，用掉两张纸。写到最后才发现，很多话平时不会说。寄出前又读了一遍。
+Wrote a letter to a friend far away, used two sheets of paper. Only by the end did I realize how much I never say out loud. Read it through once more before mailing it.
 
-### 小城旅
+### Small Town Trip
 
-周末去了附近小城，吃了当地早餐。带回几张明信片，贴在书桌前。那趟路短，但很舒服。
+Went to a nearby town for the weekend, had a local breakfast. Brought back a few postcards and stuck them up above my desk. The trip was short but easy.
 
-## 2023年记
+## 2023
 
-### 初雪
+### First Snow
 
-第一场雪下得很轻，街上很安静。站在窗前看了很久。
+The first snowfall was light. The streets were quiet. I stood at the window and watched for a long time.
 
 
-### 书角落
+### Book Corner
 
-把旧书架重新刷漆，摆上常读的书。特地留了一层空位。夜里开一盏小灯坐一会儿。
+Repainted an old bookshelf and arranged the books I read most. Left one shelf deliberately empty. At night I sit there with a small lamp for a while.
 
-### 旧友再见
+### Old Friends Again
 
-久别的朋友聚在一起吃饭。大家都变了些，但笑起来还是熟悉。散场时心里很暖。
+A group of old friends gathered for a meal. Everyone had changed a little, but the smiles were familiar. I felt warm on the walk home.

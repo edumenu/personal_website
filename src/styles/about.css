@@ -1,5 +1,5 @@
 /* about.css
-   承载 about 页面私有规则，并保留普通 Markdown 代码块能力。
+   Holds private rules for the about page, while preserving standard Markdown code block support.
 */
 @import "./components/code-block.css";
 

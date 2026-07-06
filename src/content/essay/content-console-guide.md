@@ -1,142 +1,142 @@
 ---
-title: Content Console 使用指南
-description: 说明 astro-whono 本地 Content Console 在开发环境下的内容类型、列表查找、编辑预览与下载删除等能力。
-badge: 指南
+title: Content Console User Guide
+description: A guide to the astro-whono local Content Console — content types, list filtering, editing, preview, download, and deletion in the development environment.
+badge: Guide
 date: 2026-06-13
-tags: [ "Content Console", "指南" ]
+tags: [ "Content Console", "Guide" ]
 draft: false
 ---
 
-astro-whono 提供一个本地 Content Console，用于在开发环境中管理站点的写作内容。
+astro-whono includes a local Content Console for managing your site's written content in the development environment.
 
-Content Console 的入口是 `/admin/content/`。它覆盖随笔、絮语、小记、关于四类内容的浏览、查找、编辑与预览，并支持新建草稿、下载源文件与删除，便于在不直接手写 frontmatter 的情况下维护内容。
+The Content Console lives at `/admin/content/`. It covers browsing, searching, editing, and previewing four content types — essays, bits, memo, and about — and supports creating drafts, downloading source files, and deleting entries, making it easy to maintain content without hand-editing frontmatter.
 
-:::note[开发环境]
-`/admin/content/` 及其编辑页仅在开发环境可操作。生产环境访问时只显示本地开发提示，不加载内容数据与编辑器；`/api/admin/content/*` 仅服务本地后台，不作为公开 API。
+:::note[Development environment]
+`/admin/content/` and its editing pages are only operational in the development environment. In production, visiting these URLs shows a local-only development notice and loads neither content data nor the editor. `/api/admin/content/*` routes serve only the local back-end and are not exposed as a public API.
 :::
 
-## 本地启动与入口
+## Starting Locally and Accessing the Console
 
-本地开发时，可通过以下命令启动项目：
+To start the project locally:
 
 ```bash
 npm install
 npm run dev
 ```
 
-默认情况下，开发服务器会运行在 `http://localhost:4321/`。启动后可直接访问：
+By default the dev server runs at `http://localhost:4321/`. Once it's running, navigate directly to:
 
 ```text
 http://localhost:4321/admin/content/
 ```
 
-如果本地修改了开发端口，请将 `4321` 替换为实际端口。
+If you changed the dev port, replace `4321` with your actual port.
 
-Content Console 直接读取 `src/content/**` 下的源文件，不依赖数据库或外部服务。新建、保存与删除都会落到仓库内的内容文件，相关改动可通过 Git 跟踪和回退。
+Content Console reads source files directly from `src/content/**` without relying on a database or external service. Creating, saving, and deleting entries all operate on the content files inside the repository, so changes can be tracked and reverted with Git.
 
-## 内容类型与能力
+## Content Types and Capabilities
 
-Content Console 统一管理四类内容，但它们的能力并不相同：
+Content Console manages four content types, though their capabilities differ:
 
-| 内容 | 目录 | 新建 | 编辑 | 删除 | 列表筛选 |
+| Content | Directory | Create | Edit | Delete | List Filters |
 | :--- | :--- | :---: | :---: | :---: | :---: |
-| 随笔 | `src/content/essay/` | 支持 | 支持 | 支持 | 支持 |
-| 絮语 | `src/content/bits/` | 支持 | 支持 | 支持 | 支持 |
-| 小记 | `src/content/memo/index.md` | — | 支持 | — | — |
-| 关于 | `src/content/about/index.md` | — | 支持 | — | — |
+| Essay | `src/content/essay/` | Yes | Yes | Yes | Yes |
+| Bits | `src/content/bits/` | Yes | Yes | Yes | Yes |
+| Memo | `src/content/memo/index.md` | — | Yes | — | — |
+| About | `src/content/about/index.md` | — | Yes | — | — |
 
-随笔与絮语是多条内容，可在控制台新建草稿、逐条编辑与删除，列表也提供筛选与分页。小记与关于是固定单页内容，只能编辑现有正文，不支持新建或删除。
+Essays and bits are multi-entry content types — you can create drafts, edit, and delete them individually, and the list provides filtering and pagination. Memo and about are fixed single-page content types that only support editing the existing body; creating or deleting them is not supported.
 
-## 浏览、筛选与搜索
+## Browsing, Filtering, and Searching
 
-打开 `/admin/content/` 时，默认按随笔、絮语、小记、关于分组展示内容概览。顶部工具栏提供以下能力：
+Opening `/admin/content/` shows a grouped overview of content across essays, bits, memo, and about by default. The top toolbar provides:
 
-- 搜索：按标题、标签或 slug 跨内容查找
-- 范围：在「全部内容」与单类内容之间切换
-- 状态：全部状态 / 已发布 / 仅草稿
-- 排序：最近更新 / 标题 A-Z
-- 年份：按内容年份过滤
+- **Search:** find content by title, tag, or slug across all types
+- **Scope:** switch between "All content" and a single content type
+- **Status:** All / Published / Drafts only
+- **Sort:** Most recently updated / Title A-Z
+- **Year:** filter by content year
 
-状态、排序、年份筛选与分页仅对随笔、絮语生效；小记与关于是固定单页，不暴露这些筛选项。列表中，草稿标记为 `[draft]`，关闭归档的随笔标记为 `[archive off]`。
+Status, sort, year, and pagination filters only apply to essays and bits. Memo and about are fixed single pages and do not expose these filters. In the list, drafts are marked `[draft]` and essays with archiving disabled are marked `[archive off]`.
 
-每一项都提供「编辑」按钮，以及「更多」菜单中的修改信息、前台查看、下载与删除操作。
+Every entry has an **Edit** button, plus a **More** menu with options for editing metadata, viewing the public page, downloading, and deleting.
 
-## 新建与编辑
+## Creating and Editing
 
-### 随笔
+### Essays
 
-在随笔分组点击「新建文章」，填写标题等基础信息后会生成一篇草稿，并跳转到编辑页。
+Click **New Post** in the essay section, fill in the title and other basic info, and a draft is generated — the editor opens automatically.
 
-随笔编辑页提供：
+The essay editor provides:
 
-- 基于 CodeMirror 的正文编辑区，内置多种语法高亮主题与行号选项
-- 编辑 / 预览布局切换，预览由服务端渲染
-- frontmatter 信息面板：发布日期、更新日期、标签、草稿与归档等字段
-- 目录与 Markdown 语法两个辅助侧栏
-- 工具栏：常用 Markdown、数学公式、emoji、图片与画廊
-- 正文图片上传：上传后保存到当前内容的附件目录，并插入 Markdown
+- A CodeMirror-based body editor with multiple syntax-highlighting themes and a line-number toggle
+- Edit / Preview layout switcher (preview is server-side rendered)
+- A frontmatter panel: publish date, update date, tags, draft and archive fields
+- Table of contents and Markdown syntax reference sidebars
+- A toolbar for common Markdown, math, emoji, images, and galleries
+- Inline image upload: images are saved to the entry's attachments directory and inserted into the Markdown
 
-### 絮语
+### Bits
 
-在絮语分组点击「新建动态」，选择发布时间后会生成一条草稿并跳转到编辑页。
+Click **New Post** in the bits section, choose a publish time, and a draft is created — the editor opens automatically.
 
-絮语编辑页是独立工作台，可编辑正文、基础信息与配图（`images`）行，支持图片上传，并提供实时卡片预览，所见与 `/bits/` 列表中的卡片一致。
+The bits editor is a dedicated workspace for editing the body, metadata, and image rows (`images`). It supports image uploads and includes a live card preview that matches the cards shown in the `/bits/` list.
 
-### 小记与关于
+### Memo and About
 
-小记与关于是固定单页内容，编辑页只处理正文：
+Memo and about are fixed single-page content types; their editing pages handle only the body:
 
-- 小记：编辑 `src/content/memo/index.md` 正文，支持插入正文图片、页面预览与正文目录
-- 关于：编辑 `src/content/about/index.md` 正文，预览中的友链与 FAQ 会按公开页样式渲染；联系链接位置用 `::contact-links` 占位控制
+- **Memo:** edits `src/content/memo/index.md`, supports inline image insertion, page preview, and a body table of contents
+- **About:** edits `src/content/about/index.md`; friend links and FAQs render in the preview using the same styles as the public page; the contact links section is controlled with the `::contact-links` placeholder
 
-小记与关于的页面主副标题不在这里维护，统一在 Theme Console 调整。
+The page title and subtitle for memo and about are not managed here — adjust them in Theme Console instead.
 
-## 批量操作
+## Bulk Operations
 
-勾选列表中的内容后，可通过「批量操作」执行：
+After selecting entries in the list, the **Bulk Actions** menu lets you:
 
-- 发布 / 改草稿：批量切换 `draft` 状态
-- 下载：把所选内容的源文件打包成 zip 下载
-- 删除：批量删除所选内容，源文件移入回收站（删除前会确认）
+- **Publish / Set to draft:** toggle the `draft` state in bulk
+- **Download:** package the selected source files as a zip download
+- **Delete:** bulk-delete selected entries (source files are moved to the trash; a confirmation prompt is shown before deleting)
 
-批量操作的范围是当前列表中已勾选的内容；可以先用筛选或搜索缩小范围，再批量处理。
+Bulk operations apply to the currently selected entries in the list. Use filtering or search to narrow the scope first, then act in bulk.
 
-## 下载与删除
+## Download and Delete
 
-- 下载：在该条的「更多」菜单点「下载源文件」，得到对应的 Markdown 文件
-- 删除：在该条的「更多」菜单中删除，源文件会被移入回收站，而不是直接抹除；删除前会确认
+- **Download:** click **Download source file** in an entry's More menu to get the corresponding Markdown file
+- **Delete:** use the More menu to delete; the source file is moved to the trash rather than permanently erased, and a confirmation prompt is shown before deleting
 
-下载与删除作用于源文件本身。删除仅随笔、絮语支持，小记与关于不提供删除。
+Download and delete operate on the source files themselves. Deletion is only available for essays and bits; memo and about cannot be deleted.
 
-## 内容字段与写作约定
+## Content Fields and Writing Conventions
 
-Content Console 负责录入和维护内容，具体的 frontmatter 字段、图片路径规则与正文写作约定（Callout、Figure、Gallery、公式等）仍以仓库 README 「内容与写作」为准，这里不再重复。
+Content Console handles data entry and maintenance. The specific frontmatter fields, image path rules, and writing conventions (callouts, figures, galleries, math, etc.) are documented in the repository README under "Content and Writing" and are not repeated here.
 
-**新建的内容默认是草稿**。随笔、絮语的草稿在本地开发可见，生产构建、RSS 与公开列表会自动过滤；小记是单页内容，不应标记为草稿。
-
----
-
-## 写在最后 
-
-:::info[为什么会做一个本地后台]
-Content Console 是整个后台里最复杂、投入时间最多的部分。既然都在本地写作、都要启动开发服务器，直接编辑 Markdown 也能完成，可能会有朋友疑惑为什么还要做这样一套后台？
-
-- astro-whono 面向的用户不一定熟悉前端。直接编辑源文件需要记住 frontmatter 字段、目录结构和写作约定，后台把这些收进表单与按钮，降低上手门槛。
-- 写作时更关心最终的排版效果。编辑页内置服务端预览，正文、卡片与关于页都能在保存前看到接近前台的呈现，不必来回切到浏览器确认。
-- 常用的内容格式（Callout、图片、画廊、公式、emoji 等）可以从工具栏直接插入，省去手写标记和查阅文档。
-- 小记、关于这类固定单页，过去只能改源文件；现在可以在后台原位编辑正文并预览，更方便。
-
-Content Console 的目标不是替代命令行或编辑器，而是让没有代码基础的人也能顺手维护自己的内容。当然最好的方案还是做成真正的 CMS ，但那是另一个量级的工作了，也不在近期计划内。
-:::
-
-### 🔜当前进度与后续计划
-
-Content Console 最初设想的功能目前基本实现，Admin 后台后续也会以维护和细节优化为主，暂时没有继续叠加新功能的计划。如果你在使用中有合适的想法或建议，也欢迎提出。
-
-:::tip[后续计划]
-评论功能在计划之内，目前初步考虑接入 Waline。随笔（essay）的接入相对直接；絮语（bits）是短动态类型的页面，还需要重新设计评论系统在这种页面下的样式与适配方式。因此评论模块虽然已经列入计划，正式上线可能还需要一些时间。
-:::
+**Newly created content is a draft by default.** Essay and bits drafts are visible during local development; production builds, RSS feeds, and public listings filter them out automatically. Memo is a single-page content type and should not be marked as a draft.
 
 ---
 
-以上内容覆盖了 Content Console 当前的内容管理入口与常用操作。使用中如果遇到内容异常、保存问题，或对功能有想法和建议，都欢迎提交 Issue。
+## A Note on Why This Exists
+
+:::info[Why build a local back-end at all?]
+Content Console is the most complex and time-intensive part of the entire back-end. Since everything happens locally and the dev server is already running, you could just edit Markdown files directly — so why build a back-end like this?
+
+- astro-whono targets users who may not be comfortable with front-end development. Editing source files directly requires memorizing frontmatter fields, directory structure, and writing conventions; the console moves those into forms and buttons to lower the barrier.
+- Writing with the final layout in mind matters. The editor has built-in server-side preview so you can see a near-production rendering of the body, cards, and about page before saving — no more switching back and forth to the browser.
+- Common content formats (callouts, images, galleries, math, emoji, etc.) can be inserted directly from the toolbar, saving you from hand-typing markup or consulting documentation.
+- Fixed single pages like memo and about previously required editing source files directly; now you can edit the body in the console and preview it in place.
+
+The goal of Content Console is not to replace the command line or a code editor, but to let people without a coding background comfortably maintain their own content. A proper CMS would be ideal, but that's a different order of magnitude of work and is not on the near-term roadmap.
+:::
+
+### 🔜 Current Status and Future Plans
+
+Content Console has largely achieved its originally planned feature set. The admin back-end going forward will focus on maintenance and polish rather than adding new features. If you have suggestions or ideas while using it, feel free to share them.
+
+:::tip[Coming later]
+Comment support is planned — Waline is the current leading candidate. Integration on essays is relatively straightforward; bits is a short-update page type that will require rethinking comment system layout and adaptation for that style. So while comments are on the roadmap, a formal release may still be some time away.
+:::
+
+---
+
+This covers the current content management entry points and common operations in Content Console. If you run into content issues, save problems, or have feature ideas or suggestions, please open an Issue.

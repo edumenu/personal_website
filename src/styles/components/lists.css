@@ -1,5 +1,5 @@
 /* Lists
-   负责通用列表与归档布局；禁止放页面专属卡片或页面私有间距调优。
+   Responsible for general list and archive layouts; do not add page-specific cards or page-private spacing adjustments here.
 */
 
 .list {

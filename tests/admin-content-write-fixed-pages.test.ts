@@ -22,16 +22,16 @@ describe('admin content fixed-page write contract', () => {
     expect(JSON.parse(await getResponse.text()).payload.values).toEqual({});
 
     const nextBody = [
-      '## 朋友们',
+      '## Friends',
       '',
       ':::friend{name="Alice" url="https://alice.example"}',
       'Engineer',
       ':::',
       '',
-      '## 常见问题',
+      '## FAQ',
       '',
-      ':::faq{question="能编辑吗？"}',
-      '可以。',
+      ':::faq{question="Can this be edited?"}',
+      'Yes.',
       ':::',
       ''
     ].join('\n');
@@ -69,7 +69,7 @@ describe('admin content fixed-page write contract', () => {
 
     const after = await readFile(path.join(getTempRoot(), 'src', 'content', 'about', 'index.md'), 'utf8');
     expect(after).toContain(':::friend{name="Alice" url="https://alice.example"}');
-    expect(after).toContain(':::faq{question="能编辑吗？"}');
+    expect(after).toContain(':::faq{question="Can this be edited?"}');
     expect(after).toBe(['---', '---', nextBody].join('\n'));
     expect(after.endsWith(nextBody)).toBe(true);
   });
@@ -83,7 +83,7 @@ describe('admin content fixed-page write contract', () => {
     const before = await readFile(path.join(getTempRoot(), 'src', 'content', 'memo', 'index.md'), 'utf8');
     const beforeSection = splitMarkdownFrontmatter(before);
 
-    const nextBody = ['# Memo', '', '小记正文已写入。', ''].join('\n');
+    const nextBody = ['# Memo', '', 'Memo body has been written.', ''].join('\n');
     const response = await POST({
       request: createJsonRequest('http://127.0.0.1:4321/api/admin/content/entry', {
         collection: 'memo',

@@ -11,92 +11,92 @@ import {
 describe('memo page content split', () => {
   it('treats markdown before the first H2 as editable memo intro', () => {
     const source = [
-      '时间流经我们。  ',
-      '也许，为瞬间留下一份文字备份。',
+      'Time flows through us.  ',
+      'Perhaps, leave a written record of those fleeting moments.',
       '',
-      '## 2025年记',
+      '## Notes from 2025',
       '',
-      '### 新屋',
+      '### New Home',
       '',
-      '搬家当晚把小灯放在地上。'
+      'On moving night I placed a small lamp on the floor.'
     ].join('\n');
 
     expect(splitMemoMarkdownBody(source)).toEqual({
       introMarkdown: [
-        '时间流经我们。  ',
-        '也许，为瞬间留下一份文字备份。',
+        'Time flows through us.  ',
+        'Perhaps, leave a written record of those fleeting moments.',
         '',
         ''
       ].join('\n'),
       contentMarkdown: [
-        '## 2025年记',
+        '## Notes from 2025',
         '',
-        '### 新屋',
+        '### New Home',
         '',
-        '搬家当晚把小灯放在地上。'
+        'On moving night I placed a small lamp on the floor.'
       ].join('\n'),
       hasBodyIntro: true
     });
   });
 
   it('keeps legacy intro available when the memo body starts with a content H2', () => {
-    const source = ['## 2025年记', '', '### 新屋', '', '正文'].join('\n');
+    const source = ['## Notes from 2025', '', '### New Home', '', 'Body text'].join('\n');
 
     expect(splitMemoMarkdownBody(source)).toEqual({
       introMarkdown: '',
       contentMarkdown: source,
       hasBodyIntro: false
     });
-    expect(LEGACY_MEMO_INTRO_LINES).toContain('时间流经我们，如同风穿过回廊。');
+    expect(LEGACY_MEMO_INTRO_LINES).toContain('Time flows through us like wind through a corridor.');
   });
 
   it('ignores H2 markers inside fenced code when locating the content body', () => {
     const source = [
-      '开头说明。',
+      'Opening note.',
       '',
       '```markdown',
-      '## 不是正文标题',
+      '## Not a real heading',
       '```',
       '',
-      '## 2025年记'
+      '## Notes from 2025'
     ].join('\n');
 
-    expect(findFirstMemoContentHeadingOffset(source)).toBe(source.lastIndexOf('## 2025年记'));
-    expect(splitMemoMarkdownBody(source).introMarkdown).toContain('## 不是正文标题');
+    expect(findFirstMemoContentHeadingOffset(source)).toBe(source.lastIndexOf('## Notes from 2025'));
+    expect(splitMemoMarkdownBody(source).introMarkdown).toContain('## Not a real heading');
   });
 
   it('splits rendered html using the first rendered H2 boundary', () => {
     const rendered = [
-      '<p>时间流经我们。<br>',
-      '也许，为瞬间留下一份文字备份。</p>',
-      '<h2 id="2025年记">2025年记</h2>',
-      '<p>正文</p>'
+      '<p>Time flows through us.<br>',
+      'Perhaps, leave a written record of those fleeting moments.</p>',
+      '<h2 id="notes-from-2025">Notes from 2025</h2>',
+      '<p>Body text</p>'
     ].join('\n');
 
-    expect(splitMemoRenderedHtml(rendered, true, [{ depth: 2, slug: '2025年记' }])).toEqual({
+    expect(splitMemoRenderedHtml(rendered, true, [{ depth: 2, slug: 'notes-from-2025' }])).toEqual({
       introHtml: [
-        '<p>时间流经我们。<br>',
-        '也许，为瞬间留下一份文字备份。</p>'
+        '<p>Time flows through us.<br>',
+        'Perhaps, leave a written record of those fleeting moments.</p>'
       ].join('\n'),
-      contentHtml: ['<h2 id="2025年记">2025年记</h2>', '<p>正文</p>'].join('\n')
+      contentHtml: ['<h2 id="notes-from-2025">Notes from 2025</h2>', '<p>Body text</p>'].join('\n')
     });
   });
 
   it('uses rendered heading metadata instead of raw h2 tags in the intro', () => {
     const rendered = [
-      '<p><h2>只是原始 HTML 示例</h2></p>',
-      '<h2 id="2025年记">2025年记</h2>',
-      '<p>正文</p>'
+      '<p><h2>Just a raw HTML example</h2></p>',
+      '<h2 id="notes-from-2025">Notes from 2025</h2>',
+      '<p>Body text</p>'
     ].join('\n');
 
-    expect(splitMemoRenderedHtml(rendered, true, [{ depth: 2, slug: '2025年记' }])).toEqual({
-      introHtml: '<p><h2>只是原始 HTML 示例</h2></p>',
-      contentHtml: ['<h2 id="2025年记">2025年记</h2>', '<p>正文</p>'].join('\n')
+    expect(splitMemoRenderedHtml(rendered, true, [{ depth: 2, slug: 'notes-from-2025' }])).toEqual({
+      introHtml: '<p><h2>Just a raw HTML example</h2></p>',
+      contentHtml: ['<h2 id="notes-from-2025">Notes from 2025</h2>', '<p>Body text</p>'].join('\n')
     });
   });
 
   it('keeps all rendered html in content when there is no body intro', () => {
-    const rendered = '<h2 id="2025年记">2025年记</h2>\n<p>正文</p>';
+    const rendered = '<h2 id="notes-from-2025">Notes from 2025</h2>\n<p>Body text</p>';
 
     expect(splitMemoRenderedHtml(rendered, false)).toEqual({
       introHtml: '',
@@ -106,32 +106,32 @@ describe('memo page content split', () => {
 
   it('resolves rendered sections from markdown body and rendered headings', () => {
     expect(resolveMemoRenderedSections({
-      markdownBody: ['引言', '', '## 2025年记', '', '正文'].join('\n'),
-      renderedHtml: ['<p>引言</p>', '<h2 id="2025年记">2025年记</h2>', '<p>正文</p>'].join('\n'),
-      headings: [{ depth: 2, text: '2025年记', slug: '2025年记' }]
+      markdownBody: ['Intro', '', '## Notes from 2025', '', 'Body text'].join('\n'),
+      renderedHtml: ['<p>Intro</p>', '<h2 id="notes-from-2025">Notes from 2025</h2>', '<p>Body text</p>'].join('\n'),
+      headings: [{ depth: 2, text: 'Notes from 2025', slug: 'notes-from-2025' }]
     })).toEqual({
-      introHtml: '<p>引言</p>',
-      contentHtml: ['<h2 id="2025年记">2025年记</h2>', '<p>正文</p>'].join('\n')
+      introHtml: '<p>Intro</p>',
+      contentHtml: ['<h2 id="notes-from-2025">Notes from 2025</h2>', '<p>Body text</p>'].join('\n')
     });
   });
 
   it('builds memo toc groups from H2 and nested H3 headings', () => {
     expect(buildMemoTocGroups([
-      { depth: 3, text: '孤立 H3', slug: 'orphan' },
-      { depth: 2, text: '2025年记', slug: '2025' },
-      { depth: 3, text: '新屋', slug: 'new-home' },
-      { depth: 3, text: '雨夜', slug: 'rain' },
-      { depth: 2, text: '2026年记', slug: '2026' }
+      { depth: 3, text: 'Orphan H3', slug: 'orphan' },
+      { depth: 2, text: 'Notes from 2025', slug: '2025' },
+      { depth: 3, text: 'New Home', slug: 'new-home' },
+      { depth: 3, text: 'Rainy Night', slug: 'rain' },
+      { depth: 2, text: 'Notes from 2026', slug: '2026' }
     ])).toEqual([
       {
-        title: '2025年记',
+        title: 'Notes from 2025',
         items: [
-          { text: '新屋', slug: 'new-home' },
-          { text: '雨夜', slug: 'rain' }
+          { text: 'New Home', slug: 'new-home' },
+          { text: 'Rainy Night', slug: 'rain' }
         ]
       },
       {
-        title: '2026年记',
+        title: 'Notes from 2026',
         items: []
       }
     ]);

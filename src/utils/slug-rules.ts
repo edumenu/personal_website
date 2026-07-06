@@ -30,8 +30,9 @@ export const flattenEntryIdToSlug = (entryId: string): string =>
   entryId.replaceAll('/', '-');
 
 /**
- * Astro glob loader 会按路径段做 GitHub-style slug 化得到默认公开 entry id。
- * Admin Content 的源文件 entryId 保留真实文件名，因此写入校验需要显式派生公开 id。
+ * The Astro glob loader derives the default public entry id by applying GitHub-style slugification
+ * to each path segment. Admin Content preserves the real filename as the source entryId, so
+ * write-time validation must explicitly derive the public id.
  */
 export const contentSourceEntryIdToPublicEntryId = (entryId: string): string => {
   const normalized = entryId.trim().replace(/\\/g, '/').replace(/\/+$/g, '');

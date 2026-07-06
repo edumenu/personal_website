@@ -1,6 +1,6 @@
 # astro-whono
 
-[中文](README.md) | [English](README.en.md)
+[English](README.md) | [English (alt)](README.en.md)
 
 [![CI](https://img.shields.io/github/actions/workflow/status/cxro/astro-whono/ci.yml?style=flat&label=CI&labelColor=2E3440&color=A3BE8C&logo=githubactions&logoColor=ECEFF4)](https://github.com/cxro/astro-whono/actions/workflows/ci.yml)  [![Node](https://img.shields.io/badge/Node-%3E%3D22.12.0-81A1C1?style=flat&labelColor=2E3440&logo=nodedotjs&logoColor=ECEFF4)](README.en.md#requirements)  [![Astro](https://img.shields.io/github/package-json/dependency-version/cxro/astro-whono/astro?branch=main&style=flat&label=Astro&labelColor=2E3440&color=BC52EE&logo=astro&logoColor=ECEFF4)](https://docs.astro.build/)  [![License](https://img.shields.io/badge/License-MIT-4C566A?style=flat&labelColor=2E3440&logo=opensourceinitiative&logoColor=ECEFF4)](LICENSE)
 
@@ -268,7 +268,7 @@ If the article has a revision date, add:
 updatedAt: 2026-01-02
 ```
 
-`updatedAt` is an optional update date. Prefer `YYYY-MM-DD`. When set, the home index, essay list, and article detail page replace the original visible date with an update label such as `更新于：YYYY-MM-DD`; when omitted, pages keep the existing date display.
+`updatedAt` is an optional update date. Prefer `YYYY-MM-DD`. When set, the home index, essay list, and article detail page replace the original visible date with an update label such as `Updated on: YYYY-MM-DD`; when omitted, pages keep the existing date display.
 
 Unquoted YAML datetimes are also accepted. In rare UTC-boundary cases, the parser may have already lost the original timezone text; in that case the parsed UTC date is used.
 

@@ -1,5 +1,5 @@
 /* Admin Content Editor About Workspace
-   about 是固定单页 body-only 工作台，正文与预览骨架复用 shared editor shell。
+   The about page is a static single-page, body-only workspace; its content and preview scaffold reuse the shared editor shell.
 */
 
 .admin-about-editor.admin-editor-shell {

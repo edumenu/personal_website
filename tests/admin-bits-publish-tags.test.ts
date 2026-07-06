@@ -10,35 +10,35 @@ import {
 describe('bits publish tags helpers', () => {
   it('splits location tags from stored tags text for the publish strip', () => {
     expect(splitBitsPublishTagsText([
-      'LOC: 上海',
-      '摄影',
-      '#建筑'
+      'LOC: Shanghai',
+      'photography',
+      '#architecture'
     ].join('\n'))).toEqual({
-      locationText: '上海',
-      inlineTagsText: '#摄影 #建筑'
+      locationText: 'Shanghai',
+      inlineTagsText: '#photography #architecture'
     });
   });
 
   it('normalizes inline hash tags, separators and accidental location tags', () => {
-    expect(fromInlineBitsTags(' #摄影， #建筑,  LOC:旧地点   #夜景 ')).toEqual([
-      '摄影',
-      '建筑',
-      '夜景'
+    expect(fromInlineBitsTags(' #photography, #architecture,  LOC:old-location   #nightscape ')).toEqual([
+      'photography',
+      'architecture',
+      'nightscape'
     ]);
   });
 
   it('merges location and inline tags back into the saved tags text', () => {
-    expect(mergeBitsPublishTagsText(' loc: 北京 ', ' #摄影， #建筑  LOC:旧地点 #夜景 ')).toBe([
-      'loc:北京',
-      '摄影',
-      '建筑',
-      '夜景'
+    expect(mergeBitsPublishTagsText(' loc: Beijing ', ' #photography, #architecture  LOC:old-location #nightscape ')).toBe([
+      'loc:Beijing',
+      'photography',
+      'architecture',
+      'nightscape'
     ].join('\n'));
   });
 
   it('keeps empty input compact', () => {
     expect(normalizeBitsLocationInput(' LOC:  ')).toBe('');
-    expect(toInlineBitsTags(['', '#daily', '  建筑  '])).toBe('#daily #建筑');
-    expect(mergeBitsPublishTagsText('', ' LOC:旧地点  #daily ')).toBe('daily');
+    expect(toInlineBitsTags(['', '#daily', '  architecture  '])).toBe('#daily #architecture');
+    expect(mergeBitsPublishTagsText('', ' LOC:old-location  #daily ')).toBe('daily');
   });
 });

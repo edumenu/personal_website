@@ -1,5 +1,5 @@
 /* Site Overview
-   /admin/ 根页的站点报告布局。保持无卡片结构，以分隔线、比例条和点阵表达信息层级。
+   Layout for the site report on the /admin/ root page. Maintains a card-free structure, using dividers, proportion bars, and dot matrices to express information hierarchy.
 */
 
 .admin-site-overview {

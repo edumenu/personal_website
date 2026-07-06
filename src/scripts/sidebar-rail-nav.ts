@@ -1,6 +1,6 @@
 /**
- * 初始化 Admin rail 模式下的公开导航浮层。
- * 公开页面会通过 Admin body class 与 rail DOM 双重判断快速退出。
+ * Initialize the public navigation popover in Admin rail mode.
+ * Public pages exit early via a dual check of the Admin body class and rail DOM.
  */
 export function initPublicNavPopover() {
   if (!document.body.classList.contains('admin-page')) return;

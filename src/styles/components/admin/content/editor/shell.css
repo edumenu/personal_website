@@ -1,5 +1,5 @@
 /* Admin Content Editor Shell
-   承载 Svelte EditorShell 根层变量、格式行、布局控件和操作菜单；不承载 pane grid、toolbar tooltip 或预览正文内容。
+   Holds root-level variables, the format bar, layout controls, and action menus for the Svelte EditorShell; does not cover the pane grid, toolbar tooltips, or preview body content.
 */
 
 .admin-editor-shell {

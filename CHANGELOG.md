@@ -8,267 +8,267 @@ The format is based on Keep a Changelog, and this project aims to follow Semanti
 ## [Unreleased]
 
 ### Added
-- 主题切换新增「跟随系统」模式：站点外观可随系统浅色/深色设置自动切换（[PR #35](https://github.com/cxro/astro-whono/pull/35)，by [@ZephyrCICD](https://github.com/ZephyrCICD)）。
+- Theme switching now supports a "Follow System" mode: the site appearance automatically follows the system's light/dark setting ([PR #35](https://github.com/cxro/astro-whono/pull/35), by [@ZephyrCICD](https://github.com/ZephyrCICD)).
 
 ### Fixed
-- 修复本地后台编辑 figure 图片块时，含转义文本或富文本说明的图片可能被错误回显，以及本地图片缺失检查可能漏检的问题。
+- Fixed an issue where figure image blocks in the local admin editor could incorrectly echo back images containing escaped text or rich-text captions, and where the local image missing check could silently skip some cases.
 
 
 ## [0.5.0] - 2026-06-16
 
 ### Added
-- `/about/` 新增友链区块，支持展示友链列表、申请入口和说明文案。
-- 新增本地文章管理与写作 Content Console，可在开发环境中浏览、新增 essay / bits 草稿、编辑、导出和删除内容。
-- Content Console 支持对当前可见文件执行批量发布、改草稿、下载和删除操作。
-- `essay` 内容支持可选 `updatedAt` 更新日期；前台存在时显示“更新于”，本地后台可编辑并会在保存时校验日期一致性（[PR #36](https://github.com/cxro/astro-whono/pull/36)，by [@ZephyrCICD](https://github.com/ZephyrCICD)）。
-- 文章编辑器引入 CodeMirror 编辑区，内置5种语法高亮主题，提升长文编辑体验。
-- 文章编辑器支持编辑 / 预览布局切换、目录与语法侧栏、编辑器语法高亮、行号选项，以及常用 Markdown、数学公式、emoji、图片与画廊写作辅助。
-- 新增 bits 编辑工作台，可在本地后台编辑正文、基础信息和配图，并查看卡片预览。
-- 新增 memo 编辑工作台，可在本地后台编辑 `src/content/memo/index.md` 正文、插入正文图片并预览页面内容。
-- 新增 about 编辑工作台，可在本地后台编辑 `src/content/about/index.md` 正文并预览完整关于页。
-- 本地后台新增侧栏收起、窄窗口 rail 导航和界面偏好，便于在桌面与窄桌面窗口中释放工作区空间。
+- Added a friends-link section to `/about/`, supporting a friend list, a link-request entry, and descriptive copy.
+- Added a local article management and writing Content Console for browsing, creating essay/bits drafts, editing, exporting, and deleting content in the development environment.
+- Content Console supports bulk publish, mark-as-draft, download, and delete operations on currently visible files.
+- `essay` content now supports an optional `updatedAt` date; when present, the frontend shows an "Updated on" label. The local admin can edit this field and validates date consistency on save ([PR #36](https://github.com/cxro/astro-whono/pull/36), by [@ZephyrCICD](https://github.com/ZephyrCICD)).
+- The article editor now includes a CodeMirror editing area with 5 built-in syntax highlight themes, improving the experience for long-form writing.
+- The article editor supports switching between edit/preview layouts, a table-of-contents and syntax sidebar, editor syntax highlighting, line-number options, and writing helpers for common Markdown, math formulas, emoji, images, and galleries.
+- Added a bits editing workbench for editing body text, basic metadata, and images in the local admin, with a card preview.
+- Added a memo editing workbench for editing `src/content/memo/index.md` body text, inserting inline images, and previewing page content in the local admin.
+- Added an about editing workbench for editing `src/content/about/index.md` body text and previewing the full about page in the local admin.
+- Added sidebar collapse, narrow-window rail navigation, and UI preference controls to the local admin, making it easier to free up workspace in desktop and narrow-desktop windows.
 
 ### Changed
-- 默认关于页调整为站点介绍页，不再默认展示主题说明、技术栈和部署问答。
-- 优化本地后台在窄桌面窗口下的布局表现，减少横向滚动、控件遮挡和工作区挤压。
-- Content Console 改为直接基于源文件展示内容列表，提升开发环境中新建、保存和删除文章后的刷新稳定性。
-- Content Console 现在统一展示 essay、bits、memo 和 about 内容入口；memo 与 about 仍是固定单页内容，不支持创建或删除。
-- `/memo/` 页面顶部引言现在可在本地后台的 memo 编辑页中维护；建议将旧版引言迁移到 `src/content/memo/index.md` 正文开头（第一个 H2 前），未迁移的站点仍保留兼容显示。
-- `/about/` 页面现在可在正文中用 `::contact-links` 指定联系链接的位置；移除该占位后不再显示联系列表，链接内容仍来自 Theme Console 的个人链接配置。
+- The default about page is now a site introduction page and no longer shows theme notes, the tech stack, or deployment FAQs by default.
+- Improved the local admin layout in narrow-desktop windows, reducing horizontal scrolling, control overlap, and workspace squeeze.
+- Content Console now displays the content list directly from source files, improving refresh stability after creating, saving, or deleting articles in the development environment.
+- Content Console now shows essay, bits, memo, and about content entries in a unified view; memo and about remain fixed single-page content and do not support creation or deletion.
+- The `/memo/` page intro copy can now be maintained in the memo editing page in the local admin. It is recommended to migrate the old intro to the beginning of `src/content/memo/index.md` (before the first H2); sites that have not migrated retain a compatibility display.
+- The `/about/` page now supports a `::contact-links` directive in the body to position the contact links; removing the placeholder hides the contact list. Link content still comes from the personal links configuration in Theme Console.
 
 ### Fixed
-- 修复后台图片预览在遇到无效地址时仍可能尝试加载图片的问题，地址不合法时会隐藏预览并清空图片源。
-- 修复 Content Console 在本地新增、保存或删除内容后，刷新时可能因 Astro content store 同步窗口出现整页空列表的问题。
-- 修复在 Content Console 新增中文标题 essay 时，未填写公开 URL 别名会导致创建失败的问题。
-- 修复列表标题过长时 badge 可能被挤压换行的问题（[PR #32](https://github.com/cxro/astro-whono/pull/32)，by [@dodola](https://github.com/dodolalorc)）。
+- Fixed an issue where the admin image preview could still attempt to load an image when given an invalid URL; invalid URLs now hide the preview and clear the image source.
+- Fixed an issue in Content Console where, after creating, saving, or deleting content locally, a refresh could show an entirely empty list due to the Astro content store sync window.
+- Fixed an issue where creating an essay with a Chinese-character title in Content Console without specifying a public URL slug would cause creation to fail.
+- Fixed an issue where a very long list title could squeeze and wrap the badge ([PR #32](https://github.com/cxro/astro-whono/pull/32), by [@dodola](https://github.com/dodolalorc)).
 
 
 ## [0.4.1] - 2026-05-03
 
 ### Changed
-- Theme Console 与内容编辑中的图片预览改为经图片元数据接口确认后显示，并对手动输入做防抖处理。
-- 优化图片选择器的实时搜索体验。
+- Image previews in Theme Console and content editing are now shown only after the image metadata endpoint confirms a valid response, with debouncing for manual input.
+- Improved the real-time search experience in the image picker.
 
 ### Fixed
-- 修复 `essay.date` 不再兼容 ISO 8601 datetime 的问题，旧内容无需批量迁移即可继续构建。
-- 修复后台图片预览直接使用表单输入路径时可能触发安全扫描告警的问题。
-- 修复 Hero 图片、Bits 配图和 Bits 默认头像在元数据读取时规则不一致的问题，字段预览现在与前台展示规则保持一致。
-- 修复 Theme Console 中 Hero 图片路径留空时默认预览图可能不显示的问题。
+- Fixed an issue where `essay.date` was no longer accepting ISO 8601 datetime values; existing content can continue to build without bulk migration.
+- Fixed an issue where the admin image preview using a form input path directly could trigger security scan warnings.
+- Fixed inconsistent validation rules for Hero images, Bits images, and the Bits default avatar when reading metadata; field previews now match the frontend display rules.
+- Fixed an issue where the default preview image for the Hero image field in Theme Console might not appear when the path was left blank.
 
 ## [0.4.0] - 2026-04-28
 
-本次更新把 `/admin/` 扩展为本地站点维护后台。开发环境中可查看站点概览、管理主题配置、浏览图片资源、导入导出 settings，并运行发布前检查。生产构建继续保持只读，后台接口不作为公开 API 暴露。
+This release extends `/admin/` into a local site maintenance console. In the development environment you can view a site overview, manage theme settings, browse image assets, import/export settings, and run pre-release checks. Production builds remain read-only, and admin endpoints are not exposed as a public API.
 
 
 ### Added
-- 新增 `/admin/` Site Overview，集中查看内容统计、归档标签、年份分布、写作活动和最近内容。
-- 新增 `/admin/images/` Images Console，可浏览、搜索、分页查看本地图片资源，并复制路径或用于字段回填。
-- 新增 Theme 图片选择器，可为 Hero 图片、Bits 默认头像选择受控图片。
-- 新增 `/admin/data/` Data Console，支持 settings 快照导出、导入校验、差异预览和确认写入。
-- 新增 `/admin/checks/` Checks Console，集中检查 settings、slug、图片路径和 tag 路由键。
-- 新增共享后台壳层与导航，让各个 Admin 页面保持一致的入口、状态提示和只读边界。
+- Added `/admin/` Site Overview for a centralized view of content stats, archive tags, year distribution, writing activity, and recent content.
+- Added `/admin/images/` Images Console for browsing, searching, and paginating local image assets, with path copy and field backfill support.
+- Added a Theme image picker for selecting controlled images for the Hero image and the Bits default avatar.
+- Added `/admin/data/` Data Console supporting settings snapshot export, import validation, diff preview, and confirmed write.
+- Added `/admin/checks/` Checks Console for centralized checks of settings, slugs, image paths, and tag route keys.
+- Added a shared admin shell and navigation so that all Admin pages have a consistent entry point, status indicators, and read-only boundary.
 
 ### Changed
-- `/admin/` 从 Theme Console 调整为后台总入口；Theme Console 移至 `/admin/theme/`，已有 settings 数据无需迁移。
-- Theme Console 有未保存更改时，切换后台真实路由会先确认，减少误离开导致的草稿丢失。
-- `/admin/**` 与 `/api/admin/**` 的开发、preview、production 边界统一：开发态提供可操作页面或明确占位，生产相关构建保持只读或非公开 API 壳。
-- Images Console 的浏览、搜索和分页改为优先使用本地索引，减少重复请求和等待。
-- 引入 `@lucide/astro` 作为非品牌 UI 图标来源；品牌与联系方式图标继续使用站点内置图标，旧图标调用保持兼容。
-- 升级 Astro 至 `6.1.7`，并同步调整依赖锁定与 overrides，适配 Astro 6 下静态 API 路由在 preview / production 中的输出行为。
+- `/admin/` has been changed from the Theme Console to the main admin entry point; Theme Console has moved to `/admin/theme/`. Existing settings data does not need to be migrated.
+- When there are unsaved changes in Theme Console, navigating to a real admin route first asks for confirmation, reducing accidental draft loss.
+- The development, preview, and production boundaries for `/admin/**` and `/api/admin/**` are now unified: the development mode provides actionable pages or clear placeholders; production-related builds remain read-only or use a non-public-API shell.
+- Images Console browsing, search, and pagination now prefer the local index, reducing redundant requests and wait times.
+- Introduced `@lucide/astro` as the source for non-brand UI icons; brand and contact icons continue to use the site's built-in icons, and existing icon calls remain compatible.
+- Upgraded Astro to `6.1.7` and updated dependency locks and overrides to accommodate Astro 6's output behavior for static API routes in preview/production.
 
 ### Upgrade note for fork users
 
-如果你从 `0.2.0` 之后开始使用 Theme Console，并已经修改过 `src/data/settings/*.json`，建议在升级到本版本前先导出一份 settings 备份，用于保留升级前的配置快照。
+If you started using Theme Console after `0.2.0` and have already modified `src/data/settings/*.json`, it is recommended to export a settings backup before upgrading to this version in order to preserve a pre-upgrade configuration snapshot.
 
-在 fork 项目根目录运行。PowerShell 用户请保持每条命令为完整单行，不要把 `-o` 的输出路径拆到下一行。
+Run in the fork project root. PowerShell users: keep each command on a single line — do not break the `-o` output path across lines.
 
 ```powershell
 curl.exe -fL "https://raw.githubusercontent.com/cxro/astro-whono/v0.4.0/scripts/export-astro-whono-settings.mjs" -o ".\export-astro-whono-settings.mjs"
 node ".\export-astro-whono-settings.mjs"
 ```
 
-如果当前项目没有 `src/data/settings/*.json`，只有旧的 `site.config.mjs`，请改用：
+If your project does not have `src/data/settings/*.json` yet and only has the legacy `site.config.mjs`, use instead:
 
 ```powershell
 node ".\export-astro-whono-settings.mjs" --include-legacy
 ```
 
-请保存生成的 `astro-whono-settings-backup-*.json`。升级到本版本后，优先在本地开发环境通过 `/admin/data/` 导入该文件并执行 dry-run；备份包中的 `compatibility.dataConsoleDryRunCandidate = eligible` 只表示可以作为 dry-run 候选，不代表一定能直接写入。
+Save the generated `astro-whono-settings-backup-*.json`. After upgrading to this version, use `/admin/data/` in your local development environment to import the file and run a dry-run first. A `compatibility.dataConsoleDryRunCandidate = eligible` value in the backup only means it is a valid dry-run candidate, not that it can be written directly without review.
 
-如果 dry-run 未通过，或备份包标记为 `needs-migration` / `legacy-only`，请把包内的 `rawFiles` / `legacyRawFiles` 作为人工迁移依据。该脚本只备份 Theme Console 的 settings 数据，不包含 `src/content/**`、`public/**` 或 `src/assets/**`。
+If the dry-run fails, or the backup is marked `needs-migration` / `legacy-only`, use the `rawFiles` / `legacyRawFiles` fields in the bundle as the basis for a manual migration. This script backs up only Theme Console settings data and does not include `src/content/**`, `public/**`, or `src/assets/**`.
 
 ### Fixed
-- 修正文档中的 Data Console manifest 协议说明，明确当前固定字段。
-- 修复 Theme Console 与 Images Console 调用图片接口时尾斜杠不一致导致的 404。
-- 修复 `/admin/images/` 首屏和目录切换重复请求图片列表的问题，降低本地浏览卡顿。
-- 修复图片浏览默认系统资源过滤过宽的问题，避免误隐藏 `src/content/**/preview-*.png` 等真实附件。
-- 修复 Lightbox 翻页按钮无法被屏幕阅读器发现的问题。
-- 统一 `package-lock.json` 的 tarball 来源为官方 npm registry，避免 CI 安装链路隐式依赖第三方镜像。
+- Corrected the Data Console manifest protocol notes in the documentation, clarifying the current fixed fields.
+- Fixed a 404 caused by inconsistent trailing slashes when Theme Console and Images Console called the image endpoint.
+- Fixed repeated image-list requests on the first screen and when switching directories in `/admin/images/`, reducing local browsing lag.
+- Fixed an overly broad default system-resource filter in the image browser that was accidentally hiding real attachments such as `src/content/**/preview-*.png`.
+- Fixed Lightbox pagination buttons being undiscoverable by screen readers.
+- Unified `package-lock.json` tarball sources to the official npm registry, preventing CI install from implicitly depending on third-party mirrors.
 
 ## [0.3.1] - 2026-03-24
 
 ### Changed
-- 升级 Astro 到 v6，并同步更新相关官方包，延续现有主题、内容集合与构建流程。
-- 明确 Theme Console 的生产环境边界：`/admin/` 保留只读提示，`/api/admin/settings/` 仅供本地开发使用。
-- 优化代码块交互脚本的加载范围：正文页与小记页按需加载复制与行号逻辑，非正文页不再加载相关脚本。
+- Upgraded Astro to v6 and updated related official packages to continue using the existing theme, content collections, and build pipeline.
+- Clarified the production boundary for Theme Console: `/admin/` retains a read-only notice, and `/api/admin/settings/` is for local development only.
+- Optimized the loading scope of code block interaction scripts: content pages and the memo page load copy and line-number logic on demand; non-content pages no longer load these scripts.
 
 ### Fixed
-- 修复移动端首页留白以及文章、小记页标题和元信息显示异常的问题，优化手机端浏览体验。
-- 修复 Windows 下 `npm run check:preview-admin` 无法执行的问题。
-- 修复 Hero 图片与 Bits 头像在不同入口下校验规则不一致的问题；Theme Console、内容配置与前台展示现已保持一致。
-- 修复 Theme Console 在本地开发环境 `/admin/` 首次载入配置时的注入风险。
-- 修复 Markdown 正文中的表格在文章页展示异常的问题。
-- 补齐字体子集重建的依赖与步骤说明；缺失 `pyftsubset` 时，脚本现在会直接提示安装方式。
+- Fixed blank space on the mobile home page and abnormal display of article and memo page titles and metadata, improving the mobile browsing experience.
+- Fixed `npm run check:preview-admin` failing to execute on Windows.
+- Fixed inconsistent validation rules for the Hero image and Bits avatar across different entry points; Theme Console, content config, and frontend display are now consistent.
+- Fixed an injection risk in Theme Console when loading the config for the first time in the local development `/admin/` environment.
+- Fixed tables in Markdown body content not displaying correctly on the article page.
+- Completed the dependency and steps documentation for rebuilding font subsets; when `pyftsubset` is missing, the script now directly shows how to install it.
 
 ## [0.3.0] - 2026-03-21
 
-本次更新聚焦标签浏览、列表检索与 `/bits/` 浏览体验，并进一步提高 Theme Console 在本地维护场景下的稳定性。
+This release focuses on tag browsing, list search, and the `/bits/` browsing experience, and further improves Theme Console stability in local maintenance scenarios.
 
 ### Added
-- `/archive/` 新增标签入口，并提供可分页的静态标签结果页。
-- 首页导语支持直接进入标签浏览；`/bits/` 新增年份筛选，并补充更完整的搜索结果展示。
-- Theme Console 新增文章元信息显示选项，可控制正文页是否显示字数与阅读时长。
-- `/bits/` 新增年份筛选，并增强搜索结果展示。
+- Added a tag entry point in `/archive/` with a static, paginated tag results page.
+- The home page intro now supports a direct link into tag browsing. `/bits/` adds year filtering and improved search-result display.
+- Theme Console adds an article metadata display option for controlling whether word count and reading time appear on content pages.
+- `/bits/` adds year filtering and enhanced search-result display.
 
 ### Changed
-- 列表搜索现可与归档标签页联动，归档页无结果的年份分组会自动收起。
-- `/archive/` 与 `/essay/` 补充了更明确的页面描述，改善分享与搜索引擎识别。
-- `/bits/` 改为分页浏览；搜索支持高亮、命中片段、键盘操作，并可直接跳转到对应内容。
-- 统一文章路由与 slug 规则，避免与 `tag/`、`page/` 子路由冲突。
-- 调整测试与 CI 基线：Markdown smoke check 改用专用测试页面，并新增 `npm test` 与轻量回归测试，减少 fork 或替换示例内容后的无关 CI 失败。
+- List search now interacts with archive tag pages; year groups with no results in the archive page collapse automatically.
+- `/archive/` and `/essay/` now include more explicit page descriptions, improving sharing and search engine recognition.
+- `/bits/` is now paginated; search supports highlighting, hit snippets, keyboard navigation, and direct scroll-to-match.
+- Unified article routing and slug rules to avoid conflicts with `tag/` and `page/` subroutes.
+- Adjusted test and CI baselines: the Markdown smoke check now uses a dedicated test page, and `npm test` and lightweight regression tests are added to reduce irrelevant CI failures after forking or replacing sample content.
 
 ### Fixed
-- 修复无 JavaScript 时 `/archive/` 标签入口不可用，以及标签结果页标签显示异常的问题。
-- 修复 `/archive/` 与 `/essay/` 列表搜索过滤失效、跨时区日期显示异常，以及开发环境下可能读取旧索引的问题。
-- 修复 `/bits/` 搜索与年份筛选结果不同步、图片预览在特殊字符场景下的输出异常，以及搜索框交互时的轻微跳动。
-- 修复 Theme Console 在配置缓存、校验提示和手动修改 settings JSON 后排序一致性方面的多个问题。
-- 修复 archive 异常标签可能生成错误路由与统计的问题；构建时会直接中止并提示。
+- Fixed the tag entry point in `/archive/` being inaccessible without JavaScript, and fixed abnormal tag display on the tag results page.
+- Fixed list search filtering failures in `/archive/` and `/essay/`, cross-timezone date display issues, and stale index reads in the development environment.
+- Fixed `/bits/` search and year-filter results being out of sync, abnormal image preview output for special characters, and slight layout jitter when interacting with the search box.
+- Fixed multiple issues in Theme Console related to config caching, validation hints, and sort consistency after manually editing settings JSON.
+- Fixed abnormal archive tags potentially generating incorrect routes and stats; the build now aborts immediately with a prompt.
 
 
 ## [0.2.0] - 2026-03-13
-本次更新聚焦本地 Theme Console，方便 fork 或 clone 后更快接管站点配置。
+This release focuses on the local Theme Console, making it faster to take over site configuration after forking or cloning.
 
 ### Added
-- 新增本地 Theme Console `/admin/`，可在开发环境中集中管理站点标题、默认描述、页脚版权、首页导语、侧栏导航、社交链接、内页主副标题和 Bits 默认作者。
-- 新增界面显示选项，可控制阅读模式入口、代码行号和侧栏分隔线样式。
-- 新增首页导语与侧栏导航的细粒度配置，支持独立显隐、排序和点缀字符设置。
-- 新增本地配置保存机制；首次保存会生成 `src/data/settings/*.json`，旧配置仍可继续兼容读取。
+- Added local Theme Console at `/admin/` for centralized management of site title, default description, footer copyright, home intro, sidebar navigation, social links, inner-page titles and subtitles, and the Bits default author in the development environment.
+- Added UI display options to control the reading mode entry, code line numbers, and sidebar divider style.
+- Added fine-grained configuration for the home intro and sidebar navigation, supporting independent show/hide, ordering, and accent character settings.
+- Added a local config save mechanism; the first save generates `src/data/settings/*.json`, and legacy config continues to be read as a fallback.
 
 ### Changed
-- 首页、侧栏、页脚和关于页等站点信息统一接入 Theme Console 配置，后台修改可直接反映到前台。
-- 首页 Hero 与各内页标题配置能力增强，支持自定义 Hero 图片和栏目主副标题。
-- 社交链接支持固定平台与自定义链接统一排序，前台展示与后台配置保持一致。
-- 生产环境中的 `/admin/` 保持只读，并从 sitemap 中排除。
-- 调整发布基线并更新部分依赖到安全版本。
-- 首页在 Hero 与导语都关闭时会切换到更紧凑的首屏节奏，减少首屏留白。
-- Theme Console 后台样式改为仅在 `/admin/` 页面按需加载，公开页面不再携带后台样式，减少构建产物中的冗余 HTML/CSS 体积。
-- 优化公开页样式加载：减少多页面浏览时重复内联样式带来的 HTML 体积开销；正文页与 `/bits/` 改为按页面场景加载样式，更利于缓存复用。
-- 调整公开页样式结构：首页、关于页和小记页的样式改为按页维护，共享样式只保留通用部分，fork 后更容易定位和修改。
-- 优化首页首屏加载：首页会优先加载首屏所需的样式与字体声明，再加载共享样式，在不改变现有视觉效果的前提下减少等待。
-- `/bits/` 页面的“碎碎念”草稿生成器改为按需加载；草稿对话框和相关脚本不再首屏加载，首次点击时才会加载。
+- Site information for the home page, sidebar, footer, and about page is now unified through Theme Console configuration; admin changes are immediately reflected on the frontend.
+- Home Hero and inner-page title configuration is enhanced, supporting a custom Hero image and section main/subtitle.
+- Social links support unified ordering of fixed platforms and custom links, with frontend display and admin config kept in sync.
+- `/admin/` in production remains read-only and is excluded from the sitemap.
+- Adjusted the release baseline and updated some dependencies to secure versions.
+- The home page switches to a more compact first-screen rhythm when both Hero and intro are disabled, reducing blank space above the fold.
+- Theme Console admin styles are now loaded on demand only on `/admin/` pages; public pages no longer carry admin styles, reducing redundant HTML/CSS in the build output.
+- Optimized public page style loading: reduced the HTML size overhead from repeated inline styles during multi-page browsing; the content page and `/bits/` now load styles per page scene for better cache reuse.
+- Adjusted the public page style structure: home, about, and memo page styles are now maintained per page; shared styles keep only the common parts, making it easier to locate and modify after forking.
+- Optimized the home page above-the-fold load: the home page now loads the above-the-fold styles and font declarations before the shared styles, reducing wait time without changing the existing visual output.
+- The bits draft generator ("fragments") on `/bits/` is now loaded on demand; the draft dialog and related scripts no longer load on the first screen and are loaded on first click instead.
 
 ### Fixed
-- 修复 `/admin/` 首次加载可能报错、开发环境下偶发无法保存配置的问题。
-- 修复隐藏侧栏分隔线后页面布局错位的问题，并改进保存失败时的错误提示与接口校验反馈。
-- 修复 Theme Console 社交链接在固定平台与自定义链接之间可能出现的排序冲突；后台自动整理排序，并限制可选范围，避免保存重复排序值。
-- 修复 Theme Console 自定义社交链接保存时可能静默覆盖已有名称的问题；固定平台会自动沿用平台名，兜底平台统一显示为“网站”。
-- 修复 `/archive/` 与 `/essay/` 列表搜索在子路径部署下可能重复拼接 Base URL，导致索引加载失败的问题。
-- 修复首页在子路径部署下可能请求错误字体路径的问题；当前首屏字体声明会跟随 `BASE_URL` 输出，避免字体 404、回退或二次切换。
-- 修复 `/bits/` 单图卡片无法打开图片预览的问题，单图与多图现在共用同一套 Lightbox 交互。
-- 修复 `/bits/` 草稿对话框作者设置区域的可访问性问题，补齐展开状态语义与焦点管理。
-- 修复开发环境下 `/archive/{slug}/`、`/essay/{slug}/` 及对应分页页在 Theme Console 使用 `server` 输出模式后可能无法访问的问题。
-- 修复正文页图片预览对键盘用户不可用的问题；当前可通过键盘打开 Lightbox，关闭后焦点会返回到原触发位置。
-- 修复 Theme Console 默认语言在配置文件被手动写入非法值时仍可能透传的问题；当前会回退到安全默认值，避免输出非法 `<html lang>`。
+- Fixed an issue where `/admin/` might error on first load and occasionally fail to save config in the development environment.
+- Fixed a layout shift after hiding the sidebar divider, and improved the error message and API validation feedback when save fails.
+- Fixed sort conflicts in Theme Console social links between fixed platforms and custom links; the admin now auto-corrects ordering and restricts the selectable range to avoid duplicate sort values being saved.
+- Fixed an issue where saving a custom social link in Theme Console could silently overwrite an existing name; fixed platforms now automatically use the platform name, and the catch-all platform is uniformly labeled "Website."
+- Fixed an issue in `/archive/` and `/essay/` where list search on sub-path deployments could double-append the base URL, causing index load failures.
+- Fixed an issue where the home page could request incorrect font paths on sub-path deployments; above-the-fold font declarations now follow `BASE_URL` to avoid font 404s, fallback, or a visible second switch.
+- Fixed the issue where single-image cards in `/bits/` could not open the image preview; single-image and multi-image cards now share the same Lightbox interaction.
+- Fixed accessibility issues in the author settings area of the `/bits/` draft dialog; expanded-state semantics and focus management are now complete.
+- Fixed an issue where `/archive/{slug}/`, `/essay/{slug}/`, and their paginated variants could become inaccessible in the development environment after Theme Console switched to `server` output mode.
+- Fixed image previews in content pages being inaccessible to keyboard users; the Lightbox can now be opened with the keyboard, and focus returns to the triggering element after closing.
+- Fixed Theme Console default language potentially being passed through when the config file contained an illegal manually-written value; it now falls back to a safe default, avoiding an invalid `<html lang>` output.
 
 
 ## [0.1.1] - 2026-02-07
-本次更新聚焦搜索、图片预览、bits 多图展示与部署安全基线，进一步完善阅读体验与静态站部署细节。
+This release focuses on search, image preview, bits multi-image display, and deployment security baselines, further refining the reading experience and static-site deployment details.
 
 ### Added
-- 新增 sitemap 与构建期 `robots.txt`，在设置 `SITE_URL` 时自动启用。
-- 新增统一的 Lightbox 预览能力，正文页与 `/bits/` 复用同一套图片预览交互。
-- `/archive/` 与 `/essay/` 列表页新增静态搜索，索引按需加载，搜索体验更轻量。
-- `/bits/` 新增轻量图片预览与 Markdown 语法演示。
-- `/bits/` 支持作者覆盖，并在草稿生成器中补充作者输入。
-- 新增 Cloudflare Pages 与 Netlify 的基础部署配置。
+- Added sitemap and build-time `robots.txt`, automatically enabled when `SITE_URL` is set.
+- Added unified Lightbox preview: content pages and `/bits/` share the same image preview interaction.
+- Added static search to `/archive/` and `/essay/` list pages; the index is loaded on demand for a lighter search experience.
+- Added lightweight image preview and Markdown syntax demo to `/bits/`.
+- `/bits/` now supports author overrides, with author input added to the draft generator.
+- Added basic deployment configs for Cloudflare Pages and Netlify.
 
 ### Changed
-- Markdown 渲染链路补充安全清洗，在保留现有写作能力的前提下增强 XSS 防护。
-- `/bits/` 列表改为按内容长度分流展示：短内容保留原结构渲染，长内容显示摘要。
-- `/archive/` 与 `/essay/` 列表页新增搜索框与命中提示。
-- `/bits/` 多图展示与交互进一步优化，缩略图、移动端网格与 `+N` 展示更清晰。
-- 首页 Hero 图片改用 `astro:assets` 优化，并配合 LCP 控制提升首屏表现。
-- 字体改为子集化与自托管，减少首屏字体负担。
-- 路由与内容集合进一步收敛：归档入口统一为 `/archive/`，`/essay/` 改为重定向，`/memo/` 替代 `/kids/`。
+- The Markdown rendering pipeline now includes security sanitization, strengthening XSS protection while preserving existing writing capabilities.
+- `/bits/` list now routes display by content length: short content keeps the original structured rendering; long content shows a summary.
+- Added a search box and match hints to `/archive/` and `/essay/` list pages.
+- `/bits/` multi-image display and interaction are further refined: thumbnails, mobile grid, and `+N` display are clearer.
+- Home Hero image now uses `astro:assets` optimization with LCP control for better above-the-fold performance.
+- Fonts are now subsetted and self-hosted, reducing above-the-fold font load.
+- Routing and content collections are further consolidated: the archive entry point is unified at `/archive/`, `/essay/` is now a redirect, and `/memo/` replaces `/kids/`.
 
 ### Fixed
-- 修复 bits 多图 `+N` 点击无响应的问题。
-- 修复灯箱遮挡与默认露出问题。
-- 修复列表与详情页 slug 过滤不一致可能导致的潜在 404。
-- 修复 `robots.txt` 中误导性的 sitemap 注释。
+- Fixed the `+N` click on bits multi-image having no response.
+- Fixed lightbox overlay and default exposure issues.
+- Fixed a potential 404 caused by inconsistent slug filtering between list and detail pages.
+- Fixed a misleading sitemap comment in `robots.txt`.
 
 ### Maintenance
-- 调整部署与安全基线，包括响应头、构建参数与依赖治理。
-- 新增 `npm run audit:prod` 并接入 CI。
-- 统一部分图标、路径拼接与内容工具实现，减少重复代码。
+- Adjusted deployment and security baselines, including response headers, build parameters, and dependency governance.
+- Added `npm run audit:prod` and integrated it into CI.
+- Unified some icon, path joining, and content utility implementations to reduce duplicated code.
 
 
 ## [0.1.0] - 2026-01-28 (Pre-release)
-本次预发布完成主题的基础能力，包括代码块、Callout、搜索、移动端交互与阅读体验。
+This pre-release completes the theme's foundational capabilities, including code blocks, Callout, search, mobile interactions, and the reading experience.
 
 ### Added
-- 新增代码块工具栏，支持语言、行号与复制能力。
-- 新增 Callout 写作支持，统一提示块的内容结构与样式。
-- 新增 Figure / Caption 支持，完善图文写作场景。
-- 新增 `/bits/` 搜索索引与搜索提示。
-- 新增客户端交互脚本目录，用于搜索、主题与阅读模式等前端交互。
-- 新增移动端 / 平板回到顶部按钮。
-- 新增文章详情页上下篇导航。
-- 新增本地与 CI 聚合命令。
+- Added code block toolbar with language label, line numbers, and copy capability.
+- Added Callout writing support, unifying the content structure and style of hint blocks.
+- Added Figure/Caption support, completing the image-with-text writing scenario.
+- Added `/bits/` search index and search hints.
+- Added client-side interaction scripts directory for search, theme, and reading mode frontend interactions.
+- Added back-to-top button for mobile/tablet.
+- Added previous/next navigation on the article detail page.
+- Added local and CI aggregate commands.
 
 ### Changed
-- 重构代码块结构与变量体系，增强行号与复制按钮体验。
-- 更新 Markdown 指南与 README，补充 Callout 与 Figure 的使用方式。
-- 调整全局排版与样式入口结构，梳理导入顺序。
-- `/bits/` 搜索改为 JSON 懒加载，并补充摘要信息。
-- 主题、阅读模式与搜索脚本迁移到 TS 模块。
-- 优化移动端断点与交互表现，包括导航、列表、图像和工具栏等场景。
-- 调整图标使用策略与文档结构。
+- Refactored code block structure and variable system, enhancing the line-number and copy-button experience.
+- Updated the Markdown guide and README with usage instructions for Callout and Figure.
+- Adjusted the global typography and style entry structure, cleaning up import order.
+- `/bits/` search switched to JSON lazy-loading with summary information added.
+- Theme, reading mode, and search scripts migrated to TS modules.
+- Optimized mobile breakpoints and interaction behavior, including navigation, lists, images, and toolbars.
+- Adjusted icon usage strategy and documentation structure.
 
 ### Fixed
-- 修复暗色模式下纯文本代码块可读性问题。
-- 修复代码块语言图标裁切问题。
-- 修复阅读模式退出按钮错位问题。
-- 修复行内代码换行导致的背景断裂问题。
-- 修复小屏长行内容撑宽引发的横向滚动问题。
+- Fixed code block readability in dark mode for plain-text code blocks.
+- Fixed code block language icon clipping.
+- Fixed misaligned reading mode exit button.
+- Fixed inline code wrapping causing background to break.
+- Fixed horizontal scroll caused by long content stretching beyond small-screen width.
 
 ### Maintenance
-- 补充类型检查支持与开发依赖。
-- 整理部分样式与脚本入口，为后续迭代收敛结构。
+- Added type-checking support and development dependencies.
+- Reorganized some style and script entry points to consolidate the structure for future iterations.
 
 
-## Pre-release（未发布历史）
-以下内容为 `0.1.0` 之前的早期迭代记录，按主题能力做归档整理。
+## Pre-release (pre-0.1.0 history)
+The following entries are early iteration records from before `0.1.0`, organized by theme capability.
 
 ### Added
-- 建立 Astro 主题基础骨架，包含固定侧栏与内容区布局。
-- 初步建立内容集合：`essay`、`bits`、`memo`。
-- 增加基础路由：`/`、`/archive/`、`/essay/`、`/bits/`、`/memo/`、`/about/`。
-- 增加 RSS 订阅入口与 `/bits/` 草稿生成能力。
-- 增加夜间模式与阅读模式入口。
-- 增加最薄的 Callout 组件，实现统一的输出结构。
+- Established the Astro theme skeleton with a fixed sidebar and content area layout.
+- Established initial content collections: `essay`, `bits`, `memo`.
+- Added basic routes: `/`, `/archive/`, `/essay/`, `/bits/`, `/memo/`, `/about/`.
+- Added RSS feed entry point and `/bits/` draft generation capability.
+- Added night mode and reading mode entry points.
+- Added a minimal Callout component for a unified output structure.
 
 ### Changed
-- 逐步收敛 Callout 的结构、图标与样式表现。
-- 调整整体配色与引用、代码块等基础排版样式，提升暗色模式适配。
-- 统一列表页标题结构，形成主标题加副标题的页面头部样式。
-- 优化正文图片展示、TOC 区域间距与侧栏交互细节。
-- 调整导航与 hover 反馈，统一整体交互风格。
+- Progressively consolidated Callout structure, icons, and style behavior.
+- Adjusted overall color scheme and base typography styles for blockquotes and code blocks, improving dark mode adaptation.
+- Unified list page title structure, forming a main-title-plus-subtitle page header style.
+- Optimized inline image display, TOC section spacing, and sidebar interaction details.
+- Adjusted navigation and hover feedback, unifying the overall interaction style.
 
 ### Fixed
-- 修复早期类型检查、文档路径与引用样式问题。
-- 修复深色模式下代码块背景与高亮异常。
-- 修复部分未使用样式与细节遗留问题。
+- Fixed early type-checking, documentation path, and blockquote style issues.
+- Fixed code block background and highlight issues in dark mode.
+- Fixed various leftover unused styles and minor legacy issues.
 
 
 [Unreleased]: https://github.com/cxro/astro-whono/compare/v0.5.0...HEAD

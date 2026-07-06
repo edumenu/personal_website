@@ -1,5 +1,5 @@
 /* Admin Content Editor Memo Workspace
-   memo 只承载固定单页工作台的局部提示，不改变 shared editor shell。
+   memo only holds localized hints for the static single-page workspace and does not modify the shared editor shell.
 */
 
 .admin-memo-editor.admin-editor-shell {

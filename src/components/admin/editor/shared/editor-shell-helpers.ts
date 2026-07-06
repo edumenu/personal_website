@@ -74,19 +74,19 @@ export const DEFAULT_EDITOR_DISPLAY_PREFERENCE: EditorDisplayPreference = {
   lineNumbers: false,
   markdownHighlightTheme: DEFAULT_MARKDOWN_HIGHLIGHT_THEME
 };
-// 无编辑器默认项或显式偏好时优先 split，窄容器视觉回退由 effective view 派生。
+// When no editor defaults or explicit preference are set, default to split; narrow-container visual fallback is derived from effectiveView.
 export const DEFAULT_EDITOR_LAYOUT_INTENT: EditorLayoutMode = 'split';
-// 940px 是双 pane 与工具按钮保持可读后的最低稳定宽度；CSS 只消费 data-effective-view。
+// 940px is the minimum stable width for dual panes and toolbar buttons to remain readable; CSS consumes data-effective-view only.
 export const EDITOR_SPLIT_MIN_INLINE_SIZE = 940;
 export const EDITOR_OUTLINE_VISIBLE_MIN_INLINE_SIZE = {
-  // 目录是辅助导航；split + both 下允许主工作区轻微压缩，低于视觉验收线再收起。
+  // The outline is auxiliary navigation; in split+both mode a slight workspace compression is acceptable — collapse only below the visual acceptance threshold.
   splitBoth: 996,
-  // 单区/stacked 只有一个主要内容面板，可以比双栏模式更晚收起目录。
+  // Single-pane / stacked has only one main content panel, so the outline can collapse later than in two-column mode.
   linear: 900
 } as const;
 export const EDITOR_SCROLLBAR_VISIBILITY_TIMEOUT_MS = 800;
 export const EDITOR_OUTLINE_TARGET_SCROLL_OFFSET_RATIO = 0.18;
-export const EDITOR_SINGLE_VIEW_RETURN_LABEL = '返回编辑与预览双区视图';
+export const EDITOR_SINGLE_VIEW_RETURN_LABEL = 'Return to edit and preview split view';
 export const DEFAULT_EDITOR_SIDE_PANEL_STACKED_RATIO = 45;
 export const EDITOR_SIDE_PANEL_STACKED_RATIO_STEP = 5;
 export const EDITOR_SIDE_PANEL_OUTLINE_MIN_BLOCK_SIZE = 120;
@@ -211,12 +211,12 @@ export const getEditorLayoutToggleLabel = ({
   editorLayout: EditorLayoutMode;
 }): string =>
   splitBothIsCompact
-    ? '展开上下双区'
+    ? 'Expand stacked panes'
     : stackedCanReturnToCompact
-      ? '返回单区视图'
+      ? 'Return to single-pane view'
       : editorLayout === 'split'
-        ? '切换到上下布局'
-        : '切换到左右布局';
+        ? 'Switch to stacked layout'
+        : 'Switch to side-by-side layout';
 
 export const getEditorLayoutToggleIcon = ({
   stackedCanReturnToCompact,
@@ -235,19 +235,19 @@ export const getEditorEditViewToggleLabel = ({
   splitBothIsCompact: boolean;
 }): string =>
   editorViewMode === 'edit'
-    ? '取消仅编辑视图'
+    ? 'Exit edit-only view'
     : splitBothIsCompact
-      ? '当前宽度显示编辑区；点击固定为仅编辑'
-      : '仅显示编辑区';
+      ? 'Current width shows edit pane; click to lock to edit-only'
+      : 'Show edit pane only';
 
 export const getEditorPreviewViewToggleLabel = (editorViewMode: EditorViewMode): string =>
-  editorViewMode === 'preview' ? '取消仅预览视图' : '仅显示预览区';
+  editorViewMode === 'preview' ? 'Exit preview-only view' : 'Show preview pane only';
 
 export const getEditorCompactPaneToggleText = (compactPaneMode: EditorPaneMode): string =>
-  compactPaneMode === 'edit' ? '预览' : '编辑';
+  compactPaneMode === 'edit' ? 'Preview' : 'Edit';
 
 export const getEditorCompactPaneToggleLabel = (compactPaneMode: EditorPaneMode): string =>
-  compactPaneMode === 'edit' ? '显示预览区' : '显示编辑区';
+  compactPaneMode === 'edit' ? 'Show preview pane' : 'Show edit pane';
 
 export const getEditorScrollSyncToggleLabel = ({
   available,
@@ -256,7 +256,7 @@ export const getEditorScrollSyncToggleLabel = ({
   available: boolean;
   enabled: boolean;
 }): string =>
-  available ? (enabled ? '关闭同步滚动' : '开启同步滚动') : '单视图下不可同步滚动';
+  available ? (enabled ? 'Disable scroll sync' : 'Enable scroll sync') : 'Scroll sync unavailable in single-pane view';
 
 const roundEditorSidePanelRatio = (value: number): number => Math.round(value * 10) / 10;
 
@@ -391,7 +391,7 @@ export const storeEditorLayout = (storageKey: string, layoutMode: EditorLayoutMo
   try {
     window.localStorage.setItem(storageKey, layoutMode);
   } catch {
-    // 布局偏好只改善体验，不影响编辑主流程。
+    // Layout preference only improves the experience; it does not affect the main editing flow.
   }
 };
 
@@ -484,7 +484,7 @@ export const storeEditorDisplayPreference = (storageKey: string, state: EditorDi
   try {
     window.localStorage.setItem(storageKey, JSON.stringify(state));
   } catch {
-    // 显示偏好只改善编辑体验，不影响正文编辑主流程。
+    // Display preference only improves the editing experience; it does not affect the main body editing flow.
   }
 };
 
@@ -493,7 +493,7 @@ export const storeEditorSidePanelPreference = (storageKey: string, state: Editor
   try {
     window.localStorage.setItem(storageKey, JSON.stringify(state));
   } catch {
-    // 右侧辅助面板偏好只改善跨文章体验，不影响编辑主流程。
+    // Side panel preference only improves the cross-article experience; it does not affect the main editing flow.
   }
 };
 
@@ -502,7 +502,7 @@ export const clearStoredWriteFeedback = (storageKey: string) => {
   try {
     window.sessionStorage.removeItem(storageKey);
   } catch {
-    // 部分浏览器环境可能禁用 sessionStorage。
+    // Some browser environments may disable sessionStorage.
   }
 };
 
@@ -541,6 +541,6 @@ export const storeWriteFeedback = (
     };
     window.sessionStorage.setItem(storageKey, JSON.stringify(feedback));
   } catch {
-    // 反馈保留只改善刷新后的可见性，不应影响保存主流程。
+    // Feedback persistence only improves post-refresh visibility and should not affect the main save flow.
   }
 };

@@ -1,66 +1,66 @@
 ---
-title: Theme Console 配置指南
-description: 说明 astro-whono 本地 Theme Console 在开发环境下的适用范围、页面分组、配置落点与保存机制。
-badge: 指南
+title: Theme Console Configuration Guide
+description: A guide to the astro-whono local Theme Console — scope, page groups, configuration targets, and save behavior in the development environment.
+badge: Guide
 date: 2026-04-26
-tags: [ "Theme Console", "指南"]
+tags: [ "Theme Console", "Guide"]
 draft: false
 ---
 
-astro-whono 提供一个本地 Theme Console，用于在开发环境中集中管理主题级配置。
+astro-whono includes a local Theme Console for centrally managing theme-level configuration in the development environment.
 
-Theme Console 的入口是 `/admin/theme/`。它主要覆盖站点信息、侧栏、首页、内页文案，以及部分阅读与代码显示选项，便于在 fork 或 clone 后快速调整站点主题设置。
+The Theme Console lives at `/admin/theme/`. It primarily covers site info, the sidebar, the home page, inner-page text, and certain reading and code display options — making it easy to adjust the site's theme settings quickly after forking or cloning.
 
-:::note[开发环境]
-`/admin/theme/` 仅在开发环境可操作。生产环境访问时，只显示本地开发提示，不提供写入能力。
+:::note[Development environment]
+`/admin/theme/` is only operational in the development environment. In production, visiting this URL shows a local-only development notice and does not provide write access.
 :::
 
-## 本地启动与入口
+## Starting Locally and Accessing the Console
 
-本地开发时，可通过以下命令启动项目：
+To start the project locally:
 
 ```bash
 npm install
 npm run dev
 ```
 
-默认情况下，开发服务器会运行在 `http://localhost:4321/`。启动后可直接访问：
+By default the dev server runs at `http://localhost:4321/`. Once it's running, navigate directly to:
 
 ```text
 http://localhost:4321/admin/theme/
 ```
 
-如果本地修改了开发端口，请将 `4321` 替换为实际端口。
+If you changed the dev port, replace `4321` with your actual port.
 
-`/admin/` 是后台的 Site Overview 入口，用于查看站点快照。Theme Console 位于 `/admin/theme/`，使用时注意区分这两个入口。
+Note that `/admin/` is the Site Overview entry point for viewing a site snapshot, while Theme Console is at `/admin/theme/`. Keep these two separate.
 
-## 开发与生产环境
+## Development vs. Production
 
-Theme Console 是面向本地维护者的配置工具，不同环境下的表现如下：
+Theme Console is a configuration tool for local maintainers. Its behavior differs by environment:
 
-- 开发环境：`/admin/theme/` 可读取和保存主题配置
-- 生产环境：`/admin/theme/` 只保留本地开发提示，不显示可写表单
-- `/api/admin/settings/`：仅开发环境可用，不作为公开 API 使用
+- **Development:** `/admin/theme/` can read and save theme configuration
+- **Production:** `/admin/theme/` shows only a local development notice; no writable forms are displayed
+- **`/api/admin/settings/`:** available in development only and is not a public API
 
-## 适用范围
+## Scope
 
-Theme Console 当前适合处理以下几类配置：
+Theme Console currently handles the following configuration areas:
 
-- 站点标题、默认语言、默认 SEO 描述
-- 页脚年份与版权文案
-- `/admin/` Overview 对外展示开关与关闭态文案
-- 社交链接及其排序
-- 侧栏站点名、引用文案、导航顺序与显隐
-- 侧栏动作图标（阅读模式 / RSS / 主题切换 / 站点概览入口）
-- 首页 Hero、首页导语及首页内部入口
-- `/essay/`、`/archive/`、`/bits/`、`/memo/`、`/about/` 的主副标题
-- 文章元信息显示选项
-- 代码块行号
+- Site title, default language, and default SEO description
+- Footer year and copyright text
+- Whether `/admin/` Overview is publicly visible, and the text shown when it is hidden
+- Social links and their ordering
+- Sidebar site name, quote text, navigation order, and visibility
+- Sidebar action icons (reading mode / RSS / theme toggle / site overview entry)
+- Home page Hero, home page intro text, and home page internal links
+- Title and subtitle for `/essay/`, `/archive/`, `/bits/`, `/memo/`, and `/about/`
+- Article metadata display options
+- Code block line numbers
 
 
-## 配置文件
+## Configuration Files
 
-保存后的设置会按分组自动写入 `src/data/settings/`：
+Saved settings are written back to `src/data/settings/` grouped by section:
 
 ```text
 src/data/settings/
@@ -71,85 +71,85 @@ src/data/settings/
   ui.json
 ```
 
-> 若 `src/data/settings/*.json` 尚不存在，首次在 `/admin/theme/` 保存时会自动生成。
+> If `src/data/settings/*.json` files don't exist yet, they are created automatically the first time you save in `/admin/theme/`.
 
-Theme Console 管理的是仓库内的主题配置，相关改动仍可通过 Git 进行跟踪和回退。
+Theme Console manages theme configuration inside the repository, so all changes can be tracked and reverted with Git.
 
-主题配置的读取顺序固定为：`src/data/settings/*.json` 优先，其次读取 legacy 配置，最后使用项目默认值。这里的 legacy 配置主要来自 `site.config.mjs` 和组件内默认常量。<br>
-也就是说，刚 clone 项目时可以先使用默认配置；只要在 Theme Console 中保存过一次，就会生成可跟踪的 settings JSON。
+The settings read order is fixed: `src/data/settings/*.json` takes priority, followed by legacy configuration, and finally project defaults. Legacy configuration comes mainly from `site.config.mjs` and in-component default constants.<br>
+In other words, you can use the defaults right after cloning; once you save anything in Theme Console, a trackable settings JSON is generated.
 
-## 页面分组
+## Page Groups
 
-`/admin/theme/` 当前按编辑场景拆分为五组。
+`/admin/theme/` is currently split into five groups by editing context.
 
 ### Site
 
-`Site` 负责站点层面的基础信息：
+`Site` handles site-level basic information:
 
-- 站点标题
-- 默认语言
-- 默认 SEO 描述
-- 页脚年份与版权文案
-- `/admin/` Overview 是否对外展示，以及关闭时显示的文案
-- 社交链接
+- Site title
+- Default language
+- Default SEO description
+- Footer year and copyright text
+- Whether `/admin/` Overview is publicly visible, and the text shown when hidden
+- Social links
 
-> ![Site 分组截图](./theme-console/theme-console-site.webp)
+> ![Site group screenshot](./theme-console/theme-console-site.webp)
 
 ### Sidebar
 
-`Sidebar` 负责壳层与导航相关配置：
+`Sidebar` handles shell and navigation configuration:
 
-- 侧栏站点名
-- 侧栏引用文案
-- 侧栏分隔线样式
-- 侧栏动作图标显隐（阅读模式 / RSS / 主题切换 / 站点概览）
-- 导航名称、排序、后缀字符与显隐状态
+- Sidebar site name
+- Sidebar quote text
+- Sidebar divider style
+- Sidebar action icon visibility (reading mode / RSS / theme toggle / site overview)
+- Navigation labels, ordering, ornament characters, and visibility
 
-> ![Sidebar 分组截图](./theme-console/theme-console-sidebar.webp)
+> ![Sidebar group screenshot](./theme-console/theme-console-sidebar.webp)
 
 ### Home
 
-`Home` 负责首页展示相关配置：
+`Home` handles home page display configuration:
 
-- Hero 图片地址与说明文字
-- Hero 显隐
-- 首页导语主文案
-- 首页导语补充文案
-- 补充导语中的主链接与第二链接
+- Hero image URL and alt text
+- Hero visibility toggle
+- Primary home page intro text
+- Secondary home page intro text
+- Primary and secondary links in the supplementary intro
 
-> ![Home 分组截图](./theme-console/theme-console-home.webp)
+> ![Home group screenshot](./theme-console/theme-console-home.webp)
 
-首页补充导语仍采用固定句式，后台只开放了文案和入口选择，尽量保持首页结构稳定。当前可选入口包括 `archive`、`essay`、`bits`、`memo`、`about` 和 `tag`。
+The supplementary home page intro uses a fixed sentence structure; the console only exposes the text and link selection to keep the home page layout stable. Currently available link targets are `archive`, `essay`, `bits`, `memo`, `about`, and `tag`.
 
 
 ### Inner Pages
 
-`Inner Pages` 负责内页层面的统一文案与显示策略：
+`Inner Pages` handles site-wide text and display settings for inner pages:
 
-- `/essay/` 页面主副标题
-- `/archive/` 页面主副标题
-- `/bits/` 页面主副标题
-- `/memo/` 页面主副标题
-- `/about/` 页面主副标题
-- 文章元信息是否显示日期、标签、字数、阅读时长
-- `/bits/` 默认作者名与头像
+- Title and subtitle for `/essay/`
+- Title and subtitle for `/archive/`
+- Title and subtitle for `/bits/`
+- Title and subtitle for `/memo/`
+- Title and subtitle for `/about/`
+- Whether to show date, tags, word count, and reading time in article metadata
+- Default author name and avatar for `/bits/`
 
-> ![Inner Pages 分组截图](./theme-console/theme-console-inner-pages.webp)
+> ![Inner Pages group screenshot](./theme-console/theme-console-inner-pages.webp)
 
 
 ### Code
 
-- 是否在代码块中显示行号
+- Whether to show line numbers in code blocks
 
 
-## 保存机制
+## Save Behavior
 
-- 保存按 `site / shell / home / page / ui` 分组回写，不直接修改模板源码
-- 多数字段提供即时预览或明确的页面对应关系
-- 保存前会执行字段校验
-- 保存时会附带版本信息，用于避免并发修改造成的静默覆盖
-- 写入过程包含失败回滚，避免多文件半成功状态
+- Saves write back by group (`site / shell / home / page / ui`) without modifying template source code
+- Most fields provide instant preview or a clear page mapping
+- Fields are validated before saving
+- A version fingerprint is attached to saves to prevent silent overwrites from concurrent edits
+- The write process includes failure rollback to avoid partial-success states across multiple files
 
 ---
 
-以上内容覆盖了 Theme Console 当前常用的配置入口与保存机制。如果在使用时发现配置异常或保存问题，欢迎提交 Issue。
+This covers the current common configuration entry points and save behavior in Theme Console. If you run into configuration issues or save problems, please open an Issue.
