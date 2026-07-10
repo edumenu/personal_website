@@ -10,85 +10,56 @@
 @import "./components/lists.css";
 @import "./components/entry-tags.css";
 
+/* Self-hosted via @fontsource — pre-subsetted latin woff2, no pyftsubset required.
+   Source Serif 4 (OFL) — body/reading serif.
+   Inter (OFL) — UI sans-serif for meta, labels, and chrome. */
+
 @font-face {
-  font-family: "LXGW WenKai Lite";
-  src: url("/fonts/lxgw-wenkai-lite-latin.woff2") format("woff2");
+  font-family: "Source Serif 4";
+  src: url("/fonts/source-serif-4-400.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+0000-00FF, U+2000-206F, U+3000-303F, U+FF00-FFEF;
 }
 
 @font-face {
-  font-family: "LXGW WenKai Lite";
-  src: url("/fonts/lxgw-wenkai-lite-cjk-common.woff2") format("woff2");
+  font-family: "Source Serif 4";
+  src: url("/fonts/source-serif-4-400-italic.woff2") format("woff2");
   font-weight: 400;
-  font-style: normal;
+  font-style: italic;
   font-display: swap;
-  unicode-range: U+4E00-9FFF;
 }
 
 @font-face {
-  font-family: "LXGW WenKai Lite";
-  src: url("/fonts/lxgw-wenkai-lite-cjk-ext.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+3400-4DBF, U+20000-2A6DF;
-}
-
-@font-face {
-  font-family: "Noto Serif SC";
-  src: url("/fonts/noto-serif-sc-400-latin.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0000-00FF, U+2000-206F, U+3000-303F, U+FF00-FFEF;
-}
-
-@font-face {
-  font-family: "Noto Serif SC";
-  src: url("/fonts/noto-serif-sc-400-cjk-common.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+4E00-9FFF;
-}
-
-@font-face {
-  font-family: "Noto Serif SC";
-  src: url("/fonts/noto-serif-sc-400-cjk-ext.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+3400-4DBF, U+20000-2A6DF;
-}
-
-@font-face {
-  font-family: "Noto Serif SC";
-  src: url("/fonts/noto-serif-sc-600-latin.woff2") format("woff2");
+  font-family: "Source Serif 4";
+  src: url("/fonts/source-serif-4-600.woff2") format("woff2");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+0000-00FF, U+2000-206F, U+3000-303F, U+FF00-FFEF;
 }
 
 @font-face {
-  font-family: "Noto Serif SC";
-  src: url("/fonts/noto-serif-sc-600-cjk-common.woff2") format("woff2");
-  font-weight: 600;
+  font-family: "Inter";
+  src: url("/fonts/inter-400.woff2") format("woff2");
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+4E00-9FFF;
 }
 
 @font-face {
-  font-family: "Noto Serif SC";
-  src: url("/fonts/noto-serif-sc-600-cjk-ext.woff2") format("woff2");
+  font-family: "Inter";
+  src: url("/fonts/inter-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter-600.woff2") format("woff2");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+3400-4DBF, U+20000-2A6DF;
 }
 
 /* ===============================
@@ -101,7 +72,7 @@
   --muted: #57534e;
   --faint: #a8a29e;
   --border: #e7e5e4;
-  --accent: #b91c1c;
+  --accent: #0f766e;
   --overlay-20: rgba(0, 0, 0, 0.2);
   --overlay-35: rgba(0, 0, 0, 0.35);
   --overlay-45: rgba(0, 0, 0, 0.45);
@@ -121,8 +92,8 @@
   --code-bg: var(--code-content-bg);
   --code-action-hover-bg: #e8e8e6;
   --panel: var(--code-header-bg);
-  --font-readable: "Noto Serif SC", ui-serif, Georgia, "Times New Roman", "Songti SC", serif;
-  --font-copy: "LXGW WenKai Lite", "Kaiti SC", "STKaiti", serif;
+  --font-readable: "Source Serif 4", ui-serif, Georgia, "Times New Roman", serif;
+  --font-copy: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "Sarasa Mono SC", "Noto Sans Mono CJK SC", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   --max: 900px;
   --sidebar: 320px;
@@ -152,7 +123,7 @@
   --muted: #a3a3a3;
   --faint: #737373;
   --border: #333333;
-  --accent: #f87171;
+  --accent: #2dd4bf;
   --code-header-bg: #2a2a2a;
   --code-content-bg: #222222;
   --code-border: #333333;
@@ -327,7 +298,7 @@ hr {
     --muted: #a3a3a3;
     --faint: #737373;
     --border: #333333;
-    --accent: #f87171;
+    --accent: #2dd4bf;
     --code-content-bg: #222222;
   }
 

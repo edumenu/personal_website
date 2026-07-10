@@ -1,41 +1,41 @@
 {
-  "brandTitle": "Whono",
-  "quote": "A minimal Astro theme\nfor essays, notes, and docs.\nDesigned for reading,\nopen-source.",
+  "brandTitle": "Edem Dumenu",
+  "quote": "Things worth\nwriting down.",
   "nav": [
     {
       "id": "essay",
       "label": "Essays",
       "ornament": "·",
-      "visible": true,
-      "order": 1
+      "order": 1,
+      "visible": false
     },
     {
       "id": "bits",
       "label": "Bits",
       "ornament": "·",
-      "visible": true,
-      "order": 2
+      "order": 2,
+      "visible": false
     },
     {
       "id": "memo",
       "label": "Memo",
       "ornament": "·",
-      "visible": true,
-      "order": 3
+      "order": 3,
+      "visible": false
     },
     {
       "id": "archive",
-      "label": "Archive",
+      "label": "Blog",
       "ornament": "·",
-      "visible": true,
-      "order": 4
+      "order": 4,
+      "visible": true
     },
     {
       "id": "about",
       "label": "About",
       "ornament": "·",
-      "visible": true,
-      "order": 5
+      "order": 5,
+      "visible": true
     }
   ]
 }

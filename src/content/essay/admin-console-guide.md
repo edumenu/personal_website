@@ -4,7 +4,7 @@ description: An overview of the local Admin Console for astro-whono — entry po
 badge: Guide
 date: 2026-04-24
 tags: [ "Admin Console", "Guide" ]
-draft: false
+draft: true
 ---
 
 The Admin Console at `/admin/` is your local back-end entry point for managing site configuration and content after you fork, clone, or self-host the project.

@@ -24,6 +24,21 @@
   margin-top: 4px;
 }
 
+/* Home category chips — reuse .entry-tag-option pill styling from entry-tags.css;
+   this only owns the row layout above the Index list. */
+.home-categories {
+  margin-top: 14px;
+}
+
+.home-categories__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .intro__lead {
   display: block;
   font-size: 15px;
@@ -45,11 +60,11 @@
 }
 
 .intro--serif {
-  font-family: "Noto Serif SC", ui-serif, Georgia, "Times New Roman", "Songti SC", serif;
+  font-family: var(--font-readable);
 }
 
 .intro--serif a {
-  font-family: "LXGW WenKai Lite", "Kaiti SC", "STKaiti", serif;
+  font-family: var(--font-copy);
 }
 
 .section-title--index {

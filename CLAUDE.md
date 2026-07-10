@@ -81,6 +81,19 @@ Collections are defined in `src/content.config.ts` with Zod schemas: `essay`, `b
 
 `site.config.mjs` reads `SITE_URL` (trailing slash stripped); when unset it falls back to `example.invalid` and **skips sitemap generation + the robots `Sitemap:` line**, and omits canonical/og URLs. Always set `SITE_URL=https://your-domain` for production builds. `ASTRO_WHONO_BASE_PATH` sets a deployment sub-path (normalized to `/segment/`). `trailingSlash: 'always'`.
 
+### Motion & animation (public surfaces)
+
+Public motion is **restrained/editorial** and **CSS-first with zero animation dependencies**. Do not add Framer Motion (React-only; the prod site is React-less `static`) or Motion One / any JS animation runtime. Scroll reveals use a hand-rolled `IntersectionObserver` (same pattern as `scripts/lightbox.ts`, `bits-search.ts`, `sidebar-floating-actions.ts`), not a library.
+
+Non-negotiable invariants:
+- **No-JS / crawler safety.** Reveal hidden start-states (`opacity:0` + `translateY`) must be scoped under `html.js`. The `js` class is set pre-paint by the existing inline script in `BaseLayout.astro` (alongside `data-theme`). No `js` class ⇒ content is always visible. Never ship a reveal that hides content by default.
+- **Reduced-motion.** A single `@media (prefers-reduced-motion: reduce)` block in `global.css` resets all reveal states to visible and removes entrance movement. Honor it for every new animation.
+- **Prose is never revealed.** No per-paragraph/scroll reveal inside article body, the About page, or memo prose. Memo/home use a one-shot on-load group reveal of the header region only.
+- **Timing tokens.** Durations/easings are CSS custom properties in `global.css` (`--motion-duration-*`, `--motion-ease`); reference them rather than hardcoding.
+- **Theme-switch transition** is scoped via a `.theme-transition` class toggled only during a theme change — never a global `transition: all`.
+
+Reveal scope by surface: home hero (CSS on-load) · archive index/tag/paginated + essay index + bits + projects grid (JS scroll reveal per card) · memo (CSS on-load group reveal, prose static) · article body + about (no reveal). Hover/focus/active micro-interactions are pure CSS, always-on (not `js`-gated).
+
 ## Layout of `src/`
 
 - `pages/` — routes. `pages/api/admin/**` are dev-only endpoints. `pages/checks/**` are markdown-smoke fixture pages.

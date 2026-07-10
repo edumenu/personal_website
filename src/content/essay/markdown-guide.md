@@ -4,7 +4,7 @@ description: A showcase of all supported Markdown formatting — headings, lists
 date: 2026-01-15
 badge: Example
 tags: [ "Markdown", "Formatting"]
-draft: false
+draft: true
 ---
 
 This post demonstrates all the Markdown formatting supported by this theme.

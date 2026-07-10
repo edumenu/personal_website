@@ -1,37 +1,33 @@
 ---
 ---
 
-Hello, and welcome!
+Hi, I'm Edem Dumenu — a software engineer who likes building things and writing down what I learn along the way.
 
-This is the about page for the Whono theme.
+This site is where I keep those notes: tips, walkthroughs, and ideas worth remembering — partly to sharpen my own thinking, partly as the reference I wish I'd had while learning.
 
-The sample content below covers a site introduction, a links list, FAQs, and contact details — replace everything with your own.
+Everything here is placeholder copy for now; the writing will grow as I do.
 
 ## Friends
 
 :::friend{name="Astro" url="https://astro.build/" avatar="https://cdn.nodeimage.com/i/LAW2Al4JZrPhfTs7ObHbisPLGwWuR6x5.webp"}
-A frontend framework for building high-performance content websites.
-:::
-
-:::friend{name="Whono" url="https://github.com/cxro/astro-whono" avatar="author/avatar.webp"}
-A minimal two-column Astro theme.
+The framework this site is built on — fast, content-first web development.
 :::
 
 
 ## FAQ
 
-:::faq{question="How do I exchange links?"}
-You can reach me via a GitHub Issue or [send an email](mailto:your-email@example.com?subject=Link%20Exchange%20Request&body=Site%20name:%0AURL:%0ADescription:%0AAvatar:) — please include your site name, URL, description, and avatar.
-
-::site-info{name="Whono" url="https://astro.whono.me/" description="A minimal two-column Astro theme" avatar="https://astro.whono.me/author/avatar.webp"}
+:::faq{question="What do you write about?"}
+A bit of everything I build and learn — engineering notes, practical tips, and the occasional deeper dive. If a post has its own license or attribution note, that takes precedence.
 :::
 
-:::faq{question="Can I repost content from this site?"}
-Reposts are welcome with attribution. If an individual post specifies its own license, that license takes precedence.
+:::faq{question="How can I reach you?"}
+The fastest way is email or LinkedIn — see the contact links below. (These are placeholders until the real accounts are wired up.)
+
+::site-info{name="Edem Dumenu — Engineering" url="https://edemdumenu.com/" description="Engineering notes, tips, and things worth writing down"}
 :::
 
 ## Contact
 
-If you have questions, suggestions, or would like to subscribe to updates, feel free to get in touch.
+Questions, feedback, or just want to say hello? Reach out through any of the links below.
 
 ::contact-links

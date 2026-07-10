@@ -12,6 +12,7 @@ import {
 } from '../lib/admin-console/routes';
 import { createWithBase } from '../utils/format';
 import { getSidebarHref, getThemeSettings, type SidebarNavId } from '../lib/theme-settings';
+import { ADMIN_NAV_ORNAMENT_DEFAULT } from '../lib/admin-console/theme-shared';
 
 const {
   siteTitle = 'Whono',
@@ -39,7 +40,18 @@ const rssHref = withBase('/archive/rss.xml');
 const adminOverviewHref = withBase('/admin/');
 const { settings } = getThemeSettings();
 const quote = settings.shell.quote;
-const nav = settings.shell.nav
+
+// Projects is a code-injected static nav item — it has no `SidebarNavId`, so the
+// public nav array is typed loosely (id: string) rather than widening SidebarNavId.
+type PublicNavItem = {
+  id: string;
+  label: string;
+  ornament: string | null;
+  href: string;
+  isActive: boolean;
+};
+
+const nav: PublicNavItem[] = settings.shell.nav
   .filter((item) => item.visible)
   .sort((a, b) => a.order - b.order)
   .map((item) => {
@@ -54,6 +66,24 @@ const nav = settings.shell.nav
         : pathname === href || (href !== homeHref && pathname.startsWith(href))
     };
   });
+
+// Inject a static "Projects" item so the public nav reads Blog · Projects · About.
+// Placed just before About (or appended if About is hidden). Matches the archive/
+// about ornament so it renders the same dot.
+const projectsHref = withBase('/projects/');
+const projectsNavItem: PublicNavItem = {
+  id: 'projects-page',
+  label: 'Projects',
+  ornament: ADMIN_NAV_ORNAMENT_DEFAULT,
+  href: projectsHref,
+  isActive: activeNavId ? false : pathname.startsWith(projectsHref)
+};
+const aboutNavIndex = nav.findIndex((item) => item.id === 'about');
+if (aboutNavIndex === -1) {
+  nav.push(projectsNavItem);
+} else {
+  nav.splice(aboutNavIndex, 0, projectsNavItem);
+}
 const hidePublicSidebarActionsInDevAdmin = isAdminContext && isDev;
 const showReaderToggle = allowReadingMode && !hidePublicSidebarActionsInDevAdmin && settings.ui.readingMode.showEntry;
 const showRssLink = !hidePublicSidebarActionsInDevAdmin && settings.ui.sidebarActions.showRssLink;

@@ -4,7 +4,7 @@ description: A guide to the astro-whono local Theme Console — scope, page grou
 badge: Guide
 date: 2026-04-26
 tags: [ "Theme Console", "Guide"]
-draft: false
+draft: true
 ---
 
 astro-whono includes a local Theme Console for centrally managing theme-level configuration in the development environment.

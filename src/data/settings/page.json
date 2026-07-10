@@ -4,14 +4,14 @@
     "subtitle": "Essays and miscellany"
   },
   "archive": {
-    "title": "Archive",
-    "subtitle": null
+    "title": "Blog",
+    "subtitle": "Notes, tips, and things worth writing down."
   },
   "bits": {
     "title": "Bits",
     "subtitle": "Life is more than long reads",
     "defaultAuthor": {
-      "name": "Whono",
+      "name": "Edem Dumenu",
       "avatar": "author/avatar.webp"
     }
   },

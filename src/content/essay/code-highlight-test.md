@@ -3,7 +3,7 @@ title: Code Highlighting Test
 description: Testing syntax highlighting for various programming languages
 date: 2026-01-05
 tags: ["Code", "Test"]
-draft: false
+draft: true
 ---
 
 This post tests the theme's syntax highlighting support for a variety of programming languages.

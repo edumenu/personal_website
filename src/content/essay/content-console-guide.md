@@ -4,7 +4,7 @@ description: A guide to the astro-whono local Content Console — content types,
 badge: Guide
 date: 2026-06-13
 tags: [ "Content Console", "Guide" ]
-draft: false
+draft: true
 ---
 
 astro-whono includes a local Content Console for managing your site's written content in the development environment.

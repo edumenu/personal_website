@@ -1,0 +1,130 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { projects } from '../../data/projects';
+
+const pageTitle = 'Projects';
+const pageSubtitle = 'Things I’ve built, with repository and live links.';
+---
+
+<BaseLayout title={pageTitle} description={pageSubtitle}>
+  <div class="page-header page-header--projects">
+    <div class="page-heading">
+      <h1 class="page-title">{pageTitle}</h1>
+      <span class="page-subtitle">{pageSubtitle}</span>
+    </div>
+  </div>
+
+  {projects.length > 0 ? (
+    <ul class="projects-grid">
+      {projects.map((project) => (
+        <li class="project-card">
+          <h2 class="project-card__name">{project.name}</h2>
+          <p class="project-card__desc">{project.description}</p>
+          {project.stack.length > 0 ? (
+            <ul class="project-card__stack" aria-label="Tech stack">
+              {project.stack.map((item) => (
+                <li class="project-card__chip">{item}</li>
+              ))}
+            </ul>
+          ) : null}
+          {(project.repo || project.live) ? (
+            <div class="project-card__links">
+              {project.repo ? (
+                <a class="project-card__link" href={project.repo} target="_blank" rel="noopener">
+                  Repository
+                </a>
+              ) : null}
+              {project.live ? (
+                <a class="project-card__link" href={project.live} target="_blank" rel="noopener">
+                  Live
+                </a>
+              ) : null}
+            </div>
+          ) : null}
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p class="projects-empty">No projects yet.</p>
+  )}
+</BaseLayout>
+
+<style>
+  .projects-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    gap: 1rem;
+  }
+
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: var(--card-pad, 1.1rem);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--panel, var(--bg));
+  }
+
+  .project-card__name {
+    margin: 0;
+    font-family: var(--font-readable);
+    font-size: 1.1rem;
+    line-height: 1.3;
+    color: var(--text);
+  }
+
+  .project-card__desc {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  .project-card__stack {
+    list-style: none;
+    margin: 0.1rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .project-card__chip {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    line-height: 1;
+    padding: 0.3rem 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--muted);
+    background: var(--bg);
+  }
+
+  .project-card__links {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    padding-top: 0.3rem;
+  }
+
+  .project-card__link {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .project-card__link:hover,
+  .project-card__link:focus-visible {
+    text-decoration: underline;
+  }
+
+  .projects-empty {
+    color: var(--muted);
+  }
+</style>

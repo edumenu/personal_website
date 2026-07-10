@@ -1,5 +1,5 @@
 {
-  "introLead": "An open-source writing theme and sample content library: includes essays, notes/memo, archive, and bits. See the README for usage and configuration.",
+  "introLead": "I'm Edem Dumenu, a software engineer. I write here to think in public — distilling what I build and learn into notes I wish I'd had earlier.",
   "introMore": "More posts at",
   "introMoreLinks": [
     "archive",
@@ -9,5 +9,5 @@
   "showIntroMore": true,
   "heroPresetId": "default",
   "heroImageSrc": null,
-  "heroImageAlt": "Whono theme preview"
+  "heroImageAlt": "Edem Dumenu"
 }
