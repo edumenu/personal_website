@@ -14,7 +14,9 @@ const baseInput = (): ProjectInput => ({
   repo: 'https://example.com/demo',
   live: 'https://example.com/live',
   stack: ['Astro', 'AWS'],
-  date: '2026-07-07'
+  date: '2026-07-07',
+  pillar: 'cloud',
+  architecture: '/images/projects/demo-architecture.webp'
 });
 
 describe('projects data contract', () => {
@@ -27,7 +29,9 @@ describe('projects data contract', () => {
       repo: 'https://example.com/demo',
       live: 'https://example.com/live',
       stack: ['Astro', 'AWS'],
-      date: '2026-07-07'
+      date: '2026-07-07',
+      pillar: 'cloud',
+      architecture: '/images/projects/demo-architecture.webp'
     });
   });
 
@@ -36,6 +40,33 @@ describe('projects data contract', () => {
     const project = validateProject(withoutUrls);
     expect(project.repo).toBeNull();
     expect(project.live).toBeNull();
+  });
+
+  it('allows optional architecture/pillar to be omitted (normalized to null)', () => {
+    const { architecture: _arch, pillar: _pillar, ...withoutExtras } = baseInput();
+    const project = validateProject(withoutExtras);
+    expect(project.architecture).toBeNull();
+    expect(project.pillar).toBeNull();
+  });
+
+  it('accepts https and /root-relative architecture, rejects other forms', () => {
+    expect(validateProject({ ...baseInput(), architecture: 'https://cdn.example.com/d.png' }).architecture)
+      .toBe('https://cdn.example.com/d.png');
+    expect(validateProject({ ...baseInput(), architecture: '/images/x.webp' }).architecture)
+      .toBe('/images/x.webp');
+
+    expect(() => validateProject({ ...baseInput(), architecture: 'http://example.com/x.png' })).toThrow(/architecture/);
+    expect(() => validateProject({ ...baseInput(), architecture: 'example.com/x.png' })).toThrow(/architecture/);
+    expect(() => validateProject({ ...baseInput(), architecture: '../escape.png' })).toThrow(/architecture/);
+    expect(() => validateProject({ ...baseInput(), architecture: '/images/../../escape.png' })).toThrow(/architecture/);
+    expect(() => validateProject({ ...baseInput(), architecture: '/images\\..\\escape.png' })).toThrow(/architecture/);
+    expect(() => validateProject({ ...baseInput(), architecture: '' })).toThrow(/architecture/);
+  });
+
+  it('accepts cloud/ai pillar and rejects any other value', () => {
+    expect(validateProject({ ...baseInput(), pillar: 'cloud' }).pillar).toBe('cloud');
+    expect(validateProject({ ...baseInput(), pillar: 'ai' }).pillar).toBe('ai');
+    expect(() => validateProject({ ...baseInput(), pillar: 'devops' as never })).toThrow(/pillar/);
   });
 
   it('rejects missing required fields', () => {
@@ -65,6 +96,12 @@ describe('projects data contract', () => {
       expect(project.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       if (project.repo) expect(project.repo.startsWith('https://')).toBe(true);
       if (project.live) expect(project.live.startsWith('https://')).toBe(true);
+      if (project.architecture) {
+        expect(
+          project.architecture.startsWith('https://') || project.architecture.startsWith('/')
+        ).toBe(true);
+      }
+      if (project.pillar) expect(['cloud', 'ai']).toContain(project.pillar);
     }
   });
 });

@@ -18,7 +18,23 @@ const pageSubtitle = 'Things I’ve built, with repository and live links.';
     <ul class="projects-grid">
       {projects.map((project) => (
         <li class="project-card">
-          <h2 class="project-card__name">{project.name}</h2>
+          <div class="project-card__head">
+            <h2 class="project-card__name">{project.name}</h2>
+            {project.pillar ? (
+              <span class={`project-card__pillar project-card__pillar--${project.pillar}`}>
+                {project.pillar === 'cloud' ? 'Cloud' : 'AI'}
+              </span>
+            ) : null}
+          </div>
+          {project.architecture ? (
+            <img
+              class="project-card__diagram"
+              src={project.architecture}
+              alt={`Architecture diagram for ${project.name}`}
+              loading="lazy"
+              decoding="async"
+            />
+          ) : null}
           <p class="project-card__desc">{project.description}</p>
           {project.stack.length > 0 ? (
             <ul class="project-card__stack" aria-label="Tech stack">
@@ -69,12 +85,44 @@ const pageSubtitle = 'Things I’ve built, with repository and live links.';
     background: var(--panel, var(--bg));
   }
 
+  .project-card__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.6rem;
+  }
+
   .project-card__name {
     margin: 0;
     font-family: var(--font-readable);
     font-size: 1.1rem;
     line-height: 1.3;
     color: var(--text);
+  }
+
+  .project-card__pillar {
+    flex: none;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    padding: 0.28rem 0.55rem;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    color: var(--accent);
+    background: transparent;
+    white-space: nowrap;
+  }
+
+  .project-card__diagram {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
   }
 
   .project-card__desc {

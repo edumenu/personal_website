@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getArchiveEssays, getEssayDerivedText, getEssaySlug } from '../../lib/content';
+import { deriveGuidePillar } from '../../lib/pillars';
 
 export const prerender = true;
 
@@ -12,6 +13,7 @@ export const GET: APIRoute = async () => {
       title: entry.data.title ?? '',
       description: entry.data.description ?? '',
       tags: entry.data.tags ?? [],
+      pillar: deriveGuidePillar(entry.data.badge),
       text,
       date: entry.data.date ? entry.data.date.toISOString() : null
     };

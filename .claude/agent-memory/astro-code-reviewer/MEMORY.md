@@ -1,0 +1,3 @@
+- [Pillar taxonomy layer](pillar-taxonomy.md) — where Cloud/AI pillar curation lives and how topics.ts derives from it
+- [Tag search DOM-intersection](entry-search-dom-gate.md) — why entry-search filters are belt-and-suspenders (matchedSlugs ∩ rendered DOM items)
+- [Project image-source validators](project-path-validators.md) — image-source vs projects.ts path rules are inverse; backslash gap noted

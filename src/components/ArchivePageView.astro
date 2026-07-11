@@ -3,12 +3,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import TagFilterHeader from './TagFilterHeader.astro';
 import { createWithBase, getEssaySlug, type EssayEntry } from '../lib/content';
 import { getTagPath, type TagSummary } from '../lib/tags';
+import { PILLAR_LABELS, PILLAR_ORDER, type Pillar } from '../lib/pillars';
+import { compareTopicOrder } from '../lib/topics';
 import { getThemeSettings } from '../lib/theme-settings';
 import { formatISODateUtc, formatMonthDayUtc, groupByUtcYear, joinPageSubtitleText } from '../utils/format';
 
 const {
   currentPage,
   currentPath,
+  currentPillar = null,
   currentTag = null,
   items,
   nextPath = null,
@@ -19,6 +22,7 @@ const {
 } = Astro.props as {
   currentPage: number;
   currentPath: string;
+  currentPillar?: Pillar | null;
   currentTag?: TagSummary | null;
   items: EssayEntry[];
   nextPath?: string | null;
@@ -37,8 +41,13 @@ const {
 } = getThemeSettings();
 
 const pageTitleText = page.archive.title || 'Archive';
-const pageTitleParts = [pageTitleText, currentTag ? `#${currentTag.label}` : null, currentPage > 1 ? `Page ${currentPage}` : null]
-  .filter(Boolean);
+const currentPillarLabel = currentPillar ? PILLAR_LABELS[currentPillar] : null;
+const pageTitleParts = [
+  pageTitleText,
+  currentPillarLabel,
+  currentTag ? `#${currentTag.label}` : null,
+  currentPage > 1 ? `Page ${currentPage}` : null
+].filter(Boolean);
 const pageTitle = pageTitleParts.join(' · ');
 const subtitleText = joinPageSubtitleText(
   page.archive.subtitle,
@@ -54,7 +63,11 @@ const pageDescription = joinPageSubtitleText(
 const groups = groupByUtcYear(items, (entry) => entry.data.date);
 const scopeRootPath = '/archive/';
 const fallbackListId = 'archive-tag-list';
-const tagOptions = tagSummaries.map((tagSummary) => ({
+// Order topic chips by curated topic order (curated topics lead in their pinned
+// order); uncurated tags trail, keeping their existing count-then-label order via
+// the stable sort.
+const orderedTagSummaries = [...tagSummaries].sort((a, b) => compareTopicOrder(a.label, b.label));
+const tagOptions = orderedTagSummaries.map((tagSummary) => ({
   ...tagSummary,
   href: withBase(currentTag?.key === tagSummary.key ? currentPath : getTagPath('archive', tagSummary.key)),
   isActive: currentTag?.key === tagSummary.key
@@ -65,6 +78,22 @@ const currentTagState = currentTag
       label: currentTag.label
     }
   : null;
+
+// Pillar chips (All | Cloud | AI) as navigation links, mirroring tag chips.
+const pillarOptions = [
+  {
+    pillar: 'all',
+    label: 'All',
+    href: withBase(scopeRootPath),
+    isActive: currentPillar === null
+  },
+  ...PILLAR_ORDER.map((pillar) => ({
+    pillar,
+    label: PILLAR_LABELS[pillar],
+    href: withBase(`/archive/pillar/${pillar}/`),
+    isActive: currentPillar === pillar
+  }))
+];
 ---
 
 <BaseLayout title={pageTitle} description={pageDescription}>
@@ -76,6 +105,7 @@ const currentTagState = currentTag
     data-tag-scope="archive"
     data-active-tag-key={currentTag?.key ?? undefined}
     data-active-tag-label={currentTag?.label ?? undefined}
+    data-active-pillar-key={currentPillar ?? undefined}
   >
     <TagFilterHeader
       pageTitleText={pageTitleText}
@@ -86,6 +116,7 @@ const currentTagState = currentTag
       dialogTitleId="archive-tag-dialog-title"
       currentTag={currentTagState}
       tagOptions={tagOptions}
+      pillarOptions={pillarOptions}
       searchAriaLabel={`Search ${pageTitleText}`}
     />
   </div>

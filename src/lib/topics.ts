@@ -1,3 +1,4 @@
+import { getCuratedTopics } from './pillars';
 import { toTagKey } from './tags';
 
 export type Topic = {
@@ -5,26 +6,18 @@ export type Topic = {
   label: string;
 };
 
-// Canonical (pinned) topics in display order. Labels are author-facing; keys reuse
-// the tag-key normalization contract (`toTagKey`) so a topic key matches how the
-// same word is keyed as a free-form tag (e.g. "Study Process" -> "study-process").
+// Canonical (pinned) topics in display order, DERIVED from the single curation
+// source in `pillars.ts` (`getCuratedTopics()` — the combined cloud-then-ai list).
+// Labels are author-facing; keys reuse the tag-key normalization contract
+// (`toTagKey`) so a topic key matches how the same word is keyed as a free-form tag
+// (e.g. "Study Process" -> "study-process").
 //
 // These pinned topics lead the tag list in a fixed order; any other free-form tag
-// is treated as "unknown" and sorts alphabetically after them. Set this to an empty
-// array to fall back to a purely alphabetical tag list.
-const CANONICAL_TOPIC_LABELS = [
-  'IAM',
-  'VPC',
-  'EC2',
-  'Storage',
-  'Containers',
-  'Terraform',
-  'Study Process'
-] as const;
-
-export const CANONICAL_TOPICS: readonly Topic[] = CANONICAL_TOPIC_LABELS.map((label) => ({
-  key: toTagKey(label),
-  label
+// is treated as "unknown" and sorts alphabetically after them. An empty curated
+// list falls back to a purely alphabetical tag list.
+export const CANONICAL_TOPICS: readonly Topic[] = getCuratedTopics().map((topic) => ({
+  key: topic.key,
+  label: topic.label
 }));
 
 // Unknown tags sort AFTER every canonical topic. Using the list length keeps the

@@ -6,6 +6,11 @@ import { toSafeHttpUrl } from '../utils/format';
  * stack / date) so migration is a lift-and-shift. `slug` is a stable key used
  * for list rendering and future detail routes.
  */
+// Project pillar is a manual display LABEL on a card, intentionally independent
+// from `lib/pillars.ts`'s essay-derived `Pillar` (which is inferred from a
+// guide's badge). They share values today but are unrelated types — do not dedupe.
+export type Pillar = 'cloud' | 'ai';
+
 export type Project = {
   slug: string;
   name: string;
@@ -14,6 +19,8 @@ export type Project = {
   live: string | null;
   stack: readonly string[];
   date: string;
+  architecture: string | null;
+  pillar: Pillar | null;
 };
 
 export type ProjectInput = {
@@ -24,6 +31,8 @@ export type ProjectInput = {
   live?: string | null;
   stack?: readonly string[];
   date: string;
+  architecture?: string | null;
+  pillar?: Pillar | null;
 };
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -50,6 +59,57 @@ const normalizeOptionalUrl = (field: string, value: string | null | undefined): 
     throw new Error(`Project ${field} must be an https:// URL, received ${JSON.stringify(value)}.`);
   }
   return normalized;
+};
+
+const PILLARS: readonly Pillar[] = ['cloud', 'ai'];
+
+/**
+ * Normalize an architecture diagram image path. Accepts either an `https://`
+ * URL or a site-relative `/public/**` path (`/`-rooted, no `..`, no scheme,
+ * no query/fragment) — mirroring the local-image rules in `utils/image-source`
+ * and `utils/format`. Rejects http/protocol-relative/data/empty. Returns null
+ * for absent/null; throws on a present-but-invalid value.
+ */
+const normalizeArchitecture = (
+  slug: string,
+  value: string | null | undefined
+): string | null => {
+  if (value === null || value === undefined) return null;
+  if (typeof value !== 'string') {
+    throw new Error(
+      `Project "${slug}" architecture must be an https:// URL or a /public relative path, received ${JSON.stringify(value)}.`
+    );
+  }
+  const trimmed = value.trim();
+
+  const httpsNormalized = normalizeProjectUrl(trimmed);
+  if (httpsNormalized) return httpsNormalized;
+
+  // Normalize backslashes to `/` first (parity with `utils/image-source`) so a
+  // `\`-based traversal like `/images\..\x` is caught by the `..` check below.
+  const slashed = trimmed.replace(/\\/g, '/');
+  const isRootRelative =
+    slashed.startsWith('/')
+    && !slashed.startsWith('//')
+    && !/(^|\/)\.\.(?:\/|$)/.test(slashed)
+    && !/[A-Za-z]+:/.test(slashed)
+    && !slashed.includes('?')
+    && !slashed.includes('#');
+  if (isRootRelative) return slashed;
+
+  throw new Error(
+    `Project "${slug}" architecture must be an https:// URL or a /public relative path, received ${JSON.stringify(value)}.`
+  );
+};
+
+const normalizePillar = (slug: string, value: Pillar | null | undefined): Pillar | null => {
+  if (value === null || value === undefined) return null;
+  if (typeof value !== 'string' || !PILLARS.includes(value as Pillar)) {
+    throw new Error(
+      `Project "${slug}" pillar must be 'cloud', 'ai', or omitted, received ${JSON.stringify(value)}.`
+    );
+  }
+  return value as Pillar;
 };
 
 /** Validate and normalize a single project card, throwing on any shape/URL violation. */
@@ -79,7 +139,9 @@ export const validateProject = (input: ProjectInput): Project => {
     repo: normalizeOptionalUrl('repo', input.repo),
     live: normalizeOptionalUrl('live', input.live),
     stack: stack.map((item) => item.trim()),
-    date: input.date
+    date: input.date,
+    architecture: normalizeArchitecture(input.slug, input.architecture),
+    pillar: normalizePillar(input.slug, input.pillar)
   };
 };
 
@@ -106,7 +168,9 @@ const PROJECT_SEED: readonly ProjectInput[] = [
     repo: 'https://example.com/placeholder/personal-site',
     live: 'https://example.com/placeholder/live',
     stack: ['Astro', 'TypeScript'],
-    date: '2026-07-07'
+    date: '2026-07-07',
+    pillar: 'cloud',
+    architecture: '/images/projects/personal-site-architecture.webp'
   },
   {
     slug: 'placeholder-project',
