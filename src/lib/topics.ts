@@ -9,10 +9,18 @@ export type Topic = {
 // the tag-key normalization contract (`toTagKey`) so a topic key matches how the
 // same word is keyed as a free-form tag (e.g. "Study Process" -> "study-process").
 //
-// Empty by default: with no pinned topics, every tag is treated as "unknown" and
-// sorts alphabetically. Add labels here only if you want specific categories to
-// lead the list in a fixed order.
-const CANONICAL_TOPIC_LABELS = [] as const;
+// These pinned topics lead the tag list in a fixed order; any other free-form tag
+// is treated as "unknown" and sorts alphabetically after them. Set this to an empty
+// array to fall back to a purely alphabetical tag list.
+const CANONICAL_TOPIC_LABELS = [
+  'IAM',
+  'VPC',
+  'EC2',
+  'Storage',
+  'Containers',
+  'Terraform',
+  'Study Process'
+] as const;
 
 export const CANONICAL_TOPICS: readonly Topic[] = CANONICAL_TOPIC_LABELS.map((label) => ({
   key: toTagKey(label),

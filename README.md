@@ -1,418 +1,161 @@
-# astro-whono
+# Edem Dumenu — Engineering
 
-[English](README.md) | [English (alt)](README.en.md)
+[![Node](https://img.shields.io/badge/Node-%3E%3D22.12.0-81A1C1?style=flat&labelColor=2E3440&logo=nodedotjs&logoColor=ECEFF4)](#requirements)&nbsp;&nbsp;[![Astro](https://img.shields.io/github/package-json/dependency-version/astro?style=flat&label=Astro&labelColor=2E3440&color=BC52EE&logo=astro&logoColor=ECEFF4)](https://docs.astro.build/)&nbsp;&nbsp;[![License](https://img.shields.io/badge/License-MIT-4C566A?style=flat&labelColor=2E3440&logo=opensourceinitiative&logoColor=ECEFF4)](LICENSE)
 
-[![CI](https://img.shields.io/github/actions/workflow/status/cxro/astro-whono/ci.yml?style=flat&label=CI&labelColor=2E3440&color=A3BE8C&logo=githubactions&logoColor=ECEFF4)](https://github.com/cxro/astro-whono/actions/workflows/ci.yml)  [![Node](https://img.shields.io/badge/Node-%3E%3D22.12.0-81A1C1?style=flat&labelColor=2E3440&logo=nodedotjs&logoColor=ECEFF4)](https://github.com/cxro/astro-whono#requirements)  [![Astro](https://img.shields.io/github/package-json/dependency-version/cxro/astro-whono/astro?branch=main&style=flat&label=Astro&labelColor=2E3440&color=BC52EE&logo=astro&logoColor=ECEFF4)](https://docs.astro.build/)  [![License](https://img.shields.io/badge/License-MIT-4C566A?style=flat&labelColor=2E3440&logo=opensourceinitiative&logoColor=ECEFF4)](LICENSE)
+My personal site and engineering notebook — notes, tips, and things worth writing down from building and learning. Built on Astro as a fast, static, two-column reading site.
 
-**astro-whono now supports visual writing and live preview in the local admin console.**
+- Live: <https://edemdumenu.com>
+- Source: <https://github.com/edumenu/personal_website>
 
-A minimal two-column Astro theme for personal writing and lightweight publishing.
-
-
-## Links
-
-- Live demo: <https://astro.whono.me>
-- Repository: <https://github.com/cxro/astro-whono>
+The site ships as a fully static build for production, and bundles a **local-only Admin Console** (`/admin`) for managing settings, content, and images while writing.
 
 
-## Preview
+## Requirements
 
-<p align="center">
-  <img src="public/preview-light.png" width="49%" alt="Light preview" />
-  <img src="public/preview-dark.png" width="49%" alt="Dark preview" />
-</p>
+- Node.js `>=22.12.0` (see `.nvmrc`)
 
 
-## Features
-
-- Two-column layout (sidebar navigation + content area)
-- Responsive design for mobile devices
-- Content collections: essay / bits / memo / about (archive is generated from essay)
-- Built-in local Admin Console (`/admin`): use Theme / Content / Images / Checks / Data Console in development to manage site settings, content, and assets, and take over the theme after forking or cloning
-- Bits draft generator on `/bits/`: one-click Markdown output (copy/download), with multi-image support and automatic image dimension detection
-- RSS: default archive feed + section feeds
-- Light / dark theme + reading mode
-
-
-## Getting Started
-
-### Requirements
-
-- Node.js 22.12+ (`.nvmrc` recommended)
-
-
-### Quick Start
+## Quick start
 
 ```bash
-npm install
-# Repeatable install (recommended for CI/troubleshooting)
-# npm ci
-npm run dev
-npm run build
+npm install       # or: npm ci   (repeatable install)
+npm run dev       # local dev server at http://localhost:4321
+npm run build     # static production build → dist/
+npm run preview   # preview the production build
 ```
 
-<details>
-  <summary>Windows (PowerShell) note</summary>
+Common commands:
 
-If execution policy blocks `npm.ps1`, use one of the following:
-
-- `cmd /c npm run ...`
-- Or use Git Bash / WSL
-</details>
-
-
-### Common Commands
-
-  - `npm run dev`: start the local dev server
-  - `npm run build`: generate the static site
-  - `npm run preview`: preview the production build
-  - `npm run new:bit`: create a bits draft
-
-<details>
-  <summary>Maintainer checks</summary>
-
-These commands are for maintaining the theme itself. Regular writing and deployment usually do not require them.
-
-```bash
-# Baseline verification: Astro check, Vitest, build
-npm run verify
-
-# Markdown rendering contract: run after changing rendering, article styles, or the code block toolbar
-npm run build
-npm run check:markdown-smoke
-
-# Release artifact check: requires the final production domain
-SITE_URL=https://your-domain npm run build
-SITE_URL=https://your-domain npm run check:prod-artifacts
-
-# Admin boundary check: only when changing /admin/** or /api/admin/**
-npm run check:preview-admin
-
-# Production dependency audit: run before release or after dependency changes
-npm run audit:prod
-```
-</details>
+- `npm run dev` — start the local dev server (Admin Console enabled)
+- `npm run build` — generate the static site
+- `npm run preview` — preview the production build
+- `npm run new:bit` — scaffold a new bits draft
+- `npm run verify` — full pre-release gate (`check` + `test` + `build`)
 
 
-## Deployment
+## Admin Console (`/admin`)
 
-### One-click Deploy
+A local, development-only surface for running the site — site overview, theme settings, content editing, and image management. It is fully interactive only under `npm run dev`; production builds are static output where `/admin/` is at most a read-only overview and `/api/admin/**` is not a live API.
 
-[![Deploy to Vercel](https://img.shields.io/badge/Deploy-Vercel-000000?style=flat&logo=vercel&logoColor=white)](https://vercel.com/new/clone?repository-url=https://github.com/cxro/astro-whono)&nbsp;&nbsp;[![Deploy to Netlify](https://img.shields.io/badge/Deploy-Netlify-00C7B7?style=flat&logo=netlify&logoColor=white)](https://app.netlify.com/start/deploy?repository=https://github.com/cxro/astro-whono)&nbsp;&nbsp;[![Deploy to Cloudflare Pages](https://img.shields.io/badge/Deploy-Cloudflare%20Pages-F38020?style=flat&logo=cloudflare&logoColor=white)](https://dash.cloudflare.com/?to=/:account/workers-and-pages)
+| Route | Purpose |
+| :--- | :--- |
+| `/admin/` | Site overview |
+| `/admin/theme/` | Site info, sidebar, home, inner-page copy, socials, footer |
+| `/admin/content/` | Create/edit essays, bits, memo, and the about page (with live preview) |
+| `/admin/images/` | Image browser and path helper |
+| `/admin/data/` | Settings snapshot export / import |
+| `/admin/checks/` | Diagnostics and pre-release checks |
 
-> For production, set: `SITE_URL=https://your-domain` (without a trailing slash).
-> If not set, the site can still run, but link metadata for sharing/indexing may be incomplete.
-
-<details>
-  <summary><strong>Cloudflare Pages deployment (manual repository import)</strong></summary>
-
-**Build settings**
-- Framework preset: Astro
-- Build command: `npm run build`
-- Output directory: `dist`
-
-**Node.js version (usually not required)**
-- This project includes `.nvmrc`, and Cloudflare Pages reads it automatically.
-- If you need to set it manually, add `NODE_VERSION=22.22.0` in environment variables.
-
-**Environment variables (strongly recommended for production)**
-- In Pages project -> Settings -> Environment variables, add: `SITE_URL=https://your-domain` (for example `https://astro.whono.me`, without a trailing `/`).
-
-**Why set `SITE_URL`?**
-- Astro uses it to generate canonical, Open Graph `og:url`, RSS links, sitemap, and other fields that require absolute URLs. Without `SITE_URL`, deployment still works, but these links may fall back to relative paths or placeholder domains, which can hurt share previews and search indexing.
-
-**About sitemap / robots**
-- `sitemap` is generated only when `SITE_URL` is set, and `/robots.txt` includes a `Sitemap:` line only in that case (to avoid pointing to the wrong domain).
-
-</details>
-
-<details>
-<summary><strong>Post-deploy checklist</strong></summary>
-
-- Home page / list pages / detail pages are accessible
-- RSS endpoints are accessible (`/rss.xml` and section feeds)
-- With `SITE_URL` set: canonical / `og:url` point to your domain
-- No network requests to demo-domain resources
-
-</details>
+Theme settings are written to `src/data/settings/*.json` on first save, layered as `settings > legacy (site.config.mjs) > default`. There is no migration step — the JSON files are created on demand.
 
 
-## Configuration and Entry Points
+## Content and writing
 
-### Project Entry Points
+### Collections and routes
 
-- Site config: `site.config.mjs`
-- Content collections: `src/content.config.ts`
-- Shared style entry: `src/styles/global.css`
-- Page / scene style entries: `src/styles/home.css`, `src/styles/about.css`, `src/styles/memo.css`, `src/styles/article.css`, `src/styles/bits-page.css`
-- Admin style entry: `src/styles/components/admin/shell.css` + route-specific styles under `src/styles/components/admin/**`; the full `admin.css` aggregate is no longer provided
+- **Essay** — `src/content/essay/**`
+- **Bits** — `src/content/bits/**` (short-form posts)
+- **Memo** — `src/content/memo/index.md` (single page)
+- **About** — `src/content/about/index.md` (single page)
+- **Archive ("Blog")** — generated from essays via the `archive` field
 
-### Admin Console (`/admin`)
-
-astro-whono includes a local Admin Console as the development entry point for viewing the site overview, adjusting theme settings, and importing/exporting settings snapshots.
-
-#### Admin Entry Points
-
-Admin Console is intended for **local development** by default.
-
-Start the dev server:
-
-```bash
-npm install
-npm run dev
-```
-
-Then open `http://localhost:4321/admin/` in your browser.
-(If you changed the dev server port, replace `4321` with your actual port.)
-
-| Entry | Status | Purpose |
-| :---: | :---: | :--- |
-| `/admin/` | Available | Stable Admin entry and Site Overview |
-| `/admin/theme/` | Available | Theme Console for editing site information, sidebar, home page, inner-page copy, and more |
-| `/admin/images/` | Available | Image resource browser and path helper |
-| `/admin/checks/` | Available | Structured diagnostics and pre-release checks |
-| `/admin/data/` | Available | Settings snapshot export / dry-run import / confirmed write |
-| `/admin/content/` | Available | Content management, essay / bits draft creation, local editing for essay / bits / memo / about page, and source export |
-
-> Guides: [Admin Console quick guide](https://astro.whono.me/archive/admin-console-guide/) · [Theme Console configuration guide](https://astro.whono.me/archive/theme-console-guide/) · [Content Console usage guide](https://astro.whono.me/archive/content-console-guide/)
-
-
-<details>
-<summary><strong>Theme Console Overview</strong></summary>
-
-astro-whono provides a local Theme Console for centralized theme-level configuration in development.<br>
-
-#### Current Theme Console Support
-
-Theme Console mainly covers **site-level** and **page-level** settings, including:
-
-- Site title, description, brand name, and other basic metadata
-- `/admin/` Overview public visibility and hidden-state copy
-- Home intro copy and Hero image settings
-- Sidebar navigation labels, visibility, and ordering
-- Social links and custom social items
-- Footer copyright line / basic footer copy
-- Main title and subtitle for fixed inner pages
-- Article metadata display rules
-- Default author for the `/bits/` page
-
-For more details, see the [Theme Console configuration guide](https://astro.whono.me/archive/theme-console-guide/).
-
-<br>
-</details>
-
-#### Production behavior
-
-- Admin Console write capabilities are available only in local development, including theme settings, content editing, settings import/export, and supported content image uploads.
-- `/admin/content/` provides the content list, filters, search, essay / bits draft creation, and row-level actions. In development, edit pages support local editing and preview for essay, bits, memo, and about content.
-- Production builds remain static output. `/admin/` can show a read-only public Overview or a hidden-state message based on Theme settings; other admin subroutes only retain a local-development notice.
-- `/api/admin/**` is for local development only and should not be treated as a production public API.
-
-#### Compatibility for existing forks
-
-- If `src/data/settings/*.json` does not exist yet, the frontend still reads config via `settings > legacy > default`.
-- The JSON files are generated only after the first save in `/admin/theme/`, so no manual migration script is required.
-
-
-## Content and Writing
-
-### Collections and Routes
-
-Content Collections:
-- Essay: `src/content/essay`
-- Bits: `src/content/bits`
-- Memo: `src/content/memo/index.md`
-- About: `src/content/about/index.md` (fixed single page)
-- Archive: generated from essay entries via the `archive` field
-
-Main routes:
-- List pages: `/archive/`, `/essay/`, `/bits/`, `/memo/`, `/about/`
-- Canonical detail route: `/archive/[slug]` (`/essay/[slug]` remains as a compatibility redirect)
+Nav surfaces **Blog** and **About**. The canonical detail route is `/archive/[slug]` (`/essay/[slug]` stays as a compatibility redirect). Free-form tags drive the blog's tag filter; the canonical topic order lives in `src/lib/topics.ts`.
 
 Draft rules:
-- `draft: true` on `essay` / `bits` entries is visible locally in development; production builds, RSS, and public lists filter them out.
-- `memo` is single-page content; `src/content/memo/index.md` should not be marked as a draft — production builds will abort to prevent `/memo/` from rendering an empty page.
 
-### Image Assets
+- `draft: true` on an essay/bit is visible locally but excluded from production builds, RSS, and public lists.
+- `src/content/memo/index.md` must not be a draft — a draft memo aborts the build to avoid rendering an empty `/memo/`.
 
-- Images inside article content: prefer `src/content/**` or `src/assets/**`, so Astro can process and optimize them during build.
-- `/bits/` images: place them under `public/bits/**` and use the actual file path, for example `bits/demo-01.jpg`.
-- Default avatar for `/bits/`: place it under `public/author/**` and use the actual file path, for example `author/your-avatar.png`.
-- Home Hero: supports `src/assets/**`, `public/**`, and `https://` image URLs.
-- If you need a public direct URL, or do not want Astro to process the asset, place it under `public/**`.
+### Image assets
 
-### Core Frontmatter Fields
+- **In-article images** — prefer `src/content/**` or `src/assets/**` so Astro optimizes them at build.
+- **Bits images** — place under `public/bits/**`, reference by path, e.g. `bits/demo-01.webp`.
+- **Avatars** — place under `public/author/**`, reference by path, e.g. `author/avatar.webp`.
+- **Home hero** — accepts `src/assets/**`, `public/**`, or an `https://` URL.
+- Use `public/**` for anything that needs a direct public URL or should skip Astro processing.
 
-Essay:
+### Essay frontmatter
+
 ```yaml
 title: My Post
-date: 2026-01-01
-draft: false        # Draft: hidden from list/RSS in production (visible in local preview; default false, optional)
-archive: true       # Archive switch: false excludes it from /archive and /archive/rss.xml (default true; detail page and /essay remain available, optional)
-slug: optional      # Custom URL slug (defaults to the flattened content path, e.g. 2024/my-post -> 2024-my-post)
-badge: optional     # List badge; if omitted, list shows "Essay"
-updatedAt: 2026-01-02 # Optional update date; replaces the visible article date when set
+date: 2026-01-01        # YYYY-MM-DD, drives archive grouping/ordering/display
+draft: false            # hidden from lists/RSS in production (visible locally); default false
+archive: true           # false excludes it from /archive and the archive feed; default true
+slug: optional          # defaults to the flattened path (2024/my-post → 2024-my-post)
+badge: optional         # list badge; primary topic works well here
+tags: [aws, terraform]  # free-form
+publishedAt: optional   # precise publish time, e.g. 2026-01-01T12:00:00Z
+updatedAt: 2026-01-02    # optional; must be ≥ date; shows an "Updated on" label when set
+description: optional    # SEO/OG meta description only — does not affect list excerpts
 ```
 
-`essay.date` should use the `YYYY-MM-DD` format for archive grouping, ordering, and page date display.
+- List excerpts are generated from content; use `<!-- more -->` to set the split point.
+- Legacy ISO 8601 datetimes are accepted and normalized to `YYYY-MM-DD` for display.
 
-Legacy ISO 8601 datetime values are still accepted. When written as a string, for example `date: "2026-01-01T12:00:00+08:00"`, the leading date is normalized to `2026-01-01`.
-
-If you need to keep a precise publish time, you can add:
-
-```yaml
-publishedAt: 2026-01-01T12:00:00+08:00
-```
-
-`publishedAt` does not need to be added to existing content in bulk. It only keeps a more precise publish time; archive ordering and RSS publish time continue to read `date` / `publishedAt` as before.
-
-If the article has a revision date, add:
+### Bits frontmatter
 
 ```yaml
-updatedAt: 2026-01-02
-```
-
-`updatedAt` is an optional update date. Prefer `YYYY-MM-DD`. When set, the home index, essay list, and article detail page replace the original visible date with an "Updated on: YYYY-MM-DD" label; when omitted, pages keep the existing date display.
-
-Unquoted YAML datetimes are also accepted. In rare UTC-boundary cases, the parser may have already lost the original timezone text; in that case the parsed UTC date is used.
-
-Bits:
-```yaml
-date: 2026-01-01T12:00:00+08:00 # Example; generator outputs local timezone
-tags:                           # Optional tags (defaults to empty array, optional)
-  - loc:Shenzhen                # Location tag format: loc:<place>; only the first one is displayed
+date: 2026-01-01T12:00:00Z   # generator outputs local timezone
+tags:
+  - loc:Accra                # location tag (loc:<place>); only the first is shown
   - reading
-images:                         # Optional: multi-image list (dimensions auto-read to reduce CLS)
-  - src: bits/demo-01.webp      # Supports relative path bits/... or absolute URL https://...
-    width: 800                  # Optional; recommended, generator / image picker can fill it automatically
-    height: 800                 # Optional; recommended, generator / image picker can fill it automatically
-# draft: true   # Optional draft; visible in `dev`, hidden by default in `build/preview` and production
+images:
+  - src: bits/demo-01.webp   # bits/... path or https:// URL
+    width: 800               # optional; helps reduce layout shift
+    height: 800
+# author:                    # optional per-bit override of the default author
+#   name: Edem Dumenu
+#   avatar: author/avatar.webp
 ```
 
-`/bits/` does not currently generate detail routes from `slug`, nor does it render it as visible UI text; unless you are extending the theme, you usually do not need to set it.
+The default bits author/avatar come from Theme Console (`page.bits.defaultAuthor`), falling back to `site.author` / `site.authorAvatar` in `site.config.mjs`.
 
-Author info (on `/bits/` only):
+### Writing conventions
 
-- Default author and avatar are read from Theme Console via `page.bits.defaultAuthor`; if `src/data/settings/page.json` does not exist yet, they fall back to `site.author` / `site.authorAvatar` in `site.config.mjs`.
-- `authorAvatar` should be a relative image path only (no `public/`, no leading `/`), for example: `author/avatar.webp`; it should point to an existing file under `public/**`.
-- Per-bit overrides are supported via `author` in frontmatter:
-
-```yaml
-author:
-  name: Alice
-  avatar: author/alice.webp
-```
-- Per-bit `author.avatar` follows the same rule as the default avatar: use a relative image path and preferably point it to an existing file under `public/**`.
-
-- If the avatar is missing or fails to load, it automatically falls back to an initial-based avatar.
-- `bits.images[*].width / height` can be omitted and will not block builds; keeping them helps reduce image layout shift.
+- **Callout** — `:::note[Title] … :::` (`note` / `tip` / `info` / `warning`); `data-icon="none"` hides the icon.
+- **Figure** — `figure.figure > (img|picture) + figcaption.figure-caption?`; size/align modifiers `figure--sm/md/lg/full`, `figure--left/center/right`.
+- **Gallery** — `ul.gallery > li > figure > …`; optional `cols-2` / `cols-3`.
+- **Math** — double-dollar only: inline `$$x$$`, block `$$ … $$`.
+- **Quote / pullquote** — standard `blockquote` (optional `cite`); `blockquote.pullquote` for emphasis.
+- **Code blocks** — copy toolbar and line numbers are added at build time.
 
 
-### Excerpt and Description (`description`)
+## Fonts
 
-- List excerpt is generated from content by default (sanitized and truncated).
-- Use `<!-- more -->` to define the excerpt split point.
-- `description` is used for SEO/OG (meta description) only and does not affect list excerpts.
+Self-hosted, pre-subsetted WOFF2 (latin) from [`@fontsource`](https://fontsource.org/), licensed under the SIL Open Font License 1.1 (see `public/fonts/LICENSE-fonts.txt`):
 
+- **Source Serif 4** (400 / 400 italic / 600) — reading serif
+- **Inter** (400 / 500 / 600) — UI / chrome sans-serif
 
-### Writing Conventions (Content Blocks)
-
-- Callout: recommended directive syntax `:::note[title] ... :::` (`note` / `tip` / `info` / `warning`); in HTML form use `.callout-title`, and use `data-icon="none"` to hide the icon.
-- Figure: `figure.figure > (img|picture) + figcaption.figure-caption?`; optional `figure--sm/md/lg/full` and `figure--left/center/right`.
-- Gallery: `ul.gallery > li > figure > (img|picture) + figcaption?`; optional `cols-2` / `cols-3`.
-- Math: double-dollar syntax is supported, with inline `$$x$$` and block `$$ ... $$`; single-dollar `$x$` is not parsed as math.
-- Quote: standard `blockquote`, optional `cite` for source.
-- Pullquote: `blockquote.pullquote`.
-- Code Block: toolbar / copy button / line numbers are enhanced at build time (no extra author-side syntax needed).
-
-Callout example:
-
-```md
-:::note[Note]
-Body text goes here...
-:::
-```
-
-HTML example:
-
-```html
-<div class="callout note">
-  <p class="callout-title" data-icon="none">Note</p>
-  <p>Body text goes here...</p>
-</div>
-```
-
-
-## Fonts and Licensing
-
-This theme uses two typeface families (self-hosted + subsetted):
-- Noto Serif SC (400 / 600)
-- LXGW WenKai Lite (Regular)
-
-The repository includes subsetted WOFF2 files (`latin` / `cjk-common` / `cjk-ext`, loaded on demand via `unicode-range`), so you can use the project immediately after cloning.
-Subset charset is generated from repository text plus `tools/charset-base.txt` (3,500 common characters) to reduce missing-glyph cases.
-
-To regenerate font subsets:
-1. Install Python 3, then run `python -m pip install fonttools brotli zopfli`
-2. Make sure `pyftsubset --help` works; if it does not, add the Python Scripts directory to `PATH`
-3. Put the source fonts in `tools/fonts-src/`
-4. Run `npm run font:build`
-5. If glyphs are missing, add the characters to `tools/charset-base.txt` and rerun `npm run font:build`
-6. `tools/charset-common.txt` is regenerated by `npm run font:charset`; do not edit it unless you only want to rerun `npm run font:subset`
-
-<details>
-  <summary>Font file list (subsets + source files)</summary>
-
-Subset files (tracked in repository):
-- `public/fonts/lxgw-wenkai-lite-latin.woff2`
-- `public/fonts/lxgw-wenkai-lite-cjk-common.woff2`
-- `public/fonts/lxgw-wenkai-lite-cjk-ext.woff2`
-- `public/fonts/noto-serif-sc-400-latin.woff2`
-- `public/fonts/noto-serif-sc-400-cjk-common.woff2`
-- `public/fonts/noto-serif-sc-400-cjk-ext.woff2`
-- `public/fonts/noto-serif-sc-600-latin.woff2`
-- `public/fonts/noto-serif-sc-600-cjk-common.woff2`
-- `public/fonts/noto-serif-sc-600-cjk-ext.woff2`
-
-Source files (not tracked in repository):
-- `tools/fonts-src/LXGWWenKaiLite-Regular.woff2`
-- `tools/fonts-src/NotoSerifSC-Regular.ttf`
-- `tools/fonts-src/NotoSerifSC-SemiBold.ttf`
-</details>
-
-Font license: SIL Open Font License 1.1 (see `public/fonts/OFL-LXGW-WenKai-Lite.txt` and `public/fonts/OFL-NotoSerifSC.txt`).
+No font build step is required — the files ship in `public/fonts/`. The `npm run font:*` scripts are retired no-ops kept for compatibility. To update a face, re-download the woff2 from the jsDelivr `@fontsource` CDN and replace the file (details in `scripts/font-subset.mjs`).
 
 
 ## RSS
 
-- `/rss.xml` (default feed; uses the same archive items as `/archive/rss.xml`)
-- `/archive/rss.xml` (archive feed)
-- `/essay/rss.xml`
-
-Setting `SITE_URL` is recommended for deployment (affects absolute links in RSS/OG/canonical).
+- `/rss.xml` — default feed (same items as the archive feed)
+- `/archive/rss.xml` — archive feed
+- `/essay/rss.xml` — essay feed
 
 
-## Contributing
+## Deployment
 
-Issues are welcome for bug reports and ideas.
-Pull requests are welcome; using a `feature/*` branch is recommended.
-
-### Sync Upstream in a Fork
+Any static host works — the production build is plain `dist/`. Target host: **AWS S3 + CloudFront** (served over HTTPS via ACM).
 
 ```bash
-git remote add upstream https://github.com/cxro/astro-whono.git
-git fetch upstream --tags
-git checkout main
-git merge upstream/main
-git push origin main --tags
+SITE_URL=https://edemdumenu.com npm run build
 ```
+
+Always set `SITE_URL` (no trailing slash) for production. Astro uses it for canonical / Open Graph `og:url` / RSS links, and it gates sitemap generation and the `robots.txt` `Sitemap:` line — when unset, those are skipped and links fall back to placeholder values.
+
+`ASTRO_WHONO_BASE_PATH` sets a deployment sub-path if needed. Post-deploy, sanity-check that home/list/detail pages and the RSS endpoints resolve, and that canonical/`og:url` point to the real domain.
 
 
 ## Acknowledgements
 
-- Thanks to [elizen/elizen-blog](https://github.com/elizen/elizen-blog), the starting point of this theme design, which is inspired by the Hugo theme [yihui/hugo-ivy](https://github.com/yihui/hugo-ivy).
+- Built on the [astro-whono](https://github.com/cxro/astro-whono) theme by [cxro](https://github.com/cxro), inspired by [elizen/elizen-blog](https://github.com/elizen/elizen-blog) and the Hugo theme [yihui/hugo-ivy](https://github.com/yihui/hugo-ivy).
+- Fonts: Source Serif 4 (Adobe) and Inter (The Inter Project Authors), SIL OFL 1.1.
 
 
 ## License
 
-License: MIT
+MIT — see [LICENSE](LICENSE).
