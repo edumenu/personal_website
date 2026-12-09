@@ -1,9 +1,15 @@
 ---
 import BaseLayout from './BaseLayout.astro';
-import UiIcon from '../components/UiIcon.astro';
+import ArticleHero from '../components/ArticleHero.astro';
+import ArticleKeepReading from '../components/ArticleKeepReading.astro';
 import Lightbox from '../components/Lightbox.astro';
+import Tile from '../components/Tile.astro';
 import '../styles/article.css';
+import '../styles/article-page.css';
 import { getEssayDerivedText, type EssayEntry } from '../lib/content';
+import type { RelatedEssay } from '../lib/related-essays';
+import { getThemeSettings } from '../lib/theme-settings';
+import { hasSiteUrl } from '../../site.config.mjs';
 import { containsMarkdownMath } from '../lib/markdown-math';
 import {
   MARKDOWN_MATH_STYLESHEET_DATA_ATTR,
@@ -11,7 +17,7 @@ import {
   MARKDOWN_MATH_STYLESHEET_ID
 } from '../lib/markdown-math-styles';
 import type { ArticleMetaSettings, SidebarNavId } from '../lib/theme-settings';
-import { formatISODateUtc } from '../utils/format';
+import { createWithBase, estimateReadingMinutes, formatShortDateUtc } from '../utils/format';
 import { truncateText } from '../utils/excerpt';
 
 type ArticleNeighborLink = {
@@ -19,18 +25,28 @@ type ArticleNeighborLink = {
   title: string;
 };
 
+type ArticleHeading = {
+  depth: number;
+  slug: string;
+  text: string;
+};
+
 const {
   entry,
   prev,
   next,
   articleMetaSettings,
-  visibleTags = []
+  visibleTags = [],
+  related = [],
+  headings = []
 } = Astro.props as {
   entry: EssayEntry;
   prev: ArticleNeighborLink | null;
   next: ArticleNeighborLink | null;
   articleMetaSettings: ArticleMetaSettings;
   visibleTags?: string[];
+  related?: (RelatedEssay & { href: string })[];
+  headings?: ArticleHeading[];
 };
 
 const entryTags: string[] = entry?.data?.tags ?? [];
@@ -46,21 +62,21 @@ const katexStylesheetAttrs = { [MARKDOWN_MATH_STYLESHEET_DATA_ATTR]: 'true' };
 const updatedAt = entry.data.updatedAt ?? null;
 const displayDate = updatedAt ?? entry.data.date;
 const displayDateLabel = updatedAt ? 'Updated:' : (articleMetaSettings.dateLabel ?? '');
-const articleReadingStats = articleMetaSettings.showWordCount || articleMetaSettings.showReadingTime
-  ? (() => {
-      const wordCount = derivedText.plainText.replace(/\s+/g, '').length;
-      return {
-        wordCount,
-        readingMinutes: Math.max(1, Math.ceil(wordCount / 320))
-      };
-    })()
-  : { wordCount: 0, readingMinutes: 0 };
-const numberFormatter = new Intl.NumberFormat('en-US');
-const shouldShowMetaLine = articleMetaSettings.showDate
-  || (articleMetaSettings.showTags && visibleTags.length > 0)
-  || articleMetaSettings.showWordCount
-  || articleMetaSettings.showReadingTime;
-
+const readingMinutes = articleMetaSettings.showReadingTime
+  ? estimateReadingMinutes(derivedText.plainText)
+  : null;
+const { settings } = getThemeSettings();
+const authorName = settings.shell.brandTitle ?? settings.site.title;
+// Absolute share URL only when SITE_URL is configured; otherwise the hero falls
+// back to filling the share links in from the live URL at runtime.
+const shareUrl = (hasSiteUrl && Astro.site)
+  ? new URL(Astro.url.pathname, Astro.site).toString()
+  : null;
+const archiveHref = entry?.data?.archive === false ? '/essay/' : '/blog/';
+const withBase = createWithBase(import.meta.env.BASE_URL ?? '/');
+// Table of contents: h2 and h3 only, and only when there is something to navigate.
+const tocHeadings = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+const showToc = tocHeadings.length >= 2;
 ---
 
 <BaseLayout
@@ -68,7 +84,7 @@ const shouldShowMetaLine = articleMetaSettings.showDate
   description={description}
   image={ogImage}
   ogType="article"
-  bodyClass="article-page immersive-page"
+  bodyClass="article-page"
   activeNavId={activeNavId}
 >
   <Fragment slot="head">
@@ -86,74 +102,60 @@ const shouldShowMetaLine = articleMetaSettings.showDate
       />
     ) : null}
   </Fragment>
-  <div class="article-header reader-exit-anchor">
-    <h1 class="page-title">{entry.data.title}</h1>
-    <button
-      id="reader-exit"
-      class="icon-button reader-exit"
-      type="button"
-      aria-label="Exit reading mode"
-      title="Exit reading mode"
-      aria-hidden="true"
-      tabindex="-1"
-    >
-      <UiIcon name="reader-exit" class="icon" />
-    </button>
-    {shouldShowMetaLine ? (
-      <div class="meta-line meta-line--items">
-        {articleMetaSettings.showDate ? (
-          <span class="meta-line__item">
-            <time datetime={displayDate.toISOString()}>{`${displayDateLabel}${formatISODateUtc(displayDate)}`}</time>
-          </span>
-        ) : null}
-        {articleMetaSettings.showTags && visibleTags.length ? (
-          <span class="meta-line__item meta-line__item--tags">
-            {visibleTags.map((tag) => (
-              <span class="tag">#{tag}</span>
-            ))}
-          </span>
-        ) : null}
-        {articleMetaSettings.showWordCount ? (
-          <span class="meta-line__item meta-line__item--desktop-meta">
-            {numberFormatter.format(articleReadingStats.wordCount)} words
-          </span>
-        ) : null}
-        {articleMetaSettings.showReadingTime ? (
-          <span class="meta-line__item meta-line__item--desktop-meta">
-            ~{numberFormatter.format(articleReadingStats.readingMinutes)} min read
-          </span>
-        ) : null}
-      </div>
-    ) : null}
-  </div>
+  <article class="bento bento--stagger article-grid">
+    <ArticleHero
+      title={entry.data.title}
+      tags={articleMetaSettings.showTags ? visibleTags : []}
+      authorName={authorName}
+      dateISO={displayDate.toISOString()}
+      dateLabel={articleMetaSettings.showDate ? displayDateLabel : ''}
+      dateText={articleMetaSettings.showDate ? formatShortDateUtc(displayDate) : ''}
+      readingMinutes={readingMinutes}
+      shareUrl={shareUrl}
+      backHref={withBase(archiveHref)}
+      backLabel={entry?.data?.archive === false ? 'All essays' : 'All guides'}
+    />
 
-  <div class="prose">
-    <slot />
-  </div>
-  {(prev || next) ? (
-    <nav class="prev-next" aria-label="Previous / Next">
-      <div class="prev-next__item">
-        {prev ? (
-          <a class="prev-next__link prev-next__link--prev" href={prev.href} rel="prev">
-            <span class="prev-next__label">Previous</span>
-            <span class="prev-next__title">{prev.title}</span>
-          </a>
-        ) : (
-          <span class="prev-next__placeholder" aria-hidden="true"></span>
-        )}
+    <aside class="article-side c4">
+      <div class="article-side__inner">
+        {showToc ? (
+          <Tile as="nav" tone="flat" class="toc" index={1} aria-labelledby="toc-title">
+            <span class="tile__label" id="toc-title">On this page</span>
+            <ol class="toc__list">
+              {tocHeadings.map((heading) => (
+                <li class:list={['toc__item', heading.depth === 3 && 'toc__item--sub']}>
+                  <a class="toc__link" href={`#${heading.slug}`}>{heading.text}</a>
+                </li>
+              ))}
+            </ol>
+          </Tile>
+        ) : null}
+        <ArticleKeepReading items={related} archiveHref={archiveHref} index={showToc ? 2 : 1} />
+        {(prev || next) ? (
+          <Tile as="nav" tone="flat" class="prev-next" index={showToc ? 3 : 2} aria-label="Previous / Next">
+            {prev ? (
+              <a class="prev-next__link" href={prev.href} rel="prev">
+                <span class="tile__label">Previous</span>
+                <span class="prev-next__title">{prev.title}</span>
+              </a>
+            ) : null}
+            {next ? (
+              <a class="prev-next__link" href={next.href} rel="next">
+                <span class="tile__label">Next</span>
+                <span class="prev-next__title">{next.title}</span>
+              </a>
+            ) : null}
+          </Tile>
+        ) : null}
       </div>
-      <div class="prev-next__item">
-        {next ? (
-          <a class="prev-next__link prev-next__link--next" href={next.href} rel="next">
-            <span class="prev-next__label">Next</span>
-            <span class="prev-next__title">{next.title}</span>
-          </a>
-        ) : (
-          <span class="prev-next__placeholder" aria-hidden="true"></span>
-        )}
+    </aside>
+
+    <div class="article-body c8" style={`--i:${showToc ? 4 : 3}`}>
+      <div class="prose">
+        <slot />
       </div>
-    </nav>
-  ) : null}
+    </div>
+  </article>
 
   <Lightbox
     id="lightbox"
@@ -165,6 +167,7 @@ const shouldShowMetaLine = articleMetaSettings.showDate
 
   <script>
     import { initArticleLightbox, initCodeCopyButtons } from '../scripts/lightbox';
+    import '../scripts/article-share.ts';
 
     initCodeCopyButtons();
     initArticleLightbox({

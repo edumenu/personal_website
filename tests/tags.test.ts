@@ -59,8 +59,8 @@ describe('tags', () => {
       count: 1
     });
     expect(filterEntriesByTag(entries, 'astro-build')).toEqual([entries[0]]);
-    expect(getTagPath('archive', 'Astro Build')).toBe('/archive/tag/astro-build/');
-    expect(getTagPath('archive', 'Astro Build', 3)).toBe('/archive/tag/astro-build/page/3/');
-    expect(getTagPath('archive', '???')).toBe('/archive/');
+    expect(getTagPath('archive', 'Astro Build')).toBe('/blog/tag/astro-build/');
+    expect(getTagPath('archive', 'Astro Build', 3)).toBe('/blog/tag/astro-build/page/3/');
+    expect(getTagPath('archive', '???')).toBe('/blog/');
   });
 });

@@ -6,7 +6,7 @@ import { createPublicMarkdownConfig } from './src/plugins/markdown-pipeline.mjs'
 import { site, hasSiteUrl } from './site.config.mjs';
 
 const isProductionBuild = process.env.NODE_ENV === 'production';
-const SITEMAP_ROUTE_ROOTS = new Set(['about', 'admin', 'archive', 'bits', 'checks', 'essay', 'memo']);
+const SITEMAP_ROUTE_ROOTS = new Set(['about', 'admin', 'archive', 'bits', 'blog', 'checks', 'essay', 'memo']);
 const rawDeploymentBase = process.env.ASTRO_WHONO_BASE_PATH ?? '/';
 
 const normalizeDeploymentBase = (value) => {
@@ -37,7 +37,10 @@ const normalizeSitemapPathname = (page) => {
 };
 
 const isExcludedSitemapPathname = (pathname) =>
-  pathname === '/admin'
+  // /archive/** are redirect stubs to /blog/**.
+  pathname === '/archive'
+  || pathname.startsWith('/archive/')
+  || pathname === '/admin'
   || pathname.startsWith('/admin/')
   || pathname === '/checks'
   || pathname.startsWith('/checks/')

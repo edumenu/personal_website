@@ -262,7 +262,7 @@ const createEssaySlugIssues = (sources: readonly AdminContentSourceRecord[]): Ad
         createIssue(
           'essay-slug',
           'essay public slug conflicts with a reserved route',
-          `The public slug "${publicSlug}" conflicts with a reserved route under /archive or /essay.`,
+          `The public slug "${publicSlug}" conflicts with a reserved route under /blog or /essay.`,
           {
             relativePath: source.relativePath,
             fieldPath: 'slug',

@@ -57,7 +57,7 @@ const createItem = (overrides: Partial<AdminContentIndexItem> = {}): AdminConten
     title: 'Admin Console Guide',
     slug: 'admin-console-guide',
     relativePath: `src/content/${collection}/admin-console-guide.md`,
-    publicHref: '/archive/admin-console-guide/',
+    publicHref: '/blog/admin-console-guide/',
     isDraft: false,
     archive: true,
     date: new Date('2026-04-01T00:00:00.000Z'),
@@ -500,7 +500,7 @@ describe('admin-console/content', () => {
           id: 'admin-console-guide copy',
           publicEntryId: 'admin-console-guide-copy',
           relativePath: 'src/content/essay/admin-console-guide copy.md',
-          publicHref: '/archive/admin-console-guide-copy/'
+          publicHref: '/blog/admin-console-guide-copy/'
         })
       ]
     });
@@ -513,7 +513,7 @@ describe('admin-console/content', () => {
     expect(item?.id).toBe('admin-console-guide copy');
     expect(item?.publicEntryId).toBe('admin-console-guide-copy');
     expect(item?.relativePath).toBe('src/content/essay/admin-console-guide copy.md');
-    expect(item?.publicHref).toBe('/archive/admin-console-guide-copy/');
+    expect(item?.publicHref).toBe('/blog/admin-console-guide-copy/');
   });
 
   it('paginates collection scope data in the page data layer', async () => {

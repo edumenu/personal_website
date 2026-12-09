@@ -1,130 +1,49 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Tile from '../../components/Tile.astro';
+import ProjectFeature from '../../components/ProjectFeature.astro';
+import ProjectTile from '../../components/ProjectTile.astro';
 import { projects } from '../../data/projects';
+import { getVisibleEssayRouteEntries } from '../../lib/content';
+import { createWithBase } from '../../utils/format';
 
 const pageTitle = 'Projects';
-const pageSubtitle = 'Things I’ve built, with repository and live links.';
+const pageSubtitle = 'Things I’ve built, each with its code and a write-up.';
+
+// Fail the build rather than ship a card whose "Read the guide" link 404s
+// (a typo'd slug, or a guide still marked draft in production).
+const withBase = createWithBase(import.meta.env.BASE_URL ?? '/');
+const guideSlugs = new Set((await getVisibleEssayRouteEntries()).map(({ slug }) => slug));
+const writeupHref = (slug: string | null) => {
+  if (!slug) return null;
+  if (!guideSlugs.has(slug)) {
+    throw new Error(`Project writeup "${slug}" does not match a published blog guide.`);
+  }
+  return withBase(`/blog/${slug}/`);
+};
+
+// The first project leads as a case study; the rest form a two-column gallery.
+const [featured, ...gallery] = projects;
 ---
 
 <BaseLayout title={pageTitle} description={pageSubtitle}>
-  <div class="page-header page-header--projects">
-    <div class="page-heading">
-      <h1 class="page-title">{pageTitle}</h1>
-      <span class="page-subtitle">{pageSubtitle}</span>
-    </div>
-  </div>
+  <section class="bento bento--stagger">
+    <header class="page-head c12" style="--i:0">
+      <div class="page-header page-header--projects">
+        <div class="page-heading">
+          <h1 class="page-title">{pageTitle}</h1>
+          <span class="page-subtitle">{pageSubtitle}</span>
+        </div>
+      </div>
+    </header>
 
-  {projects.length > 0 ? (
-    <ul class="projects-grid">
-      {projects.map((project) => (
-        <li class="project-card">
-          <h2 class="project-card__name">{project.name}</h2>
-          <p class="project-card__desc">{project.description}</p>
-          {project.stack.length > 0 ? (
-            <ul class="project-card__stack" aria-label="Tech stack">
-              {project.stack.map((item) => (
-                <li class="project-card__chip">{item}</li>
-              ))}
-            </ul>
-          ) : null}
-          {(project.repo || project.live) ? (
-            <div class="project-card__links">
-              {project.repo ? (
-                <a class="project-card__link" href={project.repo} target="_blank" rel="noopener">
-                  Repository
-                </a>
-              ) : null}
-              {project.live ? (
-                <a class="project-card__link" href={project.live} target="_blank" rel="noopener">
-                  Live
-                </a>
-              ) : null}
-            </div>
-          ) : null}
-        </li>
-      ))}
-    </ul>
-  ) : (
-    <p class="projects-empty">No projects yet.</p>
-  )}
+    {featured ? (
+      <ProjectFeature project={featured} writeupHref={writeupHref(featured.writeup)} index={1} />
+    ) : null}
+    {featured ? (
+      gallery.map((project, i) => <ProjectTile project={project} writeupHref={writeupHref(project.writeup)} index={i + 2} />)
+    ) : (
+      <Tile index={1}><p class="projects-empty">No projects yet.</p></Tile>
+    )}
+  </section>
 </BaseLayout>
-
-<style>
-  .projects-grid {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
-    gap: 1rem;
-  }
-
-  .project-card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-    padding: var(--card-pad, 1.1rem);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    background: var(--panel, var(--bg));
-  }
-
-  .project-card__name {
-    margin: 0;
-    font-family: var(--font-readable);
-    font-size: 1.1rem;
-    line-height: 1.3;
-    color: var(--text);
-  }
-
-  .project-card__desc {
-    margin: 0;
-    font-size: 0.95rem;
-    line-height: 1.55;
-    color: var(--muted);
-  }
-
-  .project-card__stack {
-    list-style: none;
-    margin: 0.1rem 0 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-  }
-
-  .project-card__chip {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    line-height: 1;
-    padding: 0.3rem 0.5rem;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    color: var(--muted);
-    background: var(--bg);
-  }
-
-  .project-card__links {
-    margin-top: auto;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.9rem;
-    padding-top: 0.3rem;
-  }
-
-  .project-card__link {
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--accent);
-    text-decoration: none;
-  }
-
-  .project-card__link:hover,
-  .project-card__link:focus-visible {
-    text-decoration: underline;
-  }
-
-  .projects-empty {
-    color: var(--muted);
-  }
-</style>

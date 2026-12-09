@@ -20,7 +20,7 @@ export async function GET(context) {
       title: entry.data.title,
       pubDate: entry.data.date,
       description: entry.data.description,
-      link: withBase(`/archive/${getEssaySlug(entry)}/`)
+      link: withBase(`/blog/${getEssaySlug(entry)}/`)
     }))
   });
 }

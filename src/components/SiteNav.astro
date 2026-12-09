@@ -1,0 +1,97 @@
+---
+import UiIcon from './UiIcon.astro';
+import { createWithBase } from '../utils/format';
+import { getSidebarHref, getThemeSettings, type SidebarNavId } from '../lib/theme-settings';
+
+const {
+  brandTitle,
+  activeNavId,
+  showThemeToggle = true
+} = Astro.props as {
+  brandTitle: string;
+  activeNavId?: SidebarNavId;
+  showThemeToggle?: boolean;
+};
+
+const pathname = Astro.url.pathname;
+const base = import.meta.env.BASE_URL ?? '/';
+const withBase = createWithBase(base);
+const homeHref = withBase('/');
+const { settings } = getThemeSettings();
+
+type NavItem = { id: string; label: string; href: string; isActive: boolean };
+
+const isPathActive = (href: string) =>
+  pathname === href || (href !== homeHref && pathname.startsWith(href));
+
+const configuredNav: NavItem[] = settings.shell.nav
+  .filter((item) => item.visible)
+  .sort((a, b) => a.order - b.order)
+  .map((item) => {
+    const href = withBase(getSidebarHref(item.id));
+    return {
+      id: item.id,
+      label: item.label,
+      href,
+      isActive: activeNavId ? item.id === activeNavId : isPathActive(href)
+    };
+  });
+
+// Projects is a code-injected static item (no SidebarNavId); it sits before About
+// so the bar reads Home · Blog · Projects · About.
+const projectsHref = withBase('/projects/');
+const projectsItem: NavItem = {
+  id: 'projects-page',
+  label: 'Projects',
+  href: projectsHref,
+  isActive: activeNavId ? false : pathname.startsWith(projectsHref)
+};
+const aboutIndex = configuredNav.findIndex((item) => item.id === 'about');
+if (aboutIndex === -1) configuredNav.push(projectsItem);
+else configuredNav.splice(aboutIndex, 0, projectsItem);
+
+const nav: NavItem[] = [
+  { id: 'home', label: 'Home', href: homeHref, isActive: !activeNavId && pathname === homeHref },
+  ...configuredNav
+];
+
+// Two-letter mark from the brand name (e.g. "Edem Dumenu" → "ED").
+const initials = brandTitle
+  .split(/\s+/)
+  .filter(Boolean)
+  .slice(0, 2)
+  .map((word) => word[0]?.toUpperCase() ?? '')
+  .join('');
+---
+
+<nav class="site-nav" aria-label="Primary">
+  <a class="site-nav__brand" href={homeHref} aria-label={`${brandTitle} home`}>
+    <i class="site-nav__mark" aria-hidden="true">{initials}</i>
+    <span>{brandTitle}</span>
+  </a>
+  <ul class="site-nav__links">
+    {nav.map((item) => (
+      <li>
+        <a class="site-nav__link" href={item.href} aria-current={item.isActive ? 'page' : undefined}>
+          {item.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+  <div class="site-nav__actions">
+    {showThemeToggle ? (
+      <button
+        id="theme-toggle"
+        class="icon-button theme-toggle"
+        type="button"
+        aria-label="Dark mode"
+        aria-pressed="false"
+        title="Dark mode"
+      >
+        <UiIcon name="sun-moon" class="icon icon-system" />
+        <UiIcon name="moon" class="icon icon-moon" />
+        <UiIcon name="sun" class="icon icon-sun" />
+      </button>
+    ) : null}
+  </div>
+</nav>

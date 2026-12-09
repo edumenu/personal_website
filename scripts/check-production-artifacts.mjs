@@ -97,6 +97,7 @@ export const runProductionArtifactCheck = async (options = {}) => {
     'dist/sitemap-0.xml',
     'dist/robots.txt',
     'dist/rss.xml',
+    'dist/blog/rss.xml',
     'dist/archive/rss.xml',
     'dist/essay/rss.xml',
     'dist/index.html',
@@ -290,14 +291,14 @@ export const runProductionArtifactCheck = async (options = {}) => {
     const url = new URL(href);
     const normalizedPath = url.pathname.replace(/\/+$/, '').replace(/^\/+/, '');
     expect(
-      normalizedPath.startsWith('archive/') && normalizedPath.split('/').length >= 2,
-      `Archive RSS item did not resolve to an /archive/{slug}/ detail page: ${href}`
+      normalizedPath.startsWith('blog/') && normalizedPath.split('/').length >= 2,
+      `Blog RSS item did not resolve to a /blog/{slug}/ detail page: ${href}`
     );
     return path.join('dist', normalizedPath, 'index.html');
   };
 
   const defaultRssXml = readText('dist/rss.xml');
-  const archiveRssXml = readText('dist/archive/rss.xml');
+  const archiveRssXml = readText('dist/blog/rss.xml');
   const essayRssXml = readText('dist/essay/rss.xml');
 
   const defaultRssLinks = getRssItemLinks(defaultRssXml);
@@ -310,8 +311,8 @@ export const runProductionArtifactCheck = async (options = {}) => {
 
   const sampleArchiveLink = archiveRssLinks[0];
   expect(
-    sampleArchiveLink.startsWith(`${siteUrl}/archive/`),
-    `Archive RSS item link is not absolute or not under /archive/: ${sampleArchiveLink}`
+    sampleArchiveLink.startsWith(`${siteUrl}/blog/`),
+    `Blog RSS item link is not absolute or not under /blog/: ${sampleArchiveLink}`
   );
   expect(
     defaultRssLinks.includes(sampleArchiveLink),

@@ -1,14 +1,24 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import TagFilterHeader from './TagFilterHeader.astro';
-import { createWithBase, getEssaySlug, type EssayEntry } from '../lib/content';
+import ShelfRail from './ShelfRail.astro';
+import GuideCard from './GuideCard.astro';
+import {
+  createWithBase,
+  getArchiveEssays,
+  getEssayDerivedText,
+  getEssaySlug,
+  type EssayEntry
+} from '../lib/content';
 import { getTagPath, type TagSummary } from '../lib/tags';
+import { PILLAR_LABELS, PILLAR_ORDER, deriveGuidePillar, type Pillar } from '../lib/pillars';
+import { compareTopicOrder } from '../lib/topics';
 import { getThemeSettings } from '../lib/theme-settings';
-import { formatISODateUtc, formatMonthDayUtc, groupByUtcYear, joinPageSubtitleText } from '../utils/format';
+import { estimateReadingMinutes, joinPageSubtitleText } from '../utils/format';
 
 const {
   currentPage,
   currentPath,
+  currentPillar = null,
   currentTag = null,
   items,
   nextPath = null,
@@ -19,6 +29,7 @@ const {
 } = Astro.props as {
   currentPage: number;
   currentPath: string;
+  currentPillar?: Pillar | null;
   currentTag?: TagSummary | null;
   items: EssayEntry[];
   nextPath?: string | null;
@@ -32,101 +43,149 @@ const base = import.meta.env.BASE_URL ?? '/';
 const withBase = createWithBase(base);
 const {
   settings: {
-    page
+    page,
+    ui: { articleMeta }
   }
 } = getThemeSettings();
 
 const pageTitleText = page.archive.title || 'Archive';
-const pageTitleParts = [pageTitleText, currentTag ? `#${currentTag.label}` : null, currentPage > 1 ? `Page ${currentPage}` : null]
-  .filter(Boolean);
+const currentPillarLabel = currentPillar ? PILLAR_LABELS[currentPillar] : null;
+const pageTitleParts = [
+  pageTitleText,
+  currentPillarLabel,
+  currentTag ? `#${currentTag.label}` : null,
+  currentPage > 1 ? `Page ${currentPage}` : null
+].filter(Boolean);
 const pageTitle = pageTitleParts.join(' · ');
-const subtitleText = joinPageSubtitleText(
-  page.archive.subtitle,
-  `${resultCount} entries`,
-  totalPages > 1 ? `Page ${currentPage} of ${totalPages}` : null
-);
+const subtitleText = currentTag
+  ? `Guides filed under ${currentTag.label}.`
+  : currentPillarLabel
+    ? `Every guide in the ${currentPillarLabel} pillar.`
+    : page.archive.subtitle;
+const countText = `${resultCount} ${resultCount === 1 ? 'guide' : 'guides'}`;
+const pageText = totalPages > 1 ? `page ${currentPage} of ${totalPages}` : null;
 const pageDescription = joinPageSubtitleText(
   currentTag ? `Archive tag #${currentTag.label}` : `${pageTitleText} list`,
   page.archive.subtitle,
   `${resultCount} entries`,
-  totalPages > 1 ? `Page ${currentPage} of ${totalPages}` : null
+  pageText
 ) ?? `${pageTitleText} list`;
-const groups = groupByUtcYear(items, (entry) => entry.data.date);
-const scopeRootPath = '/archive/';
-const fallbackListId = 'archive-tag-list';
-const tagOptions = tagSummaries.map((tagSummary) => ({
-  ...tagSummary,
-  href: withBase(currentTag?.key === tagSummary.key ? currentPath : getTagPath('archive', tagSummary.key)),
-  isActive: currentTag?.key === tagSummary.key
-}));
-const currentTagState = currentTag
-  ? {
-      clearHref: withBase(scopeRootPath),
-      label: currentTag.label
-    }
-  : null;
+const scopeRootPath = '/blog/';
+// Topic rows follow the curated topic order; uncurated tags trail, keeping their
+// count-then-label order via the stable sort. The active row links back to the
+// unfiltered list so it works as a toggle.
+const orderedTagSummaries = [...tagSummaries].sort((a, b) => compareTopicOrder(a.label, b.label));
+const tagOptions = orderedTagSummaries.map((tagSummary) => {
+  const isActive = currentTag?.key === tagSummary.key;
+  return {
+    ...tagSummary,
+    href: withBase(isActive ? scopeRootPath : getTagPath('archive', tagSummary.key)),
+    isActive
+  };
+});
+// Tag and pillar views both get the crumb + filter-name heading.
+const currentScope = currentTag
+  ? { clearHref: withBase(scopeRootPath), label: currentTag.label }
+  : currentPillarLabel
+    ? { clearHref: withBase(scopeRootPath), label: currentPillarLabel }
+    : null;
+
+// Pillar switch (All | Cloud | AI) with counts over the whole archive, so an
+// empty pillar can stay hidden on every list page.
+const allArchiveEssays = await getArchiveEssays();
+const pillarCounts = new Map<Pillar, number>(PILLAR_ORDER.map((pillar) => [pillar, 0]));
+for (const entry of allArchiveEssays) {
+  const pillar = deriveGuidePillar(entry.data.badge);
+  if (pillar) pillarCounts.set(pillar, (pillarCounts.get(pillar) ?? 0) + 1);
+}
+const pillarOptions = [
+  {
+    pillar: 'all',
+    label: 'All',
+    count: allArchiveEssays.length,
+    href: withBase(scopeRootPath),
+    isActive: currentPillar === null
+  },
+  ...PILLAR_ORDER.map((pillar) => ({
+    pillar,
+    label: PILLAR_LABELS[pillar],
+    count: pillarCounts.get(pillar) ?? 0,
+    href: withBase(`/blog/pillar/${pillar}/`),
+    isActive: currentPillar === pillar
+  }))
+];
+
+// The newest guide leads the unfiltered first page; filtered views and later
+// pages are rows only, so "Newest guide" is always literally true.
+const leadIndex = currentPage === 1 && !currentTag && !currentPillar ? 0 : -1;
+const cardProps = (entry: EssayEntry) => {
+  const derived = getEssayDerivedText(entry);
+  return {
+    href: withBase(`/blog/${getEssaySlug(entry)}/`),
+    slug: getEssaySlug(entry),
+    title: entry.data.title,
+    excerpt: entry.data.description?.trim() || derived.excerpt,
+    date: entry.data.date,
+    updatedAt: entry.data.updatedAt,
+    badge: entry.data.badge,
+    readingMinutes: articleMeta.showReadingTime ? estimateReadingMinutes(derived.plainText) : null,
+    showDate: articleMeta.showDate
+  };
+};
+void currentPath;
 ---
 
 <BaseLayout title={pageTitle} description={pageDescription}>
   <div
     class="entry-filters"
     data-entry-filters
-    data-index-url="/archive/index.json"
-    data-section-selector="[data-entry-section]"
+    data-index-url="/blog/index.json"
     data-tag-scope="archive"
     data-active-tag-key={currentTag?.key ?? undefined}
     data-active-tag-label={currentTag?.label ?? undefined}
+    data-active-pillar-key={currentPillar ?? undefined}
   >
-    <TagFilterHeader
-      pageTitleText={pageTitleText}
-      subtitleText={subtitleText}
-      rssHref={withBase('/archive/rss.xml')}
-      pickerHref={`#${fallbackListId}`}
-      fallbackListId={fallbackListId}
-      dialogTitleId="archive-tag-dialog-title"
-      currentTag={currentTagState}
-      tagOptions={tagOptions}
-      searchAriaLabel={`Search ${pageTitleText}`}
-    />
-  </div>
+    <section class="bento bento--stagger shelf">
+      <aside class="shelf-rail">
+        <ShelfRail
+          pageTitleText={pageTitleText}
+          subtitleText={subtitleText}
+          countText={countText}
+          pageText={pageText}
+          rssHref={withBase('/blog/rss.xml')}
+          currentScope={currentScope}
+          tagOptions={tagOptions}
+          pillarOptions={pillarOptions}
+          searchAriaLabel={`Search ${pageTitleText}`}
+        />
+      </aside>
 
-  {groups.map((group) => (
-    <section data-entry-section>
-      <h2 class="archive-year">{group.year}</h2>
-      <div class="archive-list">
-        {group.list.map((entry) => {
-          const slug = getEssaySlug(entry);
-          const href = withBase(`/archive/${slug}/`);
-          const tag = currentTag?.label ?? entry.data.tags?.[0];
-          return (
-            <div class="archive-row" data-entry-item data-slug={slug}>
-              <div class="archive-title">
-                <a href={href}>{entry.data.title}</a>
-              </div>
-              <div class="archive-meta">
-                <div class="archive-date">
-                  <span class="archive-date-md">{formatMonthDayUtc(entry.data.date)}</span>
-                  <span class="archive-date-full">{formatISODateUtc(entry.data.date)}</span>
-                </div>
-                {tag ? <div class="archive-tag">#{tag}</div> : null}
-              </div>
+      <div class="shelf-stream">
+        {items.length ? (
+          <ol class="guide-stream" style="--i:2">
+            {items.map((entry, i) => (
+              <GuideCard {...cardProps(entry)} variant={i === leadIndex ? 'lead' : 'row'} />
+            ))}
+          </ol>
+        ) : (
+          <div class="guide-stream guide-stream--empty">
+            <p class="list-empty">No guides here yet. <a href={withBase(scopeRootPath)}>See every guide</a>.</p>
+          </div>
+        )}
+
+        {totalPages > 1 ? (
+          <nav class="pagination" aria-label={`${pageTitleText} pagination`}>
+            <div class="pagination__inner">
+              {prevPath ? <a class="pagination__link" rel="prev" href={withBase(prevPath)}>Previous</a> : null}
+              {nextPath ? (
+                <a class="pagination__link pagination__link--next" rel="next" href={withBase(nextPath)}>Next</a>
+              ) : null}
             </div>
-          );
-        })}
-      </div>
-    </section>
-  ))}
-
-  {totalPages > 1 ? (
-    <nav class="pagination" aria-label={`${pageTitleText} pagination`}>
-      <div class="pagination__inner">
-        {prevPath ? <a class="pagination__link" rel="prev" href={withBase(prevPath)}>Previous</a> : null}
-        {nextPath ? (
-          <a class="pagination__link pagination__link--next" rel="next" href={withBase(nextPath)}>Next</a>
+          </nav>
         ) : null}
       </div>
-    </nav>
-  ) : null}
+    </section>
+  </div>
 
   <script>
     import '../scripts/entry-search.ts';

@@ -1,0 +1,81 @@
+---
+import { render } from 'astro:content';
+import { getEssaySlug, getVisibleEssayRouteEntries, type EssayEntry } from '../../lib/content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { createWithBase } from '../../utils/format';
+import { getThemeSettings, getVisibleArticleMetaTags } from '../../lib/theme-settings';
+import { selectRelatedEssays, type RelatedCandidate, type RelatedEssay } from '../../lib/related-essays';
+
+type ArticleNeighborLink = {
+  href: string;
+  title: string;
+};
+
+type RelatedLink = RelatedEssay & { href: string };
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+  // Declared inside: Astro hoists getStaticPaths out of the frontmatter scope.
+  const RELATED_LIMIT = 2;
+  const base = import.meta.env.BASE_URL ?? '/';
+  const withBase = createWithBase(base);
+  const routeEntries = await getVisibleEssayRouteEntries();
+  // One candidate list for the whole route set — Keep reading ranks against every
+  // visible essay, not just this page's neighbours.
+  const candidates: RelatedCandidate[] = routeEntries.map(({ slug, entry }) => ({
+    slug,
+    title: entry.data.title,
+    tags: entry.data.tags ?? [],
+    date: entry.data.date
+  }));
+
+  return routeEntries.map(({ slug, entry, prev, next }, index) => {
+    const current = candidates[index] as RelatedCandidate;
+    // Skip the prev/next neighbours: they're already linked right below the list.
+    const neighbourSlugs = [prev, next].flatMap((neighbour) => (neighbour ? [getEssaySlug(neighbour)] : []));
+    const related: RelatedLink[] = selectRelatedEssays(
+      current,
+      candidates,
+      RELATED_LIMIT,
+      neighbourSlugs
+    ).map((item) => ({ ...item, href: withBase(`/blog/${item.slug}/`) }));
+
+    return {
+      params: { slug },
+      props: {
+        entry,
+        related,
+        prev: prev
+          ? { href: withBase(`/blog/${getEssaySlug(prev)}/`), title: prev.data.title }
+          : null,
+        next: next
+          ? { href: withBase(`/blog/${getEssaySlug(next)}/`), title: next.data.title }
+          : null
+      }
+    };
+  });
+}
+
+const { entry, prev, next, related } = Astro.props as {
+  entry: EssayEntry;
+  prev: ArticleNeighborLink | null;
+  next: ArticleNeighborLink | null;
+  related: RelatedLink[];
+};
+const { Content, headings } = await render(entry);
+const articleMetaSettings = getThemeSettings().settings.ui.articleMeta;
+const visibleTags = getVisibleArticleMetaTags(entry.data.tags, 'detail');
+---
+
+<ArticleLayout
+  entry={entry}
+  prev={prev}
+  next={next}
+  articleMetaSettings={articleMetaSettings}
+  visibleTags={visibleTags}
+  related={related}
+  headings={headings}
+>
+  <Content />
+</ArticleLayout>

@@ -1,15 +1,19 @@
 Fonts in this directory are licensed under the SIL Open Font License 1.1 (OFL).
 
-Source Serif 4
-  Copyright 2014-2021 Adobe Systems Incorporated (http://www.adobe.com/)
-  Distributed via @fontsource/source-serif-4
+Hanken Grotesk (variable, latin subset) — site UI and headings
+  Copyright 2021 The Hanken Grotesk Project Authors (https://github.com/marcologous/hanken-grotesk)
+  Distributed via @fontsource-variable/hanken-grotesk
+  License: https://scripts.sil.org/OFL
+
+Source Serif 4 (variable, latin subset) — article and page prose
+  Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'
+  Distributed via @fontsource-variable/source-serif-4
   Source: https://github.com/adobe-fonts/source-serif
   License: https://scripts.sil.org/OFL
 
-Inter
-  Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
-  Distributed via @fontsource/inter
-  Source: https://github.com/rsms/inter
+IBM Plex Mono Regular (latin subset) — code only
+  Copyright IBM Corp. (https://github.com/IBM/plex)
+  Distributed via @fontsource/ibm-plex-mono
   License: https://scripts.sil.org/OFL
 
 A copy of the SIL Open Font License 1.1 is available at:

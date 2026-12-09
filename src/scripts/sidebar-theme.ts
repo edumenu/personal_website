@@ -70,9 +70,22 @@ const setControlLabel = (element: HTMLElement, label: string) => {
 
 let activeThemeMode: ThemeMode = readThemeMode();
 
+// The browser chrome follows the page ground. The two <meta name="theme-color">
+// tags in BaseLayout pick by OS scheme; once a theme is applied here they are
+// collapsed to the resolved --bg so a manual toggle is reflected too.
+const syncThemeColorMeta = () => {
+  const bg = getComputedStyle(root).getPropertyValue('--bg').trim();
+  if (!bg) return;
+  document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((meta) => {
+    meta.removeAttribute('media');
+    meta.content = bg;
+  });
+};
+
 const applyTheme = (theme: Theme, mode: ThemeMode = activeThemeMode) => {
   root.dataset.theme = theme;
   root.dataset.themeMode = mode;
+  syncThemeColorMeta();
   const dark = theme === 'dark';
   if (themeBtn) {
     themeBtn.setAttribute('aria-pressed', mode === 'system' ? 'mixed' : (dark ? 'true' : 'false'));

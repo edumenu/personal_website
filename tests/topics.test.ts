@@ -19,7 +19,13 @@ describe('topics', () => {
       'Storage',
       'Containers',
       'Terraform',
-      'Study Process'
+      'Study Process',
+      'LLM Apps',
+      'RAG',
+      'Agents',
+      'Prompting',
+      'Evals',
+      'Fine-Tuning'
     ]);
     expect(CANONICAL_TOPICS.map((topic) => topic.key)).toEqual([
       'iam',
@@ -28,7 +34,13 @@ describe('topics', () => {
       'storage',
       'containers',
       'terraform',
-      'study-process'
+      'study-process',
+      'llm-apps',
+      'rag',
+      'agents',
+      'prompting',
+      'evals',
+      'fine-tuning'
     ]);
   });
 

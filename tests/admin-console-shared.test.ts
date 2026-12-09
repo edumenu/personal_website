@@ -124,6 +124,9 @@ describe('admin-console/shared', () => {
     raw.site.title = `  ${raw.site.title}  `;
     raw.site.footer.startYear = String(raw.site.footer.startYear);
     raw.site.socialLinks.email = `mailto:${raw.site.socialLinks.email}`;
+    // Pin the preset order to a deterministic sequence so the injected custom link
+    // at order 4 is unique regardless of the live site's saved social settings.
+    raw.site.socialLinks.presetOrder = { github: 1, x: 2, email: 3 };
     raw.site.socialLinks.custom = [
       {
         id: 'custom-home',

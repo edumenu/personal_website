@@ -45,7 +45,7 @@ const lastUpdateDays = overview?.stats.lastUpdate
   : 'N/A';
 const wordMetric = overview ? formatAdminOverviewWordMetric(overview.stats.wordCount) : null;
 const articleCount = overview?.collections.find((summary) => summary.key === 'essay')?.count ?? 0;
-const moreTagsHref = withBase('/archive/?picker=tag');
+const moreTagsHref = withBase('/blog/#topics');
 const statItems = overview && wordMetric
   ? [
       {

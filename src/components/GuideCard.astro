@@ -1,0 +1,70 @@
+---
+/**
+ * One guide in the list stream, rendered as a plain list item (the stream is
+ * an <ol class="guide-stream">, not a run of tiles). `variant="lead"` is the
+ * enlarged opening entry (label, display title, serif standfirst, button);
+ * `variant="row"` is the compact entry with topic, date and read time in a
+ * fixed column. The title link is stretched over the whole item, so the row
+ * stays one click target.
+ */
+import { formatShortDateUtc } from '../utils/format';
+
+const {
+  href,
+  title,
+  excerpt = null,
+  date,
+  updatedAt = null,
+  badge = '',
+  slug = '',
+  readingMinutes = null,
+  showDate = true,
+  variant = 'row'
+} = Astro.props as {
+  href: string;
+  title: string;
+  excerpt?: string | null;
+  date: Date;
+  updatedAt?: Date | null;
+  badge?: string;
+  slug?: string;
+  readingMinutes?: number | null;
+  showDate?: boolean;
+  variant?: 'lead' | 'row';
+};
+
+const displayDate = updatedAt ?? date;
+const dateText = `${updatedAt ? 'Updated ' : ''}${formatShortDateUtc(displayDate)}`;
+const displayBadge = badge.trim();
+const readText = readingMinutes ? `${readingMinutes} min${variant === 'lead' ? ' read' : ''}` : null;
+---
+
+{variant === 'lead' ? (
+  <li class="guide-item guide-item--lead" data-entry-item data-slug={slug || undefined}>
+    <span class="guide-item__label">Newest guide</span>
+    <h2 class="guide-item__title guide-item__title--lead">
+      <a class="guide-item__link" href={href}>{title}</a>
+    </h2>
+    {excerpt ? <p class="guide-item__excerpt guide-item__excerpt--lead">{excerpt}</p> : null}
+    <div class="guide-item__meta guide-item__meta--lead">
+      {displayBadge ? <span class="chip chip--soft guide-topic">{displayBadge}</span> : null}
+      {showDate ? <time datetime={displayDate.toISOString()}>{dateText}</time> : null}
+      {readText ? <span>{readText}</span> : null}
+    </div>
+    <span class="btn btn--primary guide-item__cta" aria-hidden="true">Read the guide</span>
+  </li>
+) : (
+  <li class="guide-item guide-item--row" data-entry-item data-slug={slug || undefined}>
+    <div class="guide-item__meta">
+      {displayBadge ? <span class="chip chip--soft guide-topic">{displayBadge}</span> : null}
+      {showDate ? <time datetime={displayDate.toISOString()}>{dateText}</time> : null}
+      {readText ? <span>{readText}</span> : null}
+    </div>
+    <div class="guide-item__text">
+      <h2 class="guide-item__title">
+        <a class="guide-item__link" href={href}>{title}</a>
+      </h2>
+      {excerpt ? <p class="guide-item__excerpt">{excerpt}</p> : null}
+    </div>
+  </li>
+)}

@@ -1,0 +1,36 @@
+---
+/**
+ * "Keep reading" side tile: related guides plus a link back to the full list.
+ */
+import Tile from './Tile.astro';
+import type { RelatedEssay } from '../lib/related-essays';
+import { createWithBase, formatShortDateUtc } from '../utils/format';
+
+const { items = [], archiveHref, index = null } = Astro.props as {
+  items?: readonly (RelatedEssay & { href: string })[];
+  archiveHref: string;
+  index?: number | null;
+};
+
+const base = import.meta.env.BASE_URL ?? '/';
+const withBase = createWithBase(base);
+---
+
+<Tile as="section" class="keep-reading" index={index} aria-labelledby="keep-reading-title">
+  <span class="tile__label" id="keep-reading-title">Keep reading</span>
+
+  {items.length ? (
+    <ul class="keep-reading__list">
+      {items.map((item) => (
+        <li class="keep-reading__item">
+          <a class="keep-reading__link" href={item.href}>{item.title}</a>
+          <time class="keep-reading__date" datetime={item.date.toISOString()}>
+            {formatShortDateUtc(item.date)}
+          </time>
+        </li>
+      ))}
+    </ul>
+  ) : null}
+
+  <a class="keep-reading__all" href={withBase(archiveHref)}>Browse all guides</a>
+</Tile>

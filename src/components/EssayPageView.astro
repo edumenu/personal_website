@@ -1,10 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import TagFilterHeader from './TagFilterHeader.astro';
-import EssayCard from './EssayCard.astro';
+import ShelfRail from './ShelfRail.astro';
+import GuideCard from './GuideCard.astro';
 import { createWithBase, getEssayDerivedText, getEssaySlug, type EssayEntry } from '../lib/content';
-import { getThemeSettings, getVisibleArticleMetaTags } from '../lib/theme-settings';
-import { joinPageSubtitleText } from '../utils/format';
+import { getThemeSettings } from '../lib/theme-settings';
+import { estimateReadingMinutes, joinPageSubtitleText } from '../utils/format';
 
 const {
   currentPage,
@@ -34,18 +34,31 @@ const {
 const pageTitleText = page.essay.title || 'Essays';
 const pageTitleParts = [pageTitleText, currentPage > 1 ? `Page ${currentPage}` : null].filter(Boolean);
 const pageTitle = pageTitleParts.join(' · ');
-const subtitleText = joinPageSubtitleText(
-  page.essay.subtitle,
-  `${resultCount} posts`,
-  totalPages > 1 ? `Page ${currentPage} of ${totalPages}` : null
-);
+const subtitleText = page.essay.subtitle;
+const countText = `${resultCount} ${resultCount === 1 ? 'post' : 'posts'}`;
+const pageText = totalPages > 1 ? `page ${currentPage} of ${totalPages}` : null;
 const pageDescription = joinPageSubtitleText(
   `${pageTitleText} list`,
   page.essay.subtitle,
   `${resultCount} posts`,
-  totalPages > 1 ? `Page ${currentPage} of ${totalPages}` : null
+  pageText
 ) ?? `${pageTitleText} list`;
-const fallbackListId = 'essay-tag-list';
+
+const leadIndex = currentPage === 1 ? 0 : -1;
+const cardProps = (entry: EssayEntry) => {
+  const derived = getEssayDerivedText(entry);
+  return {
+    href: withBase(`/blog/${getEssaySlug(entry)}/`),
+    slug: getEssaySlug(entry),
+    title: entry.data.title,
+    excerpt: entry.data.description?.trim() || derived.excerpt,
+    date: entry.data.date,
+    updatedAt: entry.data.updatedAt,
+    badge: entry.data.badge,
+    readingMinutes: articleMeta.showReadingTime ? estimateReadingMinutes(derived.plainText) : null,
+    showDate: articleMeta.showDate
+  };
+};
 ---
 
 <BaseLayout title={pageTitle} description={pageDescription} bodyClass="essay-page">
@@ -54,44 +67,44 @@ const fallbackListId = 'essay-tag-list';
     data-entry-filters
     data-index-url="/essay/index.json"
   >
-    <TagFilterHeader
-      pageTitleText={pageTitleText}
-      subtitleText={subtitleText}
-      rssHref={withBase('/essay/rss.xml')}
-      pickerHref={`#${fallbackListId}`}
-      fallbackListId={fallbackListId}
-      dialogTitleId="essay-tag-dialog-title"
-      searchAriaLabel={`Search ${pageTitleText}`}
-      headerClass="page-header page-header--essay page-header--with-search"
-    />
-  </div>
+    <section class="bento bento--stagger shelf">
+      <aside class="shelf-rail">
+        <ShelfRail
+          pageTitleText={pageTitleText}
+          subtitleText={subtitleText}
+          countText={countText}
+          pageText={pageText}
+          rssHref={withBase('/essay/rss.xml')}
+          searchAriaLabel={`Search ${pageTitleText}`}
+        />
+      </aside>
 
-  <div class="list">
-    {items.map((entry) => (
-      <EssayCard
-        href={withBase(`/archive/${getEssaySlug(entry)}/`)}
-        slug={getEssaySlug(entry)}
-        title={entry.data.title}
-        excerpt={getEssayDerivedText(entry).excerpt}
-        date={entry.data.date}
-        updatedAt={entry.data.updatedAt}
-        visibleTags={getVisibleArticleMetaTags(entry.data.tags, 'list')}
-        articleMetaSettings={articleMeta}
-        badge={entry.data.badge}
-      />
-    ))}
-  </div>
+      <div class="shelf-stream">
+        {items.length ? (
+          <ol class="guide-stream" style="--i:2">
+            {items.map((entry, i) => (
+              <GuideCard {...cardProps(entry)} variant={i === leadIndex ? 'lead' : 'row'} />
+            ))}
+          </ol>
+        ) : (
+          <div class="guide-stream guide-stream--empty">
+            <p class="list-empty">No posts here yet.</p>
+          </div>
+        )}
 
-  {totalPages > 1 ? (
-    <nav class="pagination" aria-label={`${pageTitleText} pagination`}>
-      <div class="pagination__inner">
-        {prevPath ? <a class="pagination__link" rel="prev" href={withBase(prevPath)}>Previous</a> : null}
-        {nextPath ? (
-          <a class="pagination__link pagination__link--next" rel="next" href={withBase(nextPath)}>Next</a>
+        {totalPages > 1 ? (
+          <nav class="pagination" aria-label={`${pageTitleText} pagination`}>
+            <div class="pagination__inner">
+              {prevPath ? <a class="pagination__link" rel="prev" href={withBase(prevPath)}>Previous</a> : null}
+              {nextPath ? (
+                <a class="pagination__link pagination__link--next" rel="next" href={withBase(nextPath)}>Next</a>
+              ) : null}
+            </div>
+          </nav>
         ) : null}
       </div>
-    </nav>
-  ) : null}
+    </section>
+  </div>
 
   <script>
     import '../scripts/entry-search.ts';

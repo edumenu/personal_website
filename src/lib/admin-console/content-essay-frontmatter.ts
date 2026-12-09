@@ -190,7 +190,7 @@ export const validateEssayPublicSlug = async (
     issues.push(
       createIssue(
         'slug',
-        `The public slug "${publicSlug}" conflicts with a reserved route under /archive or /essay. Please change the slug.`
+        `The public slug "${publicSlug}" conflicts with a reserved route under /blog or /essay. Please change the slug.`
       )
     );
   }

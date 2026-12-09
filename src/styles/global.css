@@ -1,63 +1,61 @@
 /* global.css is the shared style entry point for the public site, responsible only for tokens/base and cross-page common rules.
    The public page aggregation entry is layered as follows:
-   - global.css: shared base layer + cross-page common rules such as layout/list
+     - global.css: tokens,
+     fonts,
+     base elements,
+     motion tokens+reduced-motion reset - components/bento.css: the public Bento shell (top nav, page frame, footer) and the tile system - components/layout.css / lists.css / entry-tags.css: shared chrome still used by the admin shell,
+     list filters,
+     and the tag picker
    - home.css / about.css / memo.css: page-private rules
    - article.css: prose page only (prose / figure / callout / lightbox / code-block)
    - bits-page.css: /bits/ only (bits / lightbox)
-   - admin/shell.css + Admin route-private styles: imported on demand for /admin pages
-   Breakpoint variable overrides retain only shared-layer variables and cross-page common rules. */
+     - admin/shell.css+Admin route-private styles: imported on demand for /admin pages */
 @import "./components/layout.css";
 @import "./components/lists.css";
 @import "./components/entry-tags.css";
+@import "./components/bento.css";
 
-/* Self-hosted via @fontsource — pre-subsetted latin woff2, no pyftsubset required.
-   Source Serif 4 (OFL) — body/reading serif.
-   Inter (OFL) — UI sans-serif for meta, labels, and chrome. */
+/* Self-hosted via @fontsource — pre-subsetted latin woff2, variable weight axes.
+     Hanken Grotesk — UI, navigation, headings, metadata.
+     Source Serif 4 — long-form prose (articles, about).
+     IBM Plex Mono — code only. */
 
 @font-face {
-  font-family: "Source Serif 4";
-  src: url("/fonts/source-serif-4-400.woff2") format("woff2");
-  font-weight: 400;
+  font-family: "Hanken Grotesk";
+    src: url("/fonts/hanken-grotesk-latin-wght-normal.woff2") format("woff2");
+    font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Source Serif 4";
-  src: url("/fonts/source-serif-4-400-italic.woff2") format("woff2");
-  font-weight: 400;
+  font-family: "Hanken Grotesk";
+    src: url("/fonts/hanken-grotesk-latin-wght-italic.woff2") format("woff2");
+    font-weight: 100 900;
   font-style: italic;
   font-display: swap;
 }
 
 @font-face {
   font-family: "Source Serif 4";
-  src: url("/fonts/source-serif-4-600.woff2") format("woff2");
-  font-weight: 600;
+  src: url("/fonts/source-serif-4-latin-wght-normal.woff2") format("woff2");
+    font-weight: 200 900;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Inter";
-  src: url("/fonts/inter-400.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
+  font-family: "Source Serif 4";
+    src: url("/fonts/source-serif-4-latin-wght-italic.woff2") format("woff2");
+    font-weight: 200 900;
+    font-style: italic;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Inter";
-  src: url("/fonts/inter-500.woff2") format("woff2");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Inter";
-  src: url("/fonts/inter-600.woff2") format("woff2");
-  font-weight: 600;
+  font-family: "IBM Plex Mono";
+    src: url("/fonts/ibm-plex-mono-400.woff2") format("woff2");
+    font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
@@ -67,48 +65,101 @@
 ================================ */
 :root {
   color-scheme: light;
-  --bg: #fffefc;
-  --text: #292524;
-  --muted: #57534e;
-  --faint: #a8a29e;
-  --border: #e7e5e4;
-  --accent: #0f766e;
-  --overlay-20: rgba(0, 0, 0, 0.2);
-  --overlay-35: rgba(0, 0, 0, 0.35);
-  --overlay-45: rgba(0, 0, 0, 0.45);
-  --overlay-60: rgba(0, 0, 0, 0.6);
-  --overlay-70: rgba(0, 0, 0, 0.7);
-  --overlay-85: rgba(0, 0, 0, 0.85);
-  --overlay-90: rgba(0, 0, 0, 0.9);
+  /* Deep Teal palette. A faint cool off-white ground under white tiles that
+       carry a quiet resting shadow (set --bg to #ffffff for a pure white page;
+       the shadow still separates the tiles). Deep Teal ink, one turquoise
+       accent and one burgundy "action" colour.
+       - Turquoise (#2ec4b6) is 2.2:1 on white, so in light it only appears as a
+         decorative fill (favicon disc, 404 numeral, the dark lead-tile edge).
+         Data fills (count bars, progress line) and accent text use --accent-text,
+         which is the same hue at text contrast in both themes.
+       - Burgundy is the secondary colour and the interaction accent: primary
+         buttons, the Keep-reading tile's edge, and every hover, focus ring and
+         link state. It never tints a surface a reader scans.
+       - Sky Mist (#e7fbfa) is the hero tile tone (--accent-soft): one per page.
+       - --faint is real text (counts, dates, labels) and must hold 4.5:1.
+       - --control-border edges interactive fields (search, segmented control)
+         at 3:1; --border is the decorative tile hairline.
+       - Semantic colours (--warning, --info, --danger) belong to callouts only;
+         --highlight is text selection and <mark>. None of them is a surface. */
+    --bg: #f6f9f8;
+    --tile: #ffffff;
+    --tile-2: #f1faf9;
+    --text: #0b3d3e;
+    --muted: #4a6868;
+    --faint: #587776;
+    --border: #dde9e8;
+    --control-border: #6e908f;
+    --accent: #2ec4b6;
+    --accent-fg: #0b3d3e;
+    --accent-soft: #e7fbfa;
+    --accent-text: #0e6f66;
+    /* Burgundy scale (darkest to lightest) and its roles. */
+    --burgundy-900: #230b06;
+    --burgundy-800: #330a10;
+    --burgundy-700: #5a1519;
+    --burgundy-600: #731a1a;
+    --burgundy-500: #9a3335;
+    --secondary: var(--burgundy-600);
+    --secondary-hover: var(--burgundy-700);
+    --secondary-fg: #fff5f3;
+    --secondary-soft: #f7e8e7;
+    --secondary-text: var(--burgundy-600);
+    --ink: var(--secondary);
+    --ink-fg: var(--secondary-fg);
+    --ink-hover: var(--secondary-hover);
+    --ring: var(--secondary);
+    --highlight: #f5d76e;
+    --warning: #b7791f;
+    --info: #2f6f9f;
+    --danger: var(--burgundy-500);
+    --overlay-20: rgba(6, 43, 44, 0.2);
+    --overlay-35: rgba(6, 43, 44, 0.35);
+    --overlay-45: rgba(6, 43, 44, 0.45);
+    --overlay-60: rgba(6, 43, 44, 0.6);
+    --overlay-70: rgba(6, 43, 44, 0.7);
+    --overlay-85: rgba(6, 43, 44, 0.85);
+    --overlay-90: rgba(6, 43, 44, 0.9);
   --lightbox-text: #ffffff;
   --lightbox-border: rgba(255, 255, 255, 0.2);
   --lightbox-dot-muted: rgba(255, 255, 255, 0.35);
   --blur-md: 8px;
   --blur-lg: 12px;
-  --code-header-bg: #f2f2f0;
-  --code-content-bg: #fcfcfb;
-  --code-border: #e6e6e4;
-  --code-text: #333333;
+  --code-header-bg: #e4f3f1;
+    --code-content-bg: var(--tile-2);
+    --code-border: var(--border);
+    --code-text: var(--text);
   --code-bg: var(--code-content-bg);
-  --code-action-hover-bg: #e8e8e6;
-  --panel: var(--code-header-bg);
-  --font-readable: "Source Serif 4", ui-serif, Georgia, "Times New Roman", serif;
-  --font-copy: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "Sarasa Mono SC", "Noto Sans Mono CJK SC", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-  --max: 900px;
-  --sidebar: 320px;
+  --code-action-hover-bg: #d6ece9;
+    --panel: var(--tile-2);
+    --radius: 22px;
+    --radius-sm: 12px;
+    --radius-pill: 999px;
+    --nav-gap: clamp(32px, 4.5vw, 52px);
+    --shadow-rest: 0 12px 24px -18px rgba(11, 61, 62, 0.18);
+    --shadow-lift: 0 14px 28px -20px rgba(11, 61, 62, 0.24);
+    --font-sans: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+    --font-serif: "Source Serif 4", Charter, Georgia, "Times New Roman", serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    /* Role aliases kept for the admin console and shared components:
+       readable = long-form prose, copy = UI/metadata. */
+    --font-readable: var(--font-serif);
+    --font-copy: var(--font-sans);
+    /* Motion tokens — every transition/animation references these. */
+    --motion-duration-fast: 160ms;
+    --motion-duration: 320ms;
+    --motion-duration-slow: 520ms;
+    --motion-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --max: 1080px;
+    --measure: 66ch;
+    --sidebar: 220px;
   --layout-shell-max-inline-size: 1100px;
   --layout-divider-inline-size: 1px;
   --public-sidebar-inline-size: 320px;
-  --public-content-padding-inline: 48px;
-  --article-readable-inline-size: min(
-    var(--max),
-    calc(
-      var(--layout-shell-max-inline-size) - var(--public-sidebar-inline-size) -
-        var(--layout-divider-inline-size) - var(--public-content-padding-inline) -
-        var(--public-content-padding-inline)
-    )
-  );
+  --public-content-padding-inline: clamp(16px, 3vw, 32px);
+    /* Long-form measure; the admin editor preview panes size themselves from it so
+       previews match published articles. */
+    --article-readable-inline-size: 720px;
   --tap-min-h: 44px;
   --pad-x: var(--public-content-padding-inline);
   --card-pad: 12px 14px;
@@ -118,18 +169,44 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #1a1a1a;
-  --text: #e5e5e5;
-  --muted: #a3a3a3;
-  --faint: #737373;
-  --border: #333333;
-  --accent: #2dd4bf;
-  --code-header-bg: #2a2a2a;
-  --code-content-bg: #222222;
-  --code-border: #333333;
-  --code-text: #e1e1e1;
+  /* Dark: the page sinks below Deep Teal, tiles are Deep Teal itself, text is
+       Sky Mist. Turquoise passes 4.5:1 on these grounds, so it is also the text
+       accent here. Burgundy lifts one step so it holds against the teal tiles;
+       its text/hover form is a warm sand rather than a pink, so hovers never
+       read as a diff view. No resting shadow: the ground does the separating. */
+    --bg: #062b2c;
+    --tile: #0b3d3e;
+    --tile-2: #10494a;
+    --text: #e7fbfa;
+    --muted: #9cc7c3;
+    --faint: #86b0ac;
+    --border: #1f5a5b;
+    --control-border: #5f8f8c;
+    --accent: #2ec4b6;
+    --accent-fg: #0b3d3e;
+    --accent-soft: #134f4d;
+    --accent-text: #2ec4b6;
+    --secondary: var(--burgundy-500);
+    --secondary-hover: #b84a4c;
+    --secondary-fg: #fff5f3;
+    --secondary-soft: #3a1115;
+    --secondary-text: #f0c9a8;
+    --ink: var(--secondary);
+    --ink-fg: var(--secondary-fg);
+    --ink-hover: var(--secondary-hover);
+    --ring: var(--secondary-text);
+    --highlight: #f5d76e;
+    --warning: #e0a94a;
+    --info: #7fb3d9;
+    --danger: #e8999a;
+    --shadow-rest: none;
+    --code-header-bg: #0e4746;
+    --code-content-bg: var(--tile-2);
+    --code-border: var(--border);
+    --code-text: #e7fbfa;
   --code-bg: var(--code-content-bg);
-  --code-action-hover-bg: #3a3a3a;
+  --code-action-hover-bg: #155756;
+    --shadow-lift: 0 14px 28px -20px rgba(0, 0, 0, 0.45);
   --lightbox-text: #ffffff;
   --lightbox-border: rgba(255, 255, 255, 0.2);
   --lightbox-dot-muted: rgba(255, 255, 255, 0.35);
@@ -148,9 +225,10 @@ body {
   padding: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font-readable);
-  line-height: 1.75;
+  font-family: var(--font-sans);
+    line-height: 1.55;
   font-size: 16px;
+  -webkit-font-smoothing: antialiased;
 }
 
 html {
@@ -158,25 +236,19 @@ html {
   text-size-adjust: 100%;
 }
 
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
 time,
 .page-meta,
-.list-item__meta,
-.archive-date,
-.bit-meta,
 .meta-line {
-  font-family: var(--font-copy);
-}
-
-.page-subtitle,
-.intro,
-.narration,
-.aside,
-.note,
-.prose blockquote,
-.prose blockquote p,
-cite,
-q {
-  font-family: var(--font-copy);
+  font-family: var(--font-sans);
 }
 
 pre,
@@ -192,7 +264,7 @@ img {
 }
 
 a {
-  color: var(--text);
+  color: inherit;
   text-decoration: none;
 }
 
@@ -202,22 +274,37 @@ a:where(:not([class])) {
 }
 
 a:where(:not([class])):hover {
+  color: var(--secondary-text);
   border-bottom-color: currentColor;
 }
 
-a:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
   border-bottom-color: transparent;
 }
 
-/* Prose area links: dashed underline by default, solid on hover */
-.content__inner :where(p, li, blockquote, figcaption) a:where(:not([class])) {
-  border-bottom: 1px dashed currentColor;
+/* Text selection and inline marks share one warm highlight; it is never a surface. */
+::selection {
+  background: color-mix(in srgb, var(--highlight) 35%, transparent);
 }
 
-.content__inner :where(p, li, blockquote, figcaption) a:where(:not([class])):hover {
-  border-bottom-style: solid;
+mark {
+  background: color-mix(in srgb, var(--highlight) 35%, transparent);
+  color: inherit;
+  padding: 0 0.15em;
+  border-radius: 3px;
+}
+
+/* Prose area links: a solid accent underline at rest that turns burgundy on hover. */
+.prose :where(p, li, blockquote, figcaption) a:where(:not([class])) {
+  border-bottom: 1px solid var(--accent-text);
+}
+
+.prose :where(p, li, blockquote, figcaption) a:where(:not([class])):hover {
+  color: var(--secondary-text);
+  border-bottom-color: currentColor;
 }
 
 hr {
@@ -242,7 +329,7 @@ hr {
   position: absolute;
   left: -999px;
   top: 8px;
-  background: var(--bg);
+  background: var(--tile);
   color: var(--text);
   border: 1px solid var(--border);
   padding: 6px 10px;
@@ -258,7 +345,6 @@ hr {
   margin: 28px 0 32px;
   color: var(--text);
   font-size: 16px;
-  letter-spacing: 0.02em;
 }
 
 .section-title {
@@ -267,60 +353,62 @@ hr {
   position: relative;
 }
 
-.section-title::after {
-  content: "";
-  display: block;
-  width: 32px;
-  height: 1px;
-  background: var(--border);
-  margin-top: 6px;
-}
-
 /* ===============================
    Responsive
 ================================ */
 /* Public-site narrow-screen variables; AdminLayout outputs body.admin-page, which does not enter the public mobile shell. */
 @media (max-width: 900px) {
   body:not(.admin-page) {
-    color-scheme: light;
     --sidebar: 1fr;
-    --tap-min-h: 44px;
-    --pad-x: 20px;
     --card-pad: 10px 12px;
     --quote-pad: 0.85rem;
     --header-gap: 4px;
   }
 
-  :root[data-theme="dark"] body:not(.admin-page) {
-    color-scheme: dark;
-    --bg: #1a1a1a;
-    --text: #e5e5e5;
-    --muted: #a3a3a3;
-    --faint: #737373;
-    --border: #333333;
-    --accent: #2dd4bf;
-    --code-content-bg: #222222;
-  }
-
   body:not(.admin-page) .intro {
     margin: 16px 0 22px;
   }
-
 }
 
-@media (min-width: 641px) and (max-width: 900px) {
-  body:not(.admin-page) {
-    --pad-x: 28px;
+/* ===============================
+   Reduced motion
+   One reset for every public entrance/hover motion. Tile stagger states are
+   already scoped under html.js, so without JS nothing is ever hidden.
+================================ */
+@media (prefers-reduced-motion: reduce) {
+  html.js .bento--stagger > .tile,
+  html.js .bento--stagger > .tile > .tile,
+  html.js .bento--stagger > .article-hero,
+  html.js .bento--stagger > .article-body,
+  html.js .bento--stagger > .home-guides,
+  html.js .bento--stagger > .shelf-rail > .tile,
+  html.js .bento--stagger > .shelf-stream > .tile,
+  html.js .bento--stagger > .shelf-stream > .guide-stream,
+  .shelf-progress::after {
+    animation: none;
   }
 
-}
-
-@media (max-width: 640px) {
-  body:not(.admin-page) {
-    --pad-x: 18px;
+  .tile,
+  .tile--link,
+  .btn,
+  .chip,
+  .site-nav__link,
+  .icon-button,
+  .icon-button .icon,
+  .guide-item__link {
+    transition: none;
   }
 
-  body:not(.admin-page) .intro {
-    margin: 12px 0 18px;
+  .tile--link:hover {
+    transform: none;
+  }
+
+  /* The nav pill no longer glides between pages. */
+  @view-transition {
+    navigation: none;
+  }
+
+  ::view-transition-group(*) {
+    animation: none;
   }
 }

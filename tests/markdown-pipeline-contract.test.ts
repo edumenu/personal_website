@@ -50,9 +50,10 @@ describe('markdown pipeline contract', () => {
     expect(markdownFeatureContract.find((feature) => feature.id === 'math')?.options).toEqual({
       singleDollarTextMath: false
     });
-    expect(markdownFeatureContract.find((feature) => feature.id === 'code-block')?.shikiThemes).toEqual({
-      light: 'github-light',
-      dark: 'github-dark'
+    expect(markdownFeatureContract.find((feature) => feature.id === 'code-block')?.shikiThemes).toBe(markdownShikiThemes);
+    expect(markdownShikiThemes).toEqual({
+      light: expect.objectContaining({ name: 'deep-teal-light', type: 'light' }),
+      dark: expect.objectContaining({ name: 'deep-teal-dark', type: 'dark' })
     });
     expect(markdownFeatureContract.find((feature) => feature.id === 'raw-html-sanitize')).toMatchObject({
       sanitizeSource: 'src/plugins/sanitize-schema.mjs',

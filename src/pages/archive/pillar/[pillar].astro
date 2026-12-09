@@ -1,0 +1,15 @@
+---
+// Compatibility redirect: pillar lists moved from /archive/pillar/ to /blog/pillar/.
+import { PILLAR_ORDER } from '../../../lib/pillars';
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+  return PILLAR_ORDER.map((pillar) => ({ params: { pillar } }));
+}
+
+return Astro.redirect(
+  `${(import.meta.env.BASE_URL ?? '/').replace(/\/?$/, '/')}blog/pillar/${Astro.params.pillar}/`,
+  301
+);
+---

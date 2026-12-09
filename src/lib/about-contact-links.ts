@@ -73,8 +73,12 @@ export const renderAboutContactLinksHtml = (
     '</li>'
   ].join(''));
 
+  // The page's one primary action: email when it is listed, otherwise the first link.
+  const primary = items.find((item) => item.id === 'email') ?? items[0]!;
+
   return [
     '<div class="contact-block" aria-label="Contact">',
+    `<a class="btn btn--primary" href="${escapeHtml(primary.href)}">Get in touch</a>`,
     '<ul class="contact-list">',
     ...listItems,
     '</ul>',

@@ -1,5 +1,6 @@
 ---
 import Sidebar from '../components/Sidebar.astro';
+import SiteNav from '../components/SiteNav.astro';
 import UiIcon from '../components/UiIcon.astro';
 import globalStylesHref from '../styles/global.css?url';
 import { hasSiteUrl } from '../../site.config.mjs';
@@ -44,6 +45,8 @@ const footerShowCurrentYear = settings.site.footer.showCurrentYear;
 const footerCopyright = settings.site.footer.copyright;
 const showCodeLineNumbers = settings.ui.codeBlock.showLineNumbers;
 const sidebarDividerVariant = settings.ui.layout.sidebarDivider;
+const showThemeToggle = settings.ui.sidebarActions.showThemeToggle;
+const showRssLink = settings.ui.sidebarActions.showRssLink;
 const canonical = (hasSiteUrl && Astro.site)
   ? new URL(Astro.url.pathname, Astro.site).toString()
   : null;
@@ -95,6 +98,8 @@ const adminUiPrefsScriptHref = isDevAdminPage
         const theme = mode === 'system' ? (prefersDark ? 'dark' : 'light') : mode;
         document.documentElement.dataset.theme = theme;
         document.documentElement.dataset.themeMode = mode;
+        // Entrance motion is scoped under html.js so no-JS renders never hide content.
+        document.documentElement.classList.add('js');
       })();
     </script>
     {isDev ? (
@@ -145,6 +150,8 @@ const adminUiPrefsScriptHref = isDevAdminPage
     ) : null}
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#062b2c" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/svg+xml" sizes="any" href={withBase('favicon.svg')} />
     <link rel="icon" type="image/png" sizes="32x32" href={withBase('favicon-32x32.png')} />
     <link rel="apple-touch-icon" sizes="180x180" href={withBase('apple-touch-icon.png')} />
@@ -187,6 +194,7 @@ const adminUiPrefsScriptHref = isDevAdminPage
     data-admin-dev={adminDevState}
   >
     <a class="skip-link" href="#content">Skip to content</a>
+    {isAdminPage ? (
     <div class="shell" data-sidebar-divider={sidebarDividerVariant}>
       <Sidebar
         siteTitle={brandTitle}
@@ -204,6 +212,20 @@ const adminUiPrefsScriptHref = isDevAdminPage
         </div>
       </main>
     </div>
+    ) : (
+    <div class="page">
+      <SiteNav brandTitle={brandTitle} activeNavId={activeNavId} showThemeToggle={showThemeToggle} />
+      <main id="content" class="page-main" tabindex="-1">
+        <slot />
+      </main>
+      <footer class="page-footer">
+        <span>© {yearRange} {footerCopyright}</span>
+        <span class="page-footer__links">
+          {showRssLink ? <a href={withBase('/blog/rss.xml')}>RSS</a> : null}
+        </span>
+      </footer>
+    </div>
+    )}
     <template id="scroll-top-template">
       <button
         type="button"

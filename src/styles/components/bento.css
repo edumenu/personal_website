@@ -1,0 +1,1268 @@
+/* bento.css
+   The public Bento shell: page frame, top navigation, footer, the 12-column tile
+   grid, and the shared tile/chip/button primitives every public page is built
+   from. Page-private tile content (home hero, article body) lives in the page's
+   own stylesheet; the admin console never enters this shell (body.admin-page).
+*/
+
+/* ===============================
+   Page frame
+================================ */
+.page {
+  max-width: var(--max);
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding: calc(18px + env(safe-area-inset-top)) calc(var(--pad-x) + env(safe-area-inset-right))
+    calc(40px + env(safe-area-inset-bottom)) calc(var(--pad-x) + env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+}
+
+.page-main {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ===============================
+   Top navigation
+================================ */
+.site-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+  /* Breathing room between the top bar and every page body (user-tuned). */
+  margin-bottom: var(--nav-gap);
+}
+
+.site-nav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 15.5px;
+  letter-spacing: -0.01em;
+}
+
+.site-nav__mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: var(--text);
+  color: var(--bg);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.site-nav__links {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--tile);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  list-style: none;
+  margin: 0;
+}
+
+.site-nav__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  transition: background var(--motion-duration-fast) var(--motion-ease), color var(--motion-duration-fast) var(--motion-ease);
+}
+
+.site-nav__link:hover {
+  color: var(--secondary-text);
+}
+
+.site-nav__link[aria-current="page"] {
+  background: var(--text);
+  color: var(--bg);
+  view-transition-name: nav-pill;
+}
+
+/* Signature motion: on a same-origin navigation the active pill glides to its
+   new place while the rest of the page swaps instantly. Browsers without
+   cross-document view transitions simply navigate; no JS is involved, and the
+   reduced-motion block in global.css turns it off. */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-group(nav-pill) {
+  animation-duration: var(--motion-duration);
+  animation-timing-function: var(--motion-ease);
+}
+
+.site-nav__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.site-nav__actions .icon-button {
+  width: 40px;
+  height: 40px;
+  background: var(--tile);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.site-nav__actions .icon-button:hover {
+  color: var(--secondary-text);
+  border-color: var(--secondary-text);
+}
+
+/* ===============================
+   Footer
+================================ */
+.page-footer {
+  margin-top: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 24px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.page-footer__links {
+  display: inline-flex;
+  gap: 18px;
+}
+
+.page-footer a:hover {
+  color: var(--secondary-text);
+}
+
+/* ===============================
+   Grid + tiles
+================================ */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: minmax(120px, auto);
+  gap: 14px;
+}
+
+.bento + .bento {
+  margin-top: 14px;
+}
+
+/* Three tile weights: standard (white, resting shadow), hero (--soft: one tinted
+   tile per page, no shadow) and utility (--flat: tile-2 fill, no border, small
+   radius) for rails, contents lists and other furniture. */
+.tile {
+  background: var(--tile);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  min-width: 0;
+  color: inherit;
+  box-shadow: var(--shadow-rest);
+}
+
+.tile--link {
+  transition: transform var(--motion-duration) var(--motion-ease), box-shadow var(--motion-duration) var(--motion-ease),
+    border-color var(--motion-duration) var(--motion-ease);
+}
+
+.tile--link:hover {
+  transform: translateY(-0.5px);
+  box-shadow: var(--shadow-lift);
+}
+
+/* A bordered linked tile warms its edge toward the interaction accent. */
+.tile--link:not(.tile--soft):not(.tile--ink):not(.tile--flat):hover {
+  border-color: color-mix(in srgb, var(--secondary) 45%, var(--border));
+}
+
+.tile--ink {
+  background: var(--ink);
+  color: var(--ink-fg);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.tile--flat {
+  background: var(--tile-2);
+  border-color: transparent;
+  border-radius: var(--radius-sm);
+  box-shadow: none;
+}
+
+.tile--ink .tile__label {
+  color: color-mix(in srgb, var(--ink-fg) 62%, transparent);
+}
+
+.tile--soft {
+  background: var(--accent-soft);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.tile--soft .tile__label {
+  color: var(--accent-text);
+}
+
+/* Chips inside a tinted tile sit on the tile colour so they read as objects. */
+.tile--soft .chip--soft {
+  background: var(--tile);
+}
+
+.tile--between {
+  align-content: space-between;
+}
+
+.tile__label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.tile :is(h1, h2, h3) {
+  margin: 0;
+}
+
+.c3 { grid-column: span 3; }
+.c4 { grid-column: span 4; }
+.c6 { grid-column: span 6; }
+.c8 { grid-column: span 8; }
+.c12 { grid-column: span 12; }
+.r2 { grid-row: span 2; }
+.r3 { grid-row: span 3; }
+
+/* One orchestrated entrance: tiles fade/rise in order on load. Scoped under
+   html.js so no-JS and crawler renders never hide content. --i is set inline. */
+html.js .bento--stagger > .tile,
+html.js .bento--stagger > .page-head,
+html.js .bento--stagger > .article-hero,
+html.js .bento--stagger > .article-body,
+html.js .bento--stagger > .home-guides,
+html.js .bento--stagger > .shelf-rail > .tile,
+html.js .bento--stagger > .shelf-stream > .tile,
+html.js .bento--stagger > .shelf-stream > .guide-stream {
+  animation: tile-in var(--motion-duration-slow) var(--motion-ease) both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+@keyframes tile-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* ===============================
+   Page header (Projects): plain flow above the tiles, no tile surface
+================================ */
+.page-head {
+  padding: 0 0 4px;
+}
+
+.page-head .page-title {
+  font-size: clamp(30px, 3.2vw, 42px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+}
+
+.page-head .page-header .page-subtitle {
+  font-size: 15px;
+}
+
+/* Title on its own line, subtitle + filters beneath. */
+.page-head .page-header .page-heading {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.page-head .page-subtitle__action {
+  color: var(--accent-text);
+}
+
+/* ===============================
+   Primitives: chips + buttons
+================================ */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  background: var(--tile-2);
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background var(--motion-duration-fast) var(--motion-ease), color var(--motion-duration-fast) var(--motion-ease);
+}
+
+.chip small {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+a.chip:hover {
+  background: var(--secondary);
+  color: var(--secondary-fg);
+}
+
+a.chip:hover small {
+  color: inherit;
+}
+
+.chip--soft {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.chip--outline {
+  background: transparent;
+  border: 1px solid var(--border);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid color-mix(in srgb, var(--control-border) 60%, var(--border));
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  transition: background var(--motion-duration-fast) var(--motion-ease), color var(--motion-duration-fast) var(--motion-ease),
+    border-color var(--motion-duration-fast) var(--motion-ease);
+}
+
+.btn:hover {
+  border-color: var(--secondary);
+  color: var(--secondary-text);
+}
+
+.btn--primary {
+  background: var(--ink);
+  color: var(--ink-fg);
+  border-color: var(--ink);
+}
+
+.btn--primary:hover {
+  background: var(--ink-hover);
+  border-color: var(--ink-hover);
+  color: var(--ink-fg);
+}
+
+/* ===============================
+   Project tile (home + /projects/)
+================================ */
+.project {
+  align-content: start;
+  min-height: 220px;
+}
+
+.project__stack {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.project__stack li {
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--tile-2);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.tile--soft .project__stack li,
+.project-card__media .project__stack li {
+  background: var(--tile);
+  border-color: transparent;
+}
+
+.project__name {
+  font-size: 22px;
+  line-height: 1.15;
+}
+
+.project__desc {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.project__diagram {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--tile);
+}
+
+.project__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.project__year {
+  font-size: 13px;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.project__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.project__links .btn {
+  min-height: 34px;
+  padding: 0 14px;
+  font-size: 13.5px;
+}
+
+/* Featured case study: the page's one tinted tile. Text left, diagram right,
+   fact strip across the bottom. Without a diagram the text spans the width. */
+.project-feature {
+  grid-template-columns: minmax(0, 1fr);
+  padding: clamp(26px, 3.5vw, 40px);
+  gap: 18px;
+}
+
+.project-feature--with-diagram {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  column-gap: clamp(24px, 4vw, 48px);
+}
+
+.project-feature__top,
+.project-facts {
+  grid-column: 1 / -1;
+}
+
+.project-feature__body {
+  display: grid;
+  align-content: center;
+  gap: 14px;
+}
+
+.project-feature__name {
+  font-size: clamp(26px, 3vw, 34px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  max-width: 22ch;
+  text-wrap: pretty;
+}
+
+.project-feature__desc {
+  margin: 0;
+  max-width: 56ch;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.project-feature__body .project__links {
+  margin-top: 4px;
+}
+
+.project-feature__figure {
+  margin: 0;
+  align-self: center;
+}
+
+/* Facts: hairline-ruled strip; cells share the width evenly. */
+.project-facts {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  margin: 6px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid color-mix(in srgb, var(--accent-text) 22%, transparent);
+}
+
+.project-facts__item {
+  display: grid;
+  gap: 4px;
+  padding-inline: 0 18px;
+}
+
+.project-facts__item + .project-facts__item {
+  padding-inline-start: 18px;
+  border-left: 1px solid color-mix(in srgb, var(--accent-text) 22%, transparent);
+}
+
+.project-facts dt {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.project-facts dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+/* Gallery card: diagram band on top, then meta, text, chips, links. */
+.project-card {
+  gap: 14px;
+  grid-template-rows: auto auto 1fr auto auto;
+}
+
+.project-card__media {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--tile-2);
+}
+
+.project-card__media--empty {
+  padding: 20px;
+}
+
+.project-card__media--empty .project__stack {
+  justify-content: center;
+}
+
+.project-card__diagram {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.project-card__text {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+}
+
+.project-card__extension {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.project-card__extension span {
+  margin-right: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+@media (max-width: 760px) {
+  .project-feature--with-diagram {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project-facts {
+    grid-auto-flow: row;
+    gap: 14px;
+  }
+
+  .project-facts__item,
+  .project-facts__item + .project-facts__item {
+    padding-inline: 0;
+    border-left: 0;
+  }
+}
+
+.projects-empty,
+.list-empty {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* ===============================
+   Pagination (restyled as pills)
+================================ */
+.pagination {
+  margin-top: 18px;
+}
+
+.pagination__link {
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  background: var(--tile);
+  border-color: var(--border);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.pagination__link:hover,
+.pagination__link:focus-visible {
+  background: var(--secondary);
+  color: var(--secondary-fg);
+}
+
+/* ===============================
+   Narrow screens
+================================ */
+@media (max-width: 900px) {
+  .c3,
+  .c4,
+  .c6,
+  .c8 {
+    grid-column: span 6;
+  }
+
+  .r2,
+  .r3 {
+    grid-row: auto;
+  }
+
+  .tile {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .c3,
+  .c4,
+  .c6,
+  .c8 {
+    grid-column: span 12;
+  }
+
+  .bento {
+    gap: 12px;
+  }
+
+  /* One row: brand mark, pills, toggle. The brand name is read from aria-label. */
+  .site-nav {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .site-nav__brand span {
+    display: none;
+  }
+
+  .site-nav__links {
+    flex: 1 1 auto;
+    justify-content: center;
+    min-width: 0;
+    padding: 3px;
+  }
+
+  .site-nav__link {
+    min-height: 30px;
+    padding: 0 9px;
+    font-size: 13px;
+  }
+
+  .site-nav__actions .icon-button {
+    width: 36px;
+    height: 36px;
+  }
+
+  .project {
+    min-height: 0;
+  }
+}
+
+
+/* Active filter chip (pillar / topic). */
+.chip.is-active {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+
+.chip.is-active small {
+  color: inherit;
+}
+
+/* Touch: every small link gets a 44px hit area without changing the visual size. */
+@media (pointer: coarse) {
+  .page-footer a,
+  .home-guides__title a,
+  .shelf-head__crumb,
+  .shelf-topics__rss,
+  .keep-reading__link,
+  .keep-reading__all,
+  .prev-next__link,
+  .toc__link {
+    min-height: var(--tap-min-h);
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .chip {
+    min-height: 36px;
+    padding-inline: 14px;
+  }
+}
+
+/* ===============================
+   List shelf (Blog, tag, pillar, Essays): sticky rail + stream
+================================ */
+.shelf {
+  /* The shelf is its own two-column grid: the fluid stream on the left, the
+     fixed rail on the right, with a column gap wider than the rail tiles' 26px
+     inset so the untiled stream reads as a separate column. The rail stays
+     first in the DOM (title, search) and is placed on the right with grid
+     lines, so phones still read title → search → list. */
+  grid-template-columns: minmax(0, 1fr) 312px;
+  column-gap: 44px;
+  align-items: start;
+}
+
+.shelf-rail {
+  grid-column: 2;
+  grid-row: 1;
+  position: sticky;
+  top: 16px;
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.shelf-stream {
+  grid-column: 1;
+  grid-row: 1;
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+
+/* Head tile */
+.shelf-head {
+  position: relative;
+  padding: 28px 26px;
+  gap: 16px;
+}
+
+.shelf-head__heading {
+  display: grid;
+  gap: 8px;
+}
+
+.shelf-head__crumb {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.shelf-head__crumb:hover {
+  color: var(--secondary-text);
+}
+
+.shelf-head__title {
+  font-size: clamp(34px, 3.6vw, 46px);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+}
+
+.shelf-head__subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.shelf-head__count {
+  margin: 0;
+  color: var(--faint);
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A line along the rail's edge fills as the list scrolls (scroll-driven, no JS). */
+.shelf-progress {
+  position: absolute;
+  left: -1px;
+  top: 28px;
+  bottom: 28px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.shelf-progress::after {
+  content: "";
+  display: block;
+  height: 100%;
+  background: var(--accent-text);
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+@supports (animation-timeline: scroll()) {
+  .shelf-progress::after {
+    animation: shelf-fill linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@keyframes shelf-fill {
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* Search: always open, no toggle. Undo the pop-out panel from lists.css. */
+.shelf-search.entry-search {
+  display: block;
+  min-height: 0;
+}
+
+.shelf-search .entry-search-panel {
+  position: static;
+  width: 100%;
+  visibility: visible;
+  transform: none;
+  pointer-events: auto;
+  transition: none;
+  gap: 6px;
+}
+
+.shelf-search__field {
+  position: relative;
+  display: block;
+}
+
+.shelf-search__field .icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.shelf-search .entry-search-panel input {
+  height: 42px;
+  padding: 0 16px 0 40px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  transition: border-color var(--motion-duration-fast) var(--motion-ease);
+}
+
+.shelf-search .entry-search-panel input:focus {
+  border-color: var(--ring);
+}
+
+.shelf-search .entry-search-feedback {
+  padding-left: 6px;
+  white-space: normal;
+}
+
+.shelf-search .entry-search-feedback[hidden] {
+  display: none;
+}
+
+/* Pillar switch */
+.shelf-switch {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  padding: 4px;
+  background: var(--tile-2);
+  border-radius: var(--radius-pill);
+}
+
+.shelf-switch__option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  border-radius: var(--radius-pill);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--muted);
+  transition: color var(--motion-duration-fast) var(--motion-ease), background var(--motion-duration-fast) var(--motion-ease);
+}
+
+.shelf-switch__option:hover {
+  color: var(--secondary-text);
+}
+
+/* Selected segment: the "you are here" inversion plus weight, never colour alone. */
+.shelf-switch__option.is-active {
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+/* Topics tile */
+.shelf-topics {
+  padding: 24px 26px;
+  gap: 12px;
+}
+
+.shelf-topics__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.shelf-topics__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 10px;
+  padding: 9px 10px;
+  margin-inline: -10px;
+  border-radius: var(--radius-sm);
+  font-size: 14.5px;
+  font-weight: 500;
+  transition: background var(--motion-duration-fast) var(--motion-ease), color var(--motion-duration-fast) var(--motion-ease);
+}
+
+.shelf-topics__item:hover {
+  background: var(--tile);
+}
+
+.shelf-topics__item:hover .shelf-topics__name {
+  color: var(--secondary-text);
+}
+
+/* Active topic: weight plus a straight rule, never colour alone. The flat rail
+   tile is already tile-2, so the row lifts to the tile colour instead. */
+.shelf-topics__item.is-active {
+  background: var(--tile);
+  color: var(--accent-text);
+  font-weight: 600;
+  border-left: 3px solid var(--accent-text);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding-left: 7px;
+}
+
+.shelf-topics__count {
+  font-size: 13px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.shelf-topics__bar {
+  grid-column: 1 / 3;
+  display: block;
+  height: 3px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--border) 55%, var(--tile));
+  overflow: hidden;
+}
+
+.shelf-topics__bar::after {
+  content: "";
+  display: block;
+  height: 100%;
+  width: calc(var(--n, 1) / var(--max, 1) * 100%);
+  border-radius: 3px;
+  background: var(--accent-text);
+}
+
+.shelf-topics__rss {
+  justify-self: start;
+  margin-top: 4px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.shelf-topics__rss:hover {
+  color: var(--secondary-text);
+}
+
+/* ===============================
+   Stream: a plain list, not tiles. The rail stays in tiles; the guides are an
+   ordered list whose entries are separated by hairlines. The opening entry
+   ("Newest guide") is set large with a serif standfirst and the page's one
+   primary button, then closes with a heavier rule.
+================================ */
+.guide-stream {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  min-width: 0;
+}
+
+.guide-stream--empty {
+  padding: 8px 0;
+}
+
+.guide-item {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  padding-block: 26px;
+  border-top: 1px solid var(--border);
+}
+
+.guide-item:first-child {
+  border-top: 0;
+}
+
+.guide-item[hidden] {
+  display: none;
+}
+
+/* The title link covers the whole entry, so the row is one click target. */
+.guide-item__link {
+  color: inherit;
+  transition: color var(--motion-duration-fast) var(--motion-ease);
+}
+
+.guide-item__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.guide-item:hover .guide-item__link,
+.guide-item__link:focus-visible {
+  color: var(--secondary-text);
+}
+
+.guide-item__link:focus-visible {
+  outline: none;
+}
+
+.guide-item:has(.guide-item__link:focus-visible) {
+  outline: 2px solid var(--ring);
+  outline-offset: 6px;
+  border-radius: var(--radius-sm);
+}
+
+.guide-item__title {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+  text-wrap: pretty;
+}
+
+.guide-item__excerpt {
+  margin: 6px 0 0;
+  max-width: 56ch;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.guide-item__meta {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  justify-items: start;
+  font-size: 13.5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.guide-topic {
+  min-height: 26px;
+  padding-inline: 10px;
+  font-size: 12.5px;
+}
+
+/* Compact rows: meta column beside the text, first lines on one baseline. */
+.guide-item--row {
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 6px 28px;
+  align-items: baseline;
+}
+
+/* The lead entry. Its 28px top matches the rail tiles' inset, so the label
+   shares a first line with the rail title. */
+.guide-item--lead {
+  gap: 14px;
+  padding-block: 28px 40px;
+  border-bottom: 2px solid color-mix(in srgb, var(--text) 22%, transparent);
+}
+
+.guide-item--lead + .guide-item {
+  border-top: 0;
+}
+
+.guide-item__label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent-text);
+}
+
+.guide-item__title--lead {
+  font-size: clamp(30px, 3.6vw, 44px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  max-width: 20ch;
+}
+
+.guide-item__excerpt--lead {
+  margin: 0;
+  max-width: 52ch;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.guide-item__meta--lead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  margin-top: 2px;
+  color: var(--accent-text);
+}
+
+.guide-item__cta {
+  justify-self: start;
+  margin-top: 6px;
+}
+
+.guide-item--lead:hover .guide-item__cta {
+  background: var(--ink-hover);
+  border-color: var(--ink-hover);
+  color: var(--ink-fg);
+}
+
+.shelf-stream .pagination {
+  margin-top: 4px;
+}
+
+@media (max-width: 900px) {
+  .shelf {
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
+    row-gap: 28px;
+  }
+
+  .shelf-rail,
+  .shelf-stream {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .shelf-rail {
+    position: static;
+  }
+
+  .guide-item--lead {
+    padding-block: 4px 32px;
+  }
+
+  .shelf-progress {
+    display: none;
+  }
+
+  /* Topics become one scrolling row of chips. */
+  .shelf-topics__list {
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    gap: 6px;
+    margin-inline: -26px;
+    padding-inline: 26px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .shelf-topics__list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .shelf-topics__item {
+    grid-template-columns: auto auto;
+    padding: 8px 12px;
+    margin: 0;
+    background: var(--tile-2);
+    border-radius: var(--radius-pill);
+    font-size: 13.5px;
+  }
+
+  .shelf-topics__item.is-active {
+    background: var(--text);
+    color: var(--bg);
+    border-left: 0;
+    border-radius: var(--radius-pill);
+    padding-left: 12px;
+  }
+
+  .shelf-topics__item.is-active .shelf-topics__count {
+    color: inherit;
+  }
+
+  .shelf-topics__bar {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .shelf-head,
+  .shelf-topics {
+    padding: 22px 20px;
+  }
+
+  .shelf-topics__list {
+    margin-inline: -20px;
+    padding-inline: 20px;
+  }
+
+  .guide-item--row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding-block: 20px;
+  }
+
+  .guide-item--row .guide-item__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+  }
+
+  .guide-item--lead {
+    padding-bottom: 26px;
+  }
+}

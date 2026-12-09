@@ -64,12 +64,12 @@ export const ADMIN_HOME_INTRO_LINK_DEFAULT = ['archive', 'essay'] as const satis
 export const ADMIN_HOME_INTRO_LINK_LIMIT = 2;
 export const ADMIN_HOME_INTRO_LINK_KEY_SET: ReadonlySet<HomeIntroLinkKey> = new Set(ADMIN_HOME_INTRO_LINK_KEYS);
 export const ADMIN_HOME_INTRO_LINK_OPTIONS = [
-  { id: 'archive', label: 'Archive', href: '/archive/' },
+  { id: 'archive', label: 'Blog', href: '/blog/' },
   { id: 'essay', label: 'Essay', href: '/essay/' },
   { id: 'bits', label: 'Bits', href: '/bits/' },
   { id: 'memo', label: 'Memo', href: '/memo/' },
   { id: 'about', label: 'About', href: '/about/' },
-  { id: 'tag', label: '#Tags', href: '/archive/?picker=tag' }
+  { id: 'tag', label: 'Topics', href: '/blog/#topics' }
 ] as const satisfies readonly {
   id: HomeIntroLinkKey;
   label: string;
@@ -863,7 +863,7 @@ export const validateAdminThemeSettings = (
 
   const pageTitleMap: Array<[string | null, string, string]> = [
     [settings.page.essay?.title, '/essay/ page title', 'page.essay.title'],
-    [settings.page.archive?.title, '/archive/ page title', 'page.archive.title'],
+    [settings.page.archive?.title, '/blog/ page title', 'page.archive.title'],
     [settings.page.bits?.title, '/bits/ page title', 'page.bits.title'],
     [settings.page.memo?.title, '/memo/ page title', 'page.memo.title'],
     [settings.page.about?.title, '/about/ page title', 'page.about.title']
@@ -885,7 +885,7 @@ export const validateAdminThemeSettings = (
 
   const pageSubtitleMap: Array<[string | null, string, string]> = [
     [settings.page.essay?.subtitle, '/essay/ page subtitle', 'page.essay.subtitle'],
-    [settings.page.archive?.subtitle, '/archive/ page subtitle', 'page.archive.subtitle'],
+    [settings.page.archive?.subtitle, '/blog/ page subtitle', 'page.archive.subtitle'],
     [settings.page.bits?.subtitle, '/bits/ page subtitle', 'page.bits.subtitle'],
     [settings.page.memo?.subtitle, '/memo/ page subtitle', 'page.memo.subtitle'],
     [settings.page.about?.subtitle, '/about/ page subtitle', 'page.about.subtitle']

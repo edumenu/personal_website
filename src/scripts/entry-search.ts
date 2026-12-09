@@ -12,6 +12,7 @@ type IndexItem = {
   title: string;
   description: string;
   tags: string[];
+  pillar: string | null;
   text: string;
   date: string | null;
 };
@@ -44,6 +45,7 @@ if (!root) {
   const tagScopeRaw = (root.dataset.tagScope ?? '').trim();
   const activeTagKey = (root.dataset.activeTagKey ?? '').trim();
   const activeTagLabel = (root.dataset.activeTagLabel ?? '').trim();
+  const activePillarKey = (root.dataset.activePillarKey ?? '').trim();
 
   const base = import.meta.env.BASE_URL ?? '/';
   const withBase = createWithBase(base);
@@ -150,6 +152,7 @@ if (!root) {
 
   let indexHay: Map<string, string> | null = null;
   let indexTagKeys: Map<string, string[]> | null = null;
+  let indexPillar: Map<string, string | null> | null = null;
   let filterRunId = 0;
   let hoverCloseTimer: number | null = null;
   let hoverPreviewActive = false;
@@ -159,8 +162,12 @@ if (!root) {
   const isSearchOpen = () => searchRoot?.classList.contains('is-open') ?? false;
   const supportsHoverPreview = () => hoverPreviewMedia.matches;
 
-  const setSearchOpen = (open: boolean) => {
+  // A search without a toggle button (the list rail) is always open.
+  const alwaysOpen = !toggleBtn;
+
+  const setSearchOpen = (requested: boolean) => {
     if (!searchRoot) return;
+    const open = alwaysOpen || requested;
     searchRoot.classList.toggle('is-open', open);
     toggleBtn?.setAttribute('aria-expanded', open ? 'true' : 'false');
     panel?.setAttribute('aria-hidden', open ? 'false' : 'true');
@@ -282,6 +289,7 @@ if (!root) {
         ])
       );
       indexTagKeys = new Map(data.map((item) => [item.slug, getTagKeys(item.tags)]));
+      indexPillar = new Map(data.map((item) => [item.slug, item.pillar ?? null]));
       setStatus('');
     },
     onRejected: () => {
@@ -307,7 +315,7 @@ if (!root) {
 
     const index = await loadIndex();
     if (runId !== filterRunId) return;
-    if (!index || !indexHay || !indexTagKeys) return;
+    if (!index || !indexHay || !indexTagKeys || !indexPillar) return;
 
     const matchedSlugs = new Set<string>();
     for (const item of index) {
@@ -317,6 +325,11 @@ if (!root) {
       if (activeTagKey) {
         const normalizedTagKeys = indexTagKeys.get(item.slug) ?? [];
         if (!normalizedTagKeys.includes(activeTagKey)) continue;
+      }
+
+      if (activePillarKey) {
+        const itemPillar = indexPillar.get(item.slug) ?? null;
+        if (itemPillar !== activePillarKey) continue;
       }
 
       matchedSlugs.add(item.slug);

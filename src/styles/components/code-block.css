@@ -160,7 +160,7 @@ body[data-code-line-numbers="off"] .prose pre:is(.astro-code, .shiki) .line {
 }
 
 .prose .code-block .code-copy:hover:not(:disabled) {
-  color: var(--text);
+  color: var(--secondary-text);
   background: var(--code-action-hover-bg);
 }
 

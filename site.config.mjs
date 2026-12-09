@@ -17,11 +17,11 @@ if (
 
 export const site = {
   url: hasSiteUrl ? siteUrl : fallbackSiteUrl,
-  title: 'Astro Themes by Whono',
-  brandTitle: 'Whono',
-  author: 'Whono',
+  title: 'Edem Dumenu — Engineering',
+  brandTitle: 'Edem Dumenu',
+  author: 'Edem Dumenu',
   authorAvatar: 'author/avatar.webp',
-  description: 'A showcase site for an Astro theme: lightweight, maintainable, and reusable.'
+  description: 'Edem Dumenu is a software engineer. Notes, tips, and things worth writing down from building and learning.'
 };
 
 export const PAGE_SIZE_ARCHIVE = 12;

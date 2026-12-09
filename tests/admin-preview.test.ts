@@ -204,9 +204,22 @@ describe('admin preview api', () => {
     const { renderAdminMarkdownPreview } = await import('../src/lib/admin-console/preview');
     const { splitMarkdownFrontmatter } = await import('../src/lib/admin-console/frontmatter');
 
-    const markdownGuide = splitMarkdownFrontmatter(
-      await readFile('src/content/essay/markdown-guide.md', 'utf8')
-    ).bodyText;
+    // Representative essay structures (callout, fenced code, figure) as an inline
+    // fixture so the test does not depend on any specific content file existing.
+    const markdownGuide = [
+      ':::note[Note]',
+      'A note callout body.',
+      ':::',
+      '',
+      '```ts',
+      'const value: number = 42;',
+      '```',
+      '',
+      '<figure class="figure">',
+      '  <img src="/example.webp" alt="Example" />',
+      '  <figcaption class="figure-caption">Example caption.</figcaption>',
+      '</figure>'
+    ].join('\n');
     const memo = splitMarkdownFrontmatter(
       await readFile('src/content/memo/index.md', 'utf8')
     ).bodyText;

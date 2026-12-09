@@ -1,29 +1,24 @@
 /**
- * font-subset.mjs — RETIRED (CJK subsetting no longer required)
+ * font-subset.mjs — RETIRED (no subsetting step required)
  *
- * This script previously used pyftsubset to subset LXGW WenKai Lite and Noto Serif SC
- * into latin / CJK-common / CJK-ext woff2 slices for public/fonts/.
+ * The site self-hosts pre-subsetted (latin) woff2 files from @fontsource, so
+ * there is nothing to subset at build time:
  *
- * As of the website-polish change (2026-07-07), the site switched to self-hosted
- * pre-subsetted @fontsource woff2 files (latin subset, no pyftsubset required):
+ *   public/fonts/hanken-grotesk-latin-wght-normal.woff2   — Hanken Grotesk, variable (UI + headings)
+ *   public/fonts/hanken-grotesk-latin-wght-italic.woff2   — Hanken Grotesk Italic, variable
+ *   public/fonts/source-serif-4-latin-wght-normal.woff2   — Source Serif 4, variable (prose)
+ *   public/fonts/source-serif-4-latin-wght-italic.woff2   — Source Serif 4 Italic, variable
+ *   public/fonts/ibm-plex-mono-400.woff2                  — IBM Plex Mono Regular (code)
  *
- *   public/fonts/source-serif-4-400.woff2        — Source Serif 4 Regular
- *   public/fonts/source-serif-4-400-italic.woff2 — Source Serif 4 Regular Italic
- *   public/fonts/source-serif-4-600.woff2        — Source Serif 4 SemiBold
- *   public/fonts/inter-400.woff2                 — Inter Regular
- *   public/fonts/inter-500.woff2                 — Inter Medium
- *   public/fonts/inter-600.woff2                 — Inter SemiBold
+ * Sources (jsDelivr):
+ *   https://cdn.jsdelivr.net/npm/@fontsource-variable/hanken-grotesk@5/files/
+ *   https://cdn.jsdelivr.net/npm/@fontsource-variable/source-serif-4@5/files/
+ *   https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/files/
+ * License: SIL Open Font License 1.1 — see public/fonts/LICENSE-fonts.txt.
  *
- * Source: @fontsource/source-serif-4@5 and @fontsource/inter@5 via jsDelivr CDN.
- * License: SIL Open Font License 1.1 (OFL) — see public/fonts/LICENSE-fonts.txt.
- *
- * To update font files in the future, re-download the woff2 from:
- *   https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5/files/
- *   https://cdn.jsdelivr.net/npm/@fontsource/inter@5/files/
- * and replace the corresponding files in public/fonts/.
- *
+ * To update, re-download the woff2 files above and replace them in public/fonts/.
  * The npm scripts font:subset / font:build still exist in package.json but are
- * now no-ops — running them prints this notice and exits cleanly.
+ * no-ops — running them prints this notice and exits cleanly.
  */
 
 console.log('[font:subset] Skipped — fonts are pre-subsetted @fontsource woff2 files.');
