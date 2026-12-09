@@ -1,0 +1,122 @@
+---
+/**
+ * Article header (plain, not a tile): back link, topic chips, title, byline, and share controls.
+ */
+import BrandIcon from './BrandIcon.astro';
+import UiIcon from './UiIcon.astro';
+import { createWithBase } from '../utils/format';
+import { getTagPath } from '../lib/tags';
+
+const {
+  title,
+  tags = [],
+  authorName,
+  dateISO,
+  dateLabel,
+  dateText,
+  readingMinutes,
+  shareUrl,
+  showShare = true,
+  backHref = null,
+  backLabel = 'All guides'
+} = Astro.props as {
+  title: string;
+  tags?: readonly string[];
+  authorName: string;
+  dateISO: string;
+  dateLabel: string;
+  dateText: string;
+  readingMinutes: number | null;
+  shareUrl: string | null;
+  showShare?: boolean;
+  backHref?: string | null;
+  backLabel?: string;
+};
+
+const base = import.meta.env.BASE_URL ?? '/';
+const withBase = createWithBase(base);
+const numberFormatter = new Intl.NumberFormat('en-US');
+
+// Without SITE_URL the absolute article URL is unknown at build time, so the share
+// links are filled in from `location.href` at runtime instead. They are hidden
+// until then (and for no-JS readers) rather than pointing somewhere wrong.
+const needsRuntimeShareUrl = showShare && !shareUrl;
+const encodedShareUrl = shareUrl ? encodeURIComponent(shareUrl) : '';
+const encodedTitle = encodeURIComponent(title);
+const shareTargets = [
+  {
+    id: 'linkedin',
+    label: 'Share on LinkedIn',
+    icon: 'linkedin' as const,
+    href: shareUrl ? `https://www.linkedin.com/sharing/share-offsite/?url=${encodedShareUrl}` : '#'
+  },
+  {
+    id: 'x',
+    label: 'Share on X',
+    icon: 'x' as const,
+    href: shareUrl ? `https://x.com/intent/tweet?url=${encodedShareUrl}&text=${encodedTitle}` : '#'
+  }
+] as const;
+---
+
+<header class="article-hero c8" style="--i:0">
+  {backHref ? (
+    <a class="article-hero__back" href={backHref}>
+      <UiIcon name="arrow-left" size={16} class="icon" />
+      <span>{backLabel}</span>
+    </a>
+  ) : null}
+  {tags.length ? (
+    <ul class="article-hero__topics">
+      {tags.map((tag) => (
+        <li>
+          <a class="chip chip--soft" href={withBase(getTagPath('archive', tag))}>{tag}</a>
+        </li>
+      ))}
+    </ul>
+  ) : null}
+
+  <h1 class="article-hero__title">{title}</h1>
+
+  <div class="article-hero__foot">
+    <div class="article-hero__byline">
+      <span class="article-hero__author">{authorName}</span>
+      {dateText ? (
+        <time class="article-hero__date" datetime={dateISO}>{dateLabel ? `${dateLabel} ` : ''}{dateText}</time>
+      ) : null}
+      {readingMinutes ? <span>{numberFormatter.format(readingMinutes)} min read</span> : null}
+    </div>
+
+    {showShare ? (
+      <div
+        class="article-hero__share"
+        data-article-share
+        data-share-needs-js={needsRuntimeShareUrl ? 'true' : undefined}
+      >
+        <span class="article-hero__share-label">Share</span>
+        {shareTargets.map((target) => (
+          <a
+            class="icon-button article-hero__share-button"
+            href={target.href}
+            data-share-target={target.id}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={target.label}
+            title={target.label}
+          >
+            <BrandIcon name={target.icon} size={16} class="icon" />
+          </a>
+        ))}
+        <button
+          type="button"
+          class="icon-button article-hero__share-button article-hero__share-button--copy"
+          data-share-copy
+          aria-label="Copy link"
+          title="Copy link"
+        >
+          <UiIcon name="link" class="icon" />
+        </button>
+      </div>
+    ) : null}
+  </div>
+</header>

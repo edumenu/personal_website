@@ -162,8 +162,12 @@ if (!root) {
   const isSearchOpen = () => searchRoot?.classList.contains('is-open') ?? false;
   const supportsHoverPreview = () => hoverPreviewMedia.matches;
 
-  const setSearchOpen = (open: boolean) => {
+  // A search without a toggle button (the list rail) is always open.
+  const alwaysOpen = !toggleBtn;
+
+  const setSearchOpen = (requested: boolean) => {
     if (!searchRoot) return;
+    const open = alwaysOpen || requested;
     searchRoot.classList.toggle('is-open', open);
     toggleBtn?.setAttribute('aria-expanded', open ? 'true' : 'false');
     panel?.setAttribute('aria-hidden', open ? 'false' : 'true');

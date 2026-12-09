@@ -129,8 +129,15 @@ export function findTagSummary(tagSummaries: readonly TagSummary[], rawKey: stri
   return tagSummaries.find((tagSummary) => tagSummary.key === key) ?? null;
 }
 
+// Public URL root per tag scope. The scope id is a data contract (settings, data
+// attributes) and stays 'archive' even though the blog now lives at /blog/.
+const TAG_SCOPE_ROOTS: Record<TagScope, string> = {
+  archive: '/blog'
+};
+
 export function getTagPath(scope: TagScope, rawKey: string, page = 1): string {
+  const root = TAG_SCOPE_ROOTS[scope];
   const key = toTagKey(rawKey);
-  if (!isRoutableTagKey(key)) return `/${scope}/`;
-  return page <= 1 ? `/${scope}/tag/${key}/` : `/${scope}/tag/${key}/page/${page}/`;
+  if (!isRoutableTagKey(key)) return `${root}/`;
+  return page <= 1 ? `${root}/tag/${key}/` : `${root}/tag/${key}/page/${page}/`;
 }

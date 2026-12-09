@@ -6,8 +6,6 @@ badge: "Containers"
 tags: ["Containers"]
 ---
 
-# Containers on AWS: ECS vs. EKS
-
 When managed ECS beats the flexibility of EKS, and how to decide before you commit a platform.
 
 ## Overview

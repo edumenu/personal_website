@@ -1,0 +1,70 @@
+---
+/**
+ * A project in the gallery under the featured case study: a half-width card
+ * with the architecture diagram on top, then pillar · year, name, the
+ * extension line, stack chips and links. Without a diagram, the media band
+ * shows the stack chips instead, so every card keeps the same rhythm.
+ */
+import Tile from './Tile.astro';
+import type { Project } from '../data/projects';
+import { homeCopy } from '../data/home';
+
+const { project, writeupHref = null, index = null, as = 'div' } = Astro.props as {
+  project: Project;
+  /** Resolved `/blog/<slug>/` link for the project's guide, if it has one. */
+  writeupHref?: string | null;
+  index?: number | null;
+  as?: string;
+};
+
+const pillarLabel = project.pillar === 'cloud' ? 'Cloud' : project.pillar === 'ai' ? 'AI' : null;
+const label = pillarLabel ? `${homeCopy.labels.project} · ${pillarLabel}` : homeCopy.labels.project;
+const year = project.date.slice(0, 4);
+const hasStack = project.stack.length > 0;
+const hasLinks = Boolean(project.live || writeupHref || project.repo);
+---
+
+<Tile as={as} span={6} class="project project-card" index={index}>
+  <div class:list={['project-card__media', !project.architecture && 'project-card__media--empty']}>
+    {project.architecture ? (
+      <img
+        class="project-card__diagram"
+        src={project.architecture}
+        alt={`Architecture diagram for ${project.name}`}
+        loading="lazy"
+        decoding="async"
+      />
+    ) : hasStack ? (
+      <ul class="project__stack" aria-label="Tech stack">
+        {project.stack.map((item) => <li>{item}</li>)}
+      </ul>
+    ) : null}
+  </div>
+
+  <div class="project__top">
+    <span class="tile__label">{label}</span>
+    <time class="project__year" datetime={project.date}>{year}</time>
+  </div>
+
+  <div class="project-card__text">
+    <h3 class="project__name">{project.name}</h3>
+    {project.extension ? (
+      <p class="project-card__extension"><span>My extension</span> {project.extension}</p>
+    ) : null}
+    <p class="project__desc">{project.description}</p>
+  </div>
+
+  {project.architecture && hasStack ? (
+    <ul class="project__stack" aria-label="Tech stack">
+      {project.stack.map((item) => <li>{item}</li>)}
+    </ul>
+  ) : null}
+
+  {hasLinks ? (
+    <div class="project__links">
+      {project.live ? <a class="btn" href={project.live} target="_blank" rel="noopener">Open the site</a> : null}
+      {writeupHref ? <a class="btn" href={writeupHref}>Read the guide</a> : null}
+      {project.repo ? <a class="btn" href={project.repo} target="_blank" rel="noopener">View the code</a> : null}
+    </div>
+  ) : null}
+</Tile>

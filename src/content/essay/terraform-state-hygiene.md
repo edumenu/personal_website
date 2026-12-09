@@ -6,8 +6,6 @@ badge: "Terraform"
 tags: ["Terraform", "IAM"]
 ---
 
-# Terraform State Hygiene
-
 Remote backends, state locking, and workspace layout that keeps a growing Terraform codebase sane.
 
 ## Overview

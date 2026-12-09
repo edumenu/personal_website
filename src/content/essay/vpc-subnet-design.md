@@ -6,8 +6,6 @@ badge: "VPC"
 tags: ["VPC"]
 ---
 
-# Designing a VPC That Scales
-
 Public vs. private subnets, route tables, and NAT — a mental model for laying out a production VPC.
 
 ## Overview

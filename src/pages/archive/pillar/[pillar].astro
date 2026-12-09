@@ -1,46 +1,15 @@
 ---
-import ArchivePageView from '../../../components/ArchivePageView.astro';
-import { getArchiveEssays } from '../../../lib/content';
-import { PILLAR_ORDER, deriveGuidePillar, type Pillar } from '../../../lib/pillars';
-import { collectTagSummary } from '../../../lib/tags';
+// Compatibility redirect: pillar lists moved from /archive/pillar/ to /blog/pillar/.
+import { PILLAR_ORDER } from '../../../lib/pillars';
 
 export const prerender = true;
 
 export async function getStaticPaths() {
-  return PILLAR_ORDER.map((pillar) => ({
-    params: {
-      pillar
-    }
-  }));
+  return PILLAR_ORDER.map((pillar) => ({ params: { pillar } }));
 }
 
-const pillarParam = Astro.params.pillar ?? '';
-if (!PILLAR_ORDER.includes(pillarParam as Pillar)) {
-  throw new Error(`Unknown archive pillar: ${pillarParam}`);
-}
-const currentPillar = pillarParam as Pillar;
-
-const archiveItems = await getArchiveEssays();
-const filteredItems = archiveItems.filter(
-  (entry) => deriveGuidePillar(entry.data.badge) === currentPillar
+return Astro.redirect(
+  `${(import.meta.env.BASE_URL ?? '/').replace(/\/?$/, '/')}blog/pillar/${Astro.params.pillar}/`,
+  301
 );
-const tagSummaries = collectTagSummary(filteredItems);
-
-// Deliberate: a pillar view renders ALL its guides on one page (page 1/1, no
-// pagination) and reports resultCount as the FILTERED count — unlike `/archive/`,
-// which paginates and reports the full corpus. Pillar sets are small at launch so
-// this trades pagination for a simpler, fully-crawlable page. Revisit (add
-// `pillar/[pillar]/page/[page].astro`) if a pillar ever exceeds ~PAGE_SIZE_ARCHIVE.
 ---
-
-<ArchivePageView
-  items={filteredItems}
-  resultCount={filteredItems.length}
-  currentPage={1}
-  totalPages={1}
-  currentPath={`/archive/pillar/${currentPillar}/`}
-  prevPath={null}
-  nextPath={null}
-  tagSummaries={tagSummaries}
-  currentPillar={currentPillar}
-/>

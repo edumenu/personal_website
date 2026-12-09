@@ -6,8 +6,6 @@ badge: "IAM"
 tags: ["IAM"]
 ---
 
-# IAM: Getting Least Privilege Right
-
 A practical walk through scoping AWS IAM policies down to least privilege without breaking your deploys.
 
 ## Overview

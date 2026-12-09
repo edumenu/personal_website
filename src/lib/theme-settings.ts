@@ -533,7 +533,7 @@ const SIDEBAR_HREFS: Record<SidebarNavId, string> = {
   essay: '/essay/',
   bits: '/bits/',
   memo: '/memo/',
-  archive: '/archive/',
+  archive: '/blog/',
   about: '/about/'
 };
 

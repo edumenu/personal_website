@@ -88,7 +88,8 @@
 .prose figure > figcaption {
   margin-top: 6px;
   text-align: var(--figure-caption-text-align);
-  font-size: 0.9em;
+  font-size: 13px;
+  font-weight: 400;
   max-width: var(--figure-caption-max-width);
   margin-left: var(--figure-media-margin-left);
   margin-right: var(--figure-media-margin-right);

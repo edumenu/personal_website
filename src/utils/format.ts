@@ -283,3 +283,25 @@ export function joinPageSubtitleText(...parts: Array<string | null | undefined>)
 
   return normalized.length ? normalized.join(' · ') : null;
 }
+
+const SHORT_DATE_UTC = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+const SHORT_DATE_YEAR_UTC = new Intl.DateTimeFormat('en-US', {
+  month: 'short',
+  day: 'numeric',
+  year: 'numeric',
+  timeZone: 'UTC'
+});
+
+/** "Mar 18" (withYear=false) or "Mar 18, 2026" — UTC so build output is machine-independent. */
+export function formatShortDateUtc(d: Date, withYear = true): string {
+  return (withYear ? SHORT_DATE_YEAR_UTC : SHORT_DATE_UTC).format(d);
+}
+
+/**
+ * Reading time from plain text, in whole minutes (at least 1). Counts
+ * non-whitespace characters so CJK and Latin text land in the same range.
+ */
+export function estimateReadingMinutes(plainText: string): number {
+  const characters = plainText.replace(/\s+/g, '').length;
+  return Math.max(1, Math.ceil(characters / 320));
+}

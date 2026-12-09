@@ -99,8 +99,8 @@
 }
 
 :root[data-theme="dark"] .toc-num {
-  background: #242424;
-  border-color: #3a3a3a;
+  background: var(--tile-2);
+  border-color: var(--border);
   color: var(--muted);
 }
 
@@ -134,7 +134,7 @@
   width: 20px;
   height: 20px;
   border-radius: 999px;
-  background: #f7f7f7;
+  background: var(--tile-2);
   border: 1px solid var(--border);
   display: inline-flex;
   align-items: center;
@@ -147,8 +147,8 @@
 }
 
 :root[data-theme="dark"] .memo-content h3::before {
-  background: #242424;
-  border-color: #3a3a3a;
+  background: var(--tile-2);
+  border-color: var(--border);
   color: var(--muted);
 }
 

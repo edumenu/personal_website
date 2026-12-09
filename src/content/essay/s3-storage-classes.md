@@ -6,8 +6,6 @@ badge: "Storage"
 tags: ["Storage"]
 ---
 
-# Choosing the Right S3 Storage Class
-
 Standard, Infrequent Access, Glacier — matching S3 storage classes to real access patterns and cost.
 
 ## Overview

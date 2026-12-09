@@ -1,0 +1,86 @@
+---
+/**
+ * The featured project: the page's one tinted tile, laid out as a short case
+ * study. Text and links on the left, the architecture diagram on the right
+ * (the text spans the full width when there is no diagram), and a fact strip
+ * underneath (stack · my extension · cost) that shows only the facts the
+ * project has. It carries the page's one primary button.
+ */
+import Tile from './Tile.astro';
+import type { Project } from '../data/projects';
+import { homeCopy } from '../data/home';
+
+const { project, writeupHref = null, index = null } = Astro.props as {
+  project: Project;
+  /** Resolved `/blog/<slug>/` link for the project's guide, if it has one. */
+  writeupHref?: string | null;
+  index?: number | null;
+};
+
+const pillarLabel = project.pillar === 'cloud' ? 'Cloud' : project.pillar === 'ai' ? 'AI' : null;
+const label = ['Featured', homeCopy.labels.project, pillarLabel].filter(Boolean).join(' · ');
+const year = project.date.slice(0, 4);
+
+const facts = [
+  { term: 'Stack', value: project.stack.length > 0 ? project.stack.join(', ') : null },
+  { term: 'My extension', value: project.extension },
+  { term: 'Cost / month', value: project.cost }
+].filter((fact): fact is { term: string; value: string } => fact.value !== null);
+
+// One primary button per page: the live site if there is one, else the guide.
+const primary = project.live ? 'live' : writeupHref ? 'writeup' : null;
+const hasLinks = Boolean(project.live || writeupHref || project.repo);
+---
+
+<Tile
+  span={12}
+  tone="soft"
+  class:list={['project-feature', project.architecture && 'project-feature--with-diagram']}
+  index={index}
+>
+  <div class="project__top project-feature__top">
+    <span class="tile__label">{label}</span>
+    <time class="project__year" datetime={project.date}>{year}</time>
+  </div>
+
+  <div class="project-feature__body">
+    <h2 class="project-feature__name">{project.name}</h2>
+    <p class="project-feature__desc">{project.description}</p>
+    {hasLinks ? (
+      <div class="project__links">
+        {project.live ? (
+          <a class:list={['btn', primary === 'live' && 'btn--primary']} href={project.live} target="_blank" rel="noopener">
+            Open the site
+          </a>
+        ) : null}
+        {writeupHref ? (
+          <a class:list={['btn', primary === 'writeup' && 'btn--primary']} href={writeupHref}>Read the guide</a>
+        ) : null}
+        {project.repo ? <a class="btn" href={project.repo} target="_blank" rel="noopener">View the code</a> : null}
+      </div>
+    ) : null}
+  </div>
+
+  {project.architecture ? (
+    <figure class="project-feature__figure">
+      <img
+        class="project__diagram"
+        src={project.architecture}
+        alt={`Architecture diagram for ${project.name}`}
+        loading="eager"
+        decoding="async"
+      />
+    </figure>
+  ) : null}
+
+  {facts.length > 0 ? (
+    <dl class="project-facts">
+      {facts.map((fact) => (
+        <div class="project-facts__item">
+          <dt>{fact.term}</dt>
+          <dd>{fact.value}</dd>
+        </div>
+      ))}
+    </dl>
+  ) : null}
+</Tile>

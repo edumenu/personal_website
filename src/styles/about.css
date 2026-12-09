@@ -1,30 +1,104 @@
 /* about.css
-   Holds private rules for the about page, while preserving standard Markdown code block support.
+   About page: one plain reading column (no tiles) — heading, a floated square
+   portrait, serif prose, a hairline and profile links. The directive styles
+   further down (friends, FAQ, site info, contact list) stay for Markdown that
+   still uses them; the default page content no longer does.
 */
 @import "./components/code-block.css";
 
-.page-header.page-header--about {
-  align-items: flex-end;
+/* One reading column, same width as the home page. */
+.home-column {
+  width: 100%;
+  max-width: 760px;
+  margin-inline: auto;
 }
 
-.page-header.page-header--about .page-actions {
-  align-self: flex-end;
-  margin-left: 6px;
-  margin-right: 0;
-  gap: 6px;
-  transform: translateY(2px);
+/* ===============================
+   Page: heading, portrait floated beside the prose, hairline, profile links.
+   No tiles on this page.
+================================ */
+.about {
+  display: grid;
+  gap: 0;
+  padding: 10px 0 8px;
 }
 
-.page-header.page-header--about .icon-link .icon {
+.about__title {
+  margin: 0 0 22px;
+  font-size: clamp(32px, 3.8vw, 44px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+}
+
+/* Block formatting context so the floated portrait stays inside. */
+.about__content {
+  display: flow-root;
+}
+
+.about__photo {
+  float: right;
+  width: clamp(180px, 30vw, 250px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  margin: 6px 0 20px 32px;
+  border-radius: var(--radius-sm);
+  background: var(--tile-2);
+  box-shadow: var(--shadow-rest);
+}
+
+/* Links row */
+.about__links {
+  margin-top: 30px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+}
+
+.about__links-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--muted);
+  transition: color var(--motion-duration-fast) var(--motion-ease);
+}
+
+.about__link .icon {
   width: 18px;
   height: 18px;
+  color: var(--accent-text);
+  transition: color var(--motion-duration-fast) var(--motion-ease);
+}
+
+.about__link:hover,
+.about__link:focus-visible,
+.about__link:hover .icon {
+  color: var(--secondary-text);
 }
 
 .about-body {
-  margin: 30px 0 0;
-  font-family: "Source Serif 4", ui-serif, Georgia, "Times New Roman", serif;
-  font-size: 16px;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 18px;
   line-height: 1.7;
+}
+
+/* The greeting line opens the page a step larger. */
+.about-body > p:first-child {
+  font-size: 1.12em;
+  font-weight: 500;
 }
 
 .about-body > :first-child {
@@ -38,7 +112,7 @@
 .about-body p,
 .about-body ul,
 .about-body ol {
-  margin: 12px 0;
+  margin: 16px 0;
 }
 
 .about-body .code-block pre {
@@ -52,15 +126,15 @@
 .about-body h2,
 .about-body h3 {
   margin: 38px 0 10px;
-  font-family: "Source Serif 4", ui-serif, Georgia, "Times New Roman", serif;
+  font-family: var(--font-sans);
 }
 
 .about-body h2 {
-  font-size: 18px;
+  font-size: 24px;
 }
 
 .about-body h3 {
-  font-size: 16px;
+  font-size: 19px;
 }
 
 .about-section {
@@ -87,20 +161,20 @@
   gap: 14px;
   padding: 12px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: var(--code-content-bg);
   color: var(--text);
   transition: background 0.2s ease, border-color 0.2s ease;
 }
 
 .friend-card:hover {
-  background: #f7f7f5;
-  border-color: #dfdcd8;
+  background: var(--tile-2);
+  border-color: var(--secondary);
 }
 
 :root[data-theme="dark"] .friend-card:hover {
-  background: #252525;
-  border-color: #3d3d3d;
+  background: var(--tile-2);
+  border-color: var(--secondary);
 }
 
 .friend-card__avatar {
@@ -115,7 +189,7 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-sans);
 }
 
 .friend-card__avatar img {
@@ -139,14 +213,14 @@
   font-size: 16px;
   line-height: 1.35;
   font-weight: 600;
-  font-family: "Source Serif 4", ui-serif, Georgia, "Times New Roman", serif;
+  font-family: var(--font-serif);
 }
 
 .friend-card__description {
   color: var(--muted);
   font-size: 14px;
   line-height: 1.6;
-  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-sans);
 }
 
 .about-site-info {
@@ -154,7 +228,7 @@
   margin: 16px 0;
   padding: 12px 44px 12px 12px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: var(--code-content-bg);
 }
 
@@ -193,9 +267,9 @@
 }
 
 .about-site-info__copy:hover:not(:disabled) {
-  border-color: #dfdcd8;
-  background: #f7f7f5;
-  color: var(--text);
+  border-color: var(--secondary);
+  background: var(--tile-2);
+  color: var(--secondary-text);
 }
 
 .about-site-info__copy:focus-visible {
@@ -204,8 +278,8 @@
 }
 
 .about-site-info__copy[data-state="copied"] {
-  border-color: #dfdcd8;
-  background: #f7f7f5;
+  border-color: var(--faint);
+  background: var(--tile-2);
   color: var(--text);
 }
 
@@ -218,13 +292,13 @@
 }
 
 :root[data-theme="dark"] .about-site-info__copy:hover:not(:disabled) {
-  border-color: #3d3d3d;
-  background: #252525;
+  border-color: var(--secondary);
+  background: var(--tile-2);
 }
 
 :root[data-theme="dark"] .about-site-info__copy[data-state="copied"] {
-  border-color: #3d3d3d;
-  background: #252525;
+  border-color: var(--faint);
+  background: var(--tile-2);
 }
 
 .about-site-info__fields {
@@ -257,7 +331,7 @@
   color: var(--muted);
   font-size: 14px;
   line-height: 1.6;
-  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-sans);
   overflow-wrap: anywhere;
 }
 
@@ -286,6 +360,34 @@
   display: none;
 }
 
+.qa-question::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin-left: auto;
+  border-right: 1.5px solid var(--muted);
+  border-bottom: 1.5px solid var(--muted);
+  transform: rotate(45deg) translateY(-2px);
+  flex: 0 0 auto;
+  transition: transform var(--motion-duration-fast) var(--motion-ease);
+}
+
+.qa-item[open] > .qa-question::after {
+  transform: rotate(-135deg) translateY(-2px);
+  border-color: var(--accent-text);
+}
+
+.qa-item > summary:hover .qa-question,
+.qa-item > summary:focus-visible .qa-question {
+  color: var(--secondary-text);
+}
+
+.qa-item > summary:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
 .qa-question {
   margin: 0;
   display: flex;
@@ -295,7 +397,7 @@
   font-size: 16px;
   line-height: 1.75;
   font-weight: 400;
-  font-family: "Source Serif 4", ui-serif, Georgia, "Times New Roman", serif;
+  font-family: var(--font-serif);
 }
 
 .qa-icon {
@@ -321,7 +423,7 @@
   color: var(--muted);
   font-size: 16px;
   line-height: 1.75;
-  font-family: "Source Serif 4", ui-serif, Georgia, "Times New Roman", serif;
+  font-family: var(--font-serif);
 }
 
 .qa-answer::before {
@@ -331,7 +433,7 @@
   margin-top: 3px;
   border: 1px solid var(--border);
   border-radius: 4px;
-  background: #f7f7f5;
+  background: var(--tile-2);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -341,7 +443,7 @@
 }
 
 :root[data-theme="dark"] .qa-answer::before {
-  background: #252525;
+  background: var(--tile-2);
 }
 
 .qa-answer > * {
@@ -358,6 +460,13 @@
 
 .contact-block {
   margin-top: 12px;
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+
+.contact-block .btn {
+  font-family: var(--font-sans);
 }
 
 .contact-list {
@@ -377,7 +486,7 @@
   color: var(--text);
   font-size: 16px;
   line-height: 1.75;
-  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-sans);
 }
 
 .contact-link-head {
@@ -394,21 +503,37 @@
 }
 
 @media (max-width: 900px) {
-  .page-header.page-header--about {
-    flex-direction: row;
-    align-items: flex-end;
-    justify-content: flex-start;
-    flex-wrap: wrap;
-  }
-
-  .page-header.page-header--about .page-actions {
-    margin-left: 6px;
-    margin-right: 0;
-    align-self: flex-end;
-    transform: none;
-  }
-
   .friend-list {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .about {
+    padding-top: 4px;
+  }
+
+  .about__title {
+    margin-bottom: 18px;
+  }
+
+  /* The portrait stacks above the prose on phones. */
+  .about__photo {
+    float: none;
+    width: 100%;
+    max-width: 320px;
+    margin: 0 0 20px;
+  }
+
+  .about-body {
+    font-size: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about__link,
+  .about__link .icon,
+  .qa-question::after {
+    transition: none;
   }
 }

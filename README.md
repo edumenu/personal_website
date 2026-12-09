@@ -59,7 +59,7 @@ Theme settings are written to `src/data/settings/*.json` on first save, layered 
 - **About** — `src/content/about/index.md` (single page)
 - **Archive ("Blog")** — generated from essays via the `archive` field
 
-Nav surfaces **Blog** and **About**. The canonical detail route is `/archive/[slug]` (`/essay/[slug]` stays as a compatibility redirect). Free-form tags drive the blog's tag filter; the canonical topic order lives in `src/lib/topics.ts`.
+Nav surfaces **Blog** and **About**. The canonical detail route is `/blog/[slug]` (`/archive/**` and `/essay/[slug]` stay as compatibility redirects). Free-form tags drive the blog's tag filter; the canonical topic order lives in `src/lib/topics.ts`.
 
 Draft rules:
 
@@ -124,16 +124,15 @@ The default bits author/avatar come from Theme Console (`page.bits.defaultAuthor
 
 Self-hosted, pre-subsetted WOFF2 (latin) from [`@fontsource`](https://fontsource.org/), licensed under the SIL Open Font License 1.1 (see `public/fonts/LICENSE-fonts.txt`):
 
-- **Source Serif 4** (400 / 400 italic / 600) — reading serif
-- **Inter** (400 / 500 / 600) — UI / chrome sans-serif
+- **IBM Plex Mono** (400 / 400 italic / 500 / 600 / 700) — the single face for prose, UI chrome, and code
 
 No font build step is required — the files ship in `public/fonts/`. The `npm run font:*` scripts are retired no-ops kept for compatibility. To update a face, re-download the woff2 from the jsDelivr `@fontsource` CDN and replace the file (details in `scripts/font-subset.mjs`).
 
 
 ## RSS
 
-- `/rss.xml` — default feed (same items as the archive feed)
-- `/archive/rss.xml` — archive feed
+- `/rss.xml` — default feed (same items as the blog feed)
+- `/blog/rss.xml` — blog feed (`/archive/rss.xml` serves the same feed for existing subscribers)
 - `/essay/rss.xml` — essay feed
 
 
@@ -153,7 +152,7 @@ Always set `SITE_URL` (no trailing slash) for production. Astro uses it for cano
 ## Acknowledgements
 
 - Built on the [astro-whono](https://github.com/cxro/astro-whono) theme by [cxro](https://github.com/cxro), inspired by [elizen/elizen-blog](https://github.com/elizen/elizen-blog) and the Hugo theme [yihui/hugo-ivy](https://github.com/yihui/hugo-ivy).
-- Fonts: Source Serif 4 (Adobe) and Inter (The Inter Project Authors), SIL OFL 1.1.
+- Fonts: IBM Plex Mono (Copyright IBM Corp.), SIL OFL 1.1.
 
 
 ## License

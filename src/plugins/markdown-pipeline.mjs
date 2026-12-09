@@ -12,6 +12,7 @@ import { rehypeAboutDirectives, remarkAboutDirectives } from './about-directives
 import remarkCallout from './remark-callout.mjs';
 import { sanitizeSchema } from './sanitize-schema.mjs';
 import shikiToolbar from './shiki-toolbar.mjs';
+import { deepTealDark, deepTealLight } from './shiki-theme-deep-teal.mjs';
 
 export const markdownMathOptions = Object.freeze({
   singleDollarTextMath: false
@@ -19,9 +20,11 @@ export const markdownMathOptions = Object.freeze({
 
 export const markdownSmartypantsOptions = Object.freeze({});
 
+// Palette-aligned themes (see shiki-theme-deep-teal.mjs); the `light` / `dark`
+// keys drive the `--shiki-light` / `--shiki-dark` variables code-block.css maps.
 export const markdownShikiThemes = Object.freeze({
-  light: 'github-light',
-  dark: 'github-dark'
+  light: deepTealLight,
+  dark: deepTealDark
 });
 
 export const markdownFeatureContract = Object.freeze([

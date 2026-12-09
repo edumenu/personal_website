@@ -1,0 +1,134 @@
+---
+/**
+ * The sticky rail of a list page (Blog, tag, pillar, Essays): a head tile with
+ * the title, subtitle, an always-open search field and the pillar switch, then
+ * a topics tile where every tag is a row with a bar sized by its post count.
+ * Every tag is visible, so there is no picker dialog and nothing to fall back
+ * to without JavaScript.
+ */
+import UiIcon from './UiIcon.astro';
+import Tile from './Tile.astro';
+
+type TagOption = {
+  count: number;
+  href: string;
+  isActive?: boolean;
+  key: string;
+  label: string;
+};
+
+/** A filtered view (tag or pillar): the list title becomes a crumb above the filter's name. */
+type CurrentScope = {
+  clearHref: string;
+  label: string;
+};
+
+type PillarOption = {
+  count: number;
+  href: string;
+  isActive: boolean;
+  label: string;
+  pillar: string;
+};
+
+const {
+  currentScope = null,
+  countText = null,
+  pageText = null,
+  pageTitleText,
+  pillarOptions = [],
+  rssHref,
+  searchAriaLabel,
+  subtitleText = null,
+  tagOptions = []
+} = Astro.props as {
+  currentScope?: CurrentScope | null;
+  countText?: string | null;
+  pageText?: string | null;
+  pageTitleText: string;
+  pillarOptions?: PillarOption[];
+  rssHref: string;
+  searchAriaLabel: string;
+  subtitleText?: string | null;
+  tagOptions?: TagOption[];
+};
+
+// Pillars with no guides stay hidden unless they are the one being viewed; a
+// switch with a single position is no switch at all.
+const visiblePillars = pillarOptions.filter((option) => option.count > 0 || option.isActive);
+const hasPillarSwitch = visiblePillars.length > 1;
+const hasTopics = tagOptions.length > 0;
+const maxCount = Math.max(1, ...tagOptions.map((option) => option.count));
+const countLine = [countText, pageText].filter(Boolean).join(', ');
+---
+
+<Tile class="shelf-head" index={0}>
+  <span class="shelf-progress" aria-hidden="true"></span>
+  <div class="shelf-head__heading">
+    {currentScope ? <a class="shelf-head__crumb" href={currentScope.clearHref}>{pageTitleText}</a> : null}
+    <h1 class="shelf-head__title">{currentScope ? currentScope.label : pageTitleText}</h1>
+    {subtitleText ? <p class="shelf-head__subtitle">{subtitleText}</p> : null}
+    {countLine ? <p class="shelf-head__count">{countLine}</p> : null}
+  </div>
+
+  <div class="entry-search shelf-search" data-entry-search>
+    <div class="entry-search-panel" data-entry-search-panel>
+      <label class="shelf-search__field">
+        <UiIcon name="search" class="icon" />
+        <input
+          data-entry-search-input
+          type="search"
+          placeholder="Search guides"
+          autocomplete="off"
+          aria-label={searchAriaLabel}
+        />
+      </label>
+      <p class="entry-search-feedback" data-entry-search-feedback aria-hidden="true" hidden></p>
+    </div>
+    <p class="sr-only" data-entry-search-live role="status" aria-live="polite" aria-atomic="true"></p>
+  </div>
+
+  {hasPillarSwitch ? (
+    <nav class="shelf-switch" aria-label="Filter by pillar">
+      {visiblePillars.map((option) => (
+        <a
+          class:list={['shelf-switch__option', option.isActive && 'is-active']}
+          href={option.href}
+          data-pillar-key={option.pillar}
+          aria-current={option.isActive ? 'page' : undefined}
+        >
+          {option.label}
+        </a>
+      ))}
+    </nav>
+  ) : null}
+</Tile>
+
+{hasTopics ? (
+  <Tile as="nav" tone="flat" class="shelf-topics" id="topics" index={1} aria-labelledby="shelf-topics-title">
+    <span class="tile__label" id="shelf-topics-title">Topics</span>
+    <ul class="shelf-topics__list">
+      {tagOptions.map((option) => (
+        <li>
+          <a
+            class:list={['shelf-topics__item', option.isActive && 'is-active']}
+            href={option.href}
+            data-entry-tag-key={option.key}
+            aria-current={option.isActive ? 'page' : undefined}
+            title={option.isActive ? 'Show all guides' : undefined}
+            style={`--n:${option.count};--max:${maxCount}`}
+          >
+            <span class="shelf-topics__name">{option.label}</span>
+            <span class="shelf-topics__count">{option.count}</span>
+            <i class="shelf-topics__bar" aria-hidden="true"></i>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <a class="shelf-topics__rss" href={rssHref}>Subscribe by RSS</a>
+  </Tile>
+) : (
+  <Tile tone="flat" class="shelf-topics" index={1}>
+    <a class="shelf-topics__rss" href={rssHref}>Subscribe by RSS</a>
+  </Tile>
+)}

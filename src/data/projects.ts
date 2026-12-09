@@ -21,6 +21,12 @@ export type Project = {
   date: string;
   architecture: string | null;
   pillar: Pillar | null;
+  /** Slug of the blog guide that writes this project up (`/blog/<slug>/`). */
+  writeup: string | null;
+  /** What was added beyond the guided build, e.g. "Rebuilt in Terraform". */
+  extension: string | null;
+  /** Rough running cost as display text, e.g. "~$3". */
+  cost: string | null;
 };
 
 export type ProjectInput = {
@@ -33,6 +39,9 @@ export type ProjectInput = {
   date: string;
   architecture?: string | null;
   pillar?: Pillar | null;
+  writeup?: string | null;
+  extension?: string | null;
+  cost?: string | null;
 };
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -112,6 +121,30 @@ const normalizePillar = (slug: string, value: Pillar | null | undefined): Pillar
   return value as Pillar;
 };
 
+/**
+ * Normalize a write-up reference: the slug of a blog guide, not a URL, so the
+ * link follows the deployment base path. Whether the guide exists is checked
+ * at build time by the projects page (this module can't read collections).
+ */
+const normalizeWriteup = (slug: string, value: string | null | undefined): string | null => {
+  if (value === null || value === undefined) return null;
+  if (typeof value !== 'string' || !SLUG_RE.test(value.trim())) {
+    throw new Error(
+      `Project "${slug}" writeup must be a blog guide slug (e.g. "vpc-to-terraform"), received ${JSON.stringify(value)}.`
+    );
+  }
+  return value.trim();
+};
+
+/** Normalize optional short display text: trimmed, or null when absent. */
+const normalizeOptionalText = (slug: string, field: string, value: string | null | undefined): string | null => {
+  if (value === null || value === undefined) return null;
+  if (!isNonEmptyString(value)) {
+    throw new Error(`Project "${slug}" ${field} must be non-empty text or omitted, received ${JSON.stringify(value)}.`);
+  }
+  return value.trim();
+};
+
 /** Validate and normalize a single project card, throwing on any shape/URL violation. */
 export const validateProject = (input: ProjectInput): Project => {
   if (!isNonEmptyString(input.slug) || !SLUG_RE.test(input.slug)) {
@@ -141,7 +174,10 @@ export const validateProject = (input: ProjectInput): Project => {
     stack: stack.map((item) => item.trim()),
     date: input.date,
     architecture: normalizeArchitecture(input.slug, input.architecture),
-    pillar: normalizePillar(input.slug, input.pillar)
+    pillar: normalizePillar(input.slug, input.pillar),
+    writeup: normalizeWriteup(input.slug, input.writeup),
+    extension: normalizeOptionalText(input.slug, 'extension', input.extension),
+    cost: normalizeOptionalText(input.slug, 'cost', input.cost)
   };
 };
 
@@ -157,27 +193,29 @@ export const validateProjects = (inputs: readonly ProjectInput[]): Project[] => 
   });
 };
 
-// PLACEHOLDER seed data — the shell matters, the content does not. Repo/live are
-// obvious placeholder URLs to be replaced with real ones when the projects ship.
+// Seed data. The first entry is this site itself and leads the grid; the second
+// is a stand-in card to replace with the next real project (add `repo` / `live`
+// https URLs, `writeup` = its blog guide slug, and a diagram under
+// public/images/projects/ when it ships).
 const PROJECT_SEED: readonly ProjectInput[] = [
   {
     slug: 'personal-site',
-    name: 'This website [PLACEHOLDER]',
+    name: 'This website',
     description:
-      'Placeholder: this personal site itself — a static Astro build. Replace with a real project entry when you are ready.',
-    repo: 'https://example.com/placeholder/personal-site',
-    live: 'https://example.com/placeholder/live',
-    stack: ['Astro', 'TypeScript'],
+      'A static Astro site for cloud-engineering guides: content collections, a local-only admin console, self-hosted fonts and a token-driven Deep Teal design system.',
+    repo: null,
+    live: 'https://edemdumenu.com/',
+    stack: ['Astro', 'TypeScript', 'CSS'],
     date: '2026-07-07',
     pillar: 'cloud',
-    architecture: '/images/projects/personal-site-architecture.webp'
+    architecture: null
   },
   {
-    slug: 'placeholder-project',
-    name: 'Placeholder project [PLACEHOLDER]',
+    slug: 'next-project',
+    name: 'Next project',
     description:
-      'Placeholder card demonstrating the grid with a repo link only (no live URL). Replace with a real project entry.',
-    repo: 'https://example.com/placeholder/project',
+      'The next build goes here, with its repository, live link and an architecture diagram once it ships.',
+    repo: null,
     stack: ['TypeScript'],
     date: '2026-06-01'
   }

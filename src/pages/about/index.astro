@@ -1,7 +1,14 @@
 ---
+/**
+ * About: one plain reading column, no tiles. Heading, a square portrait floated
+ * beside the opening prose, the Markdown body, then a hairline and a short row
+ * of profile links. Modelled on aurorascharff.no/about.
+ */
 import { getEntry, render } from 'astro:content';
+import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BrandIcon from '../../components/BrandIcon.astro';
+import portrait from '../../assets/aboutMe.jpg';
 import '../../styles/about.css';
 import { getThemeSettings } from '../../lib/theme-settings';
 import { replaceAboutContactLinksPlaceholderHtml } from '../../lib/about-contact-links';
@@ -13,7 +20,7 @@ if (!entry) {
 
 const { settings } = getThemeSettings();
 const resolvedSocialItems = settings.site.socialLinks.resolvedSocialItems.filter((item) => item.visible);
-const aboutTitle = settings.page.about.title || 'About';
+const aboutTitle = settings.page.about.title || 'About me';
 const aboutSubtitle = settings.page.about.subtitle;
 const entryWithContactLinks = entry.rendered
   ? {
@@ -25,6 +32,13 @@ const entryWithContactLinks = entry.rendered
     }
   : entry;
 const { Content } = await render(entryWithContactLinks);
+
+// Profile links shown under the prose. Kept local to this page on purpose: the
+// home page and footer keep reading the shared site social settings.
+const profileLinks = [
+  { id: 'github', label: 'GitHub', href: 'https://github.com/dashboard', iconKey: 'github' as const },
+  { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/edem-dumenu-b9497712a/', iconKey: 'linkedin' as const }
+];
 ---
 
 <BaseLayout
@@ -32,27 +46,38 @@ const { Content } = await render(entryWithContactLinks);
   description={aboutSubtitle ?? undefined}
   bodyClass="about-page"
 >
-  <div class="page-header page-header--about">
-    <div class="page-heading">
-      <h1 class="page-title">{aboutTitle}</h1>
-      {aboutSubtitle ? <span class="page-subtitle">{aboutSubtitle}</span> : null}
-    </div>
-    {
-      resolvedSocialItems.length ? (
-        <div class="page-actions">
-          {resolvedSocialItems.map((item) => (
-            <a class="icon-link" href={item.href} aria-label={item.label} title={item.label}>
-              <BrandIcon name={item.iconKey} class="icon" />
-            </a>
-          ))}
-        </div>
-      ) : null
-    }
-  </div>
+  <article class="about home-column">
+    <h1 class="about__title">{aboutTitle}</h1>
 
-  <div class="about-body prose">
-    <Content />
-  </div>
+    <div class="about__content">
+      <Image
+        class="about__photo"
+        src={portrait}
+        alt="Edem Dumenu"
+        width={520}
+        height={520}
+        densities={[1, 2]}
+        loading="eager"
+        fetchpriority="high"
+      />
+      <div class="about-body prose">
+        <Content />
+      </div>
+    </div>
+
+    <footer class="about__links" aria-label="Elsewhere">
+      <ul class="about__links-list">
+        {profileLinks.map((item) => (
+          <li>
+            <a class="about__link" href={item.href} rel="me noopener" target="_blank">
+              <BrandIcon name={item.iconKey} class="icon" size={18} />
+              <span>{item.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </footer>
+  </article>
 
   <script>
     import { initAboutSiteInfoCopyButtons, initCodeCopyButtons } from '../../scripts/lightbox';

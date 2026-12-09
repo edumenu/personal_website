@@ -190,7 +190,7 @@
 
 .entry-tags-dialog__close:focus-visible {
   color: var(--text);
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--ring);
   outline-offset: 2px;
 }
 
@@ -241,7 +241,7 @@
 }
 
 .entry-tags-dialog__clear:focus-visible {
-  outline-color: var(--accent);
+  outline-color: var(--ring);
   outline-offset: 2px;
 }
 
@@ -311,9 +311,9 @@
 .entry-tag-option:focus-visible {
   color: var(--text);
   background: var(--bg);
-  border-color: var(--accent);
+  border-color: var(--ring);
   outline: 2px solid transparent;
-  outline-color: var(--accent);
+  outline-color: var(--ring);
   outline-offset: 2px;
   box-shadow: 0 8px 18px -16px var(--overlay-45);
 }

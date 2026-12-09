@@ -1,5 +1,5 @@
 import { getThemeSettings } from '../lib/theme-settings';
-import { buildArchiveFeed } from './archive/rss.xml.js';
+import { buildArchiveFeed } from './blog/rss.xml.js';
 
 const { settings } = getThemeSettings();
 

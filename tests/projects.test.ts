@@ -16,7 +16,10 @@ const baseInput = (): ProjectInput => ({
   stack: ['Astro', 'AWS'],
   date: '2026-07-07',
   pillar: 'cloud',
-  architecture: '/images/projects/demo-architecture.webp'
+  architecture: '/images/projects/demo-architecture.webp',
+  writeup: 'demo-guide',
+  extension: 'Rebuilt in Terraform',
+  cost: '~$3'
 });
 
 describe('projects data contract', () => {
@@ -31,7 +34,10 @@ describe('projects data contract', () => {
       stack: ['Astro', 'AWS'],
       date: '2026-07-07',
       pillar: 'cloud',
-      architecture: '/images/projects/demo-architecture.webp'
+      architecture: '/images/projects/demo-architecture.webp',
+      writeup: 'demo-guide',
+      extension: 'Rebuilt in Terraform',
+      cost: '~$3'
     });
   });
 
@@ -67,6 +73,28 @@ describe('projects data contract', () => {
     expect(validateProject({ ...baseInput(), pillar: 'cloud' }).pillar).toBe('cloud');
     expect(validateProject({ ...baseInput(), pillar: 'ai' }).pillar).toBe('ai');
     expect(() => validateProject({ ...baseInput(), pillar: 'devops' as never })).toThrow(/pillar/);
+  });
+
+  it('accepts a blog slug writeup (trimmed) and rejects URLs or paths', () => {
+    expect(validateProject({ ...baseInput(), writeup: ' vpc-to-terraform ' }).writeup).toBe('vpc-to-terraform');
+    const { writeup: _writeup, ...withoutWriteup } = baseInput();
+    expect(validateProject(withoutWriteup).writeup).toBeNull();
+
+    expect(() => validateProject({ ...baseInput(), writeup: 'https://example.com/post' })).toThrow(/writeup/);
+    expect(() => validateProject({ ...baseInput(), writeup: '/blog/vpc-to-terraform/' })).toThrow(/writeup/);
+    expect(() => validateProject({ ...baseInput(), writeup: 'VPC To Terraform' })).toThrow(/writeup/);
+    expect(() => validateProject({ ...baseInput(), writeup: '' })).toThrow(/writeup/);
+  });
+
+  it('trims optional extension/cost text, nulls it when omitted, rejects blanks', () => {
+    expect(validateProject({ ...baseInput(), extension: '  Multi-AZ + DR plan ' }).extension).toBe('Multi-AZ + DR plan');
+    const { extension: _extension, cost: _cost, ...withoutText } = baseInput();
+    const project = validateProject(withoutText);
+    expect(project.extension).toBeNull();
+    expect(project.cost).toBeNull();
+
+    expect(() => validateProject({ ...baseInput(), extension: '   ' })).toThrow(/extension/);
+    expect(() => validateProject({ ...baseInput(), cost: '' })).toThrow(/cost/);
   });
 
   it('rejects missing required fields', () => {

@@ -26,7 +26,7 @@ export type GetPublishedOptions<K extends CollectionKey> = {
 };
 
 /**
- * Check whether a slug collides with sibling static routes under /archive/
+ * Check whether a slug collides with sibling static routes under /blog/
  * or /essay/.  After the route narrowing (catch-all → single-segment), only
  * exact matches need to be checked.
  *
@@ -118,7 +118,7 @@ const assertUniqueEssaySlugs = (entries: readonly EssayEntry[]) => {
           `  Entry:       ${entry.id}`,
           `  Public slug: ${slug}`,
           `  Source:      ${slugSource}`,
-          `  Reason:      "${slug}" is reserved for sibling static routes under /archive/ and /essay/.`,
+          `  Reason:      "${slug}" is reserved for sibling static routes under /blog/ and /essay/.`,
           '  How to fix:  change frontmatter.slug, or rename the file/path so the final public slug is no longer reserved.'
         ].join('\n')
       );

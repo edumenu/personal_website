@@ -241,7 +241,7 @@ const getRecentEssayPublication = (entry: EssayEntry): AdminOverviewRecentPublic
     collection: 'essay',
     collectionLabel: COLLECTION_LABELS.essay,
     title: entry.data.title,
-    href: isDraft ? null : `/archive/${getEssaySlug(entry)}/`,
+    href: isDraft ? null : `/blog/${getEssaySlug(entry)}/`,
     isDraft,
     date: entry.data.date,
     dateLabel: formatCompactDateUtc(entry.data.date),

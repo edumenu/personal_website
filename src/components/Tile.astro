@@ -1,0 +1,49 @@
+---
+/**
+ * Tile — the one building block of the public Bento layout.
+ *
+ * Renders a rounded surface that spans `span` of the 12 grid columns (and `rows`
+ * grid rows). `tone` picks the surface: default white, `ink` (inverted),
+ * `soft` (the one tinted hero tile per page) or `flat` (utility: tile-2 fill,
+ * no border, small radius). `index` drives the on-load stagger via the --i custom
+ * property; it is purely cosmetic and only used when the parent grid has
+ * `bento--stagger`.
+ */
+type TileTone = 'default' | 'ink' | 'soft' | 'flat';
+
+const {
+  as = 'div',
+  span = 12,
+  rows = 1,
+  tone = 'default',
+  index = null,
+  class: className = '',
+  ...rest
+} = Astro.props as {
+  as?: string;
+  span?: 3 | 4 | 6 | 8 | 12;
+  rows?: 1 | 2 | 3;
+  tone?: TileTone;
+  index?: number | null;
+  class?: string;
+  [key: string]: unknown;
+};
+
+const classes = [
+  'tile',
+  `c${span}`,
+  rows > 1 ? `r${rows}` : null,
+  tone !== 'default' ? `tile--${tone}` : null,
+  className
+]
+  .filter(Boolean)
+  .join(' ');
+
+const style = index === null ? undefined : `--i:${index}`;
+// Dynamic tag: Astro needs a concrete intrinsic element type for the attribute check.
+const Element = as as 'div';
+---
+
+<Element class={classes} style={style} {...rest}>
+  <slot />
+</Element>

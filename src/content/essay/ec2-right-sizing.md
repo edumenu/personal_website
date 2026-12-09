@@ -6,8 +6,6 @@ badge: "EC2"
 tags: ["EC2", "Terraform"]
 ---
 
-# Right-Sizing EC2 Without Guessing
-
 Using metrics and instance families to pick the right EC2 size, provisioned reproducibly with Terraform.
 
 ## Overview

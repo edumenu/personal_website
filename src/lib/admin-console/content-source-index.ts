@@ -252,7 +252,7 @@ const createEssaySourceIndexItem: FrontmatterAdapter = (record) => {
   return createBaseItem(record, {
     title,
     slug,
-    publicHref: frontmatter.draft === true ? null : `/archive/${slug}/`,
+    publicHref: frontmatter.draft === true ? null : `/blog/${slug}/`,
     isDraft: frontmatter.draft === true,
     archive: frontmatter.archive !== false,
     date,
